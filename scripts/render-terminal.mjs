@@ -41,9 +41,15 @@ ${body}
 }
 function boot(c) {
   const reveal = sec => `style="--delay:${sec}s" class="reveal"`;
-  const glyphs = raven.map((row, i) =>
-    `<text x="344" y="${76+i*7.3}" textLength="${(row.length*4.95).toFixed(2)}" lengthAdjust="spacingAndGlyphs" ${reveal((3.08+i*.075).toFixed(3))}>${row.replace(/\*+/g, match=>`<tspan fill="${c.accent}">${match}</tspan>`)}</text>`
-  ).join('\n');
+  const glyphs = raven.map((row, i) => {
+    const runs = [...row.matchAll(/\*+|[^ *]+/g)].map(match => {
+      const x = (344 + match.index * 4.95).toFixed(2);
+      const length = (match[0].length * 4.95).toFixed(2);
+      const color = match[0].startsWith('*') ? c.accent : c.ink;
+      return `<tspan x="${x}" fill="${color}" textLength="${length}" lengthAdjust="spacingAndGlyphs">${match[0]}</tspan>`;
+    });
+    return `<text y="${(76+i*7.3).toFixed(1)}" ${reveal((3.08+i*.075).toFixed(3))}>${runs.join('')}</text>`;
+  }).join('\n');
   return image(568,292,'Corvus Noctis boot screen',
     'Boot ROM initializes the serial console and loads the Rust kernel. Corvus Noctis v0.2.0 for aarch64 displays its raven and lantern, then waits for login.',
     `<defs><pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 .5H4" stroke="${c.line}" opacity=".065"/></pattern></defs>
