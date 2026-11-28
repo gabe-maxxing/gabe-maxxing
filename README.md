@@ -12,7 +12,12 @@ Gabriel / 盖博 · Ghent<br>
 AI forward deployed engineer<br>
 founder of Corvus studio</samp>
 
-**[`hire me on Fiverr ↗`](https://www.fiverr.com/gabe_maxxing)** · `websites in 48h`
+## `$ support`
+
+[![GitHub Sponsors (inactive)](https://img.shields.io/badge/GitHub_Sponsors-inactive-ffc266?style=flat-square&labelColor=21422c)](https://github.com/sponsors/gabe-maxxing)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-support-33ff66?style=flat-square&labelColor=21422c)](https://buymeacoffee.com/gabe.maxxing)
+[![Revolut](https://img.shields.io/badge/Revolut-support-33ff66?style=flat-square&labelColor=21422c)](https://revolut.me/gabe6maxxing)
+[![Crypto (inactive)](https://img.shields.io/badge/Crypto-inactive-ffc266?style=flat-square&labelColor=21422c)](https://corvus.gent/support)
 
 [`corvus.gent`](https://corvus.gent) · [`linkedin`](https://www.linkedin.com/in/francisco-gabriel-van-langenhove) · [`x`](https://x.com/gabe_maxxing) · [`raven insignia`](https://corvus.gent/logo)<br>
 `/usr/bin` · [`claude`](https://claude.ai/) · [`codex`](https://openai.com/codex/) · [`grok`](https://grok.com/)
@@ -58,7 +63,7 @@ Kimi ─────┘ └─ GLM
 ```
 
 [`read the council brief`](./council/council.txt) · `候补 / waitlist` · [`hello@corvus.gent`](mailto:hello@corvus.gent)<br>
-[`lend API capacity ↗`](https://corvus.gent/the6cube/brein) · `API-key lending > donations`
+[`lend API capacity ↗`](https://corvus.gent/the6cube/brein)
 
 ## `$ cat services.txt`
 
@@ -68,8 +73,6 @@ short call
 same-day demo
 ship
 ```
-
-**[`hire me on Fiverr ↗`](https://www.fiverr.com/gabe_maxxing)**
 
 ## `$ htop`
 
@@ -97,4 +100,4 @@ Corvus main · all contributors<br>
 
 <code>[PROCESS EXITED]</code> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cursor.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cursor-light.svg"><img src="./assets/cursor-light.svg" width="16" height="20" alt="Blinking terminal cursor"></picture>
 
-[`sudo sponsor gabe`](https://github.com/sponsors/gabe-maxxing) · `sponsors slot reserved`
+<sub><a href="https://www.fiverr.com/gabe_maxxing">also on Fiverr →</a></sub>
