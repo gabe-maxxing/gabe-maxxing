@@ -12,6 +12,8 @@ Gabriel / 盖博 · Ghent<br>
 AI forward deployed engineer<br>
 founder of Corvus studio</samp>
 
+**[`hire me on Fiverr ↗`](https://www.fiverr.com/gabe_maxxing)** · `websites in 48h`
+
 [`corvus.gent`](https://corvus.gent) · [`linkedin`](https://www.linkedin.com/in/francisco-gabriel-van-langenhove) · [`x`](https://x.com/gabe_maxxing) · [`raven insignia`](https://corvus.gent/logo)<br>
 `/usr/bin` · [`claude`](https://claude.ai/) · [`codex`](https://openai.com/codex/) · [`grok`](https://grok.com/)
 
