@@ -1,50 +1,94 @@
-<a href="https://corvus.gent/logo">
+<a href="https://gabe-maxxing.github.io/corvus-noctis/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/corvus-flight-dark.gif">
-    <source media="(prefers-color-scheme: light)" srcset="assets/corvus-flight-light.gif">
-    <img align="right" src="assets/corvus-flight-light.gif" width="144" alt="Corvus in flight">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/boot.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/boot-light.svg">
+    <img src="./assets/boot-light.svg" width="900" alt="Boot Corvus Noctis v0.2.0 for aarch64. The raven holds a lantern. Open the OS in your browser.">
   </picture>
 </a>
 
-<h1>I'm Gabriel 👋</h1>
+```console
+corvus login: gabe_maxxing
+$ whoami
+Gabriel / 盖博
+AI forward deployed engineer
+founder of Corvus studio · Ghent
+```
 
-<p>Crazy Belgian Latino who speaks 7 languages and a few programming languages. I haven’t spoken the programming ones in a while. I only prompt engineer rn.</p>
+[`corvus.gent`](https://corvus.gent) · [`linkedin`](https://www.linkedin.com/in/francisco-gabriel-van-langenhove) · [`x`](https://x.com/gabe_maxxing) · [`raven insignia`](https://corvus.gent/logo)<br>
+`/usr/bin` · [`claude`](https://claude.ai/) · [`codex`](https://openai.com/codex/) · [`grok`](https://grok.com/)
 
-<p>My stack is <a href="https://claude.ai/">Claude</a>, <a href="https://openai.com/codex/">Codex</a> and <a href="https://grok.com/">Grok</a>.</p>
+## `$ ls ~/projects`
 
-[Corvus](https://corvus.gent) · [LinkedIn](https://www.linkedin.com/in/francisco-gabriel-van-langenhove) · [X](https://x.com/gabe_maxxing) · [Fiverr](https://www.fiverr.com/gabe_maxxing)
+<pre>mode size date  name
+0555 722K 24nov <a href="https://github.com/gabe-maxxing/corvus-noctis">corvus-noctis</a>
+0555  38K 26nov <a href="https://github.com/Corvus-gent/loading-website/pull/161">the-cube</a>
+0555 2.0M 19nov <a href="https://github.com/gabe-maxxing/stayawake">stayawake</a>
+0555  24M 21nov <a href="https://github.com/Corvus-gent/the-hackers-bay">the-hackers-bay</a>
+0555   5K 13nov <a href="https://github.com/gabe-maxxing/nightjar-mcp">nightjar-mcp</a>
+0555  17M 28aug <a href="https://github.com/gabe-maxxing/FlowSOM">FlowSOM</a>
+0555  57K 07nov <a href="https://github.com/gabe-maxxing/AD3">AD3</a></pre>
 
-**Need a website fast?** Short call, same-day demo, we iterate until you love it. [Hire me on Fiverr →](https://www.fiverr.com/gabe_maxxing)
+`corvus-noctis` · `TempleOS-inspired Rust on bare metal.`<br>
+[`boot in browser ↗`](https://gabe-maxxing.github.io/corvus-noctis/) · [`play the cube ↗`](https://corvus.gent/the6cube)
 
-## The Cube
+## `$ council --status`
 
-I'm building a playable Rubik's Cube for Corvus. Its lab lets you step through a move sequence, compare where two paths end, and rerun seeded scramble experiments in the browser.
+```text
+东方议会 // COUNCIL OF THE EAST
+免费模型，共用一个大脑。
+free Asian models, one shared brain.
 
-[Follow The Cube’s development](https://github.com/Corvus-gent/loading-website/pull/161).
+demo snapshot · round-trip in ms
+node      state   rtt   role
+DeepSeek  ONLINE   84   谋士 / strategy
+Qwen      ONLINE   72   译者 / language
+Kimi      ONLINE  118   读者 / long reads
+GLM       ONLINE   96   审码 / code + math
 
-## Contribute to my open-source projects
+DeepSeek ─┐          ┌─ Kimi
+          ├─ 共享记忆 ─┤
+Qwen ─────┘          └─ GLM
+           one memory
+```
 
-- **NEW:** [Corvus Noctis](https://github.com/gabe-maxxing/corvus-noctis) is an operating system you can talk to. It's built from scratch in Rust in the spirit of TempleOS. [Try it in your browser](https://gabe-maxxing.github.io/corvus-noctis/), even on your phone.
-- [stayawake](https://github.com/gabe-maxxing/stayawake) keeps your Mac awake during long jobs.
-- **SINK LUMA:** [The Hackers Bay](https://github.com/Corvus-gent/the-hackers-bay) lets pirates RSVP to people and build their own parrot.
-- [nightjar-mcp](https://github.com/gabe-maxxing/nightjar-mcp) is a small MCP server you can host yourself.
-- [FlowSOM](https://github.com/gabe-maxxing/FlowSOM) benchmarks clustering for flow cytometry with Python and Numba.
+[`read the council brief`](./council/council.txt) · `候补 / waitlist` · [`hello@corvus.gent`](mailto:hello@corvus.gent)<br>
+[`lend API capacity ↗`](https://corvus.gent/the6cube/brein) · `API-key lending > donations`
+
+## `$ cat services.txt`
+
+```text
+websites in 48h
+short call → same-day demo → ship
+```
+
+**[`book a website on Fiverr ↗`](https://www.fiverr.com/gabe_maxxing)**
+
+## `$ htop`
+
+```text
+repo   corvus / main
+span   07–20 nov 2026 · Brussels
+total  380 commits · all contributors
+```
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/htop.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/htop-light.svg">
+  <img src="./assets/htop-light.svg" width="900" alt="Daily commits for 7–20 November. Peak 62 on 8 November.">
+</picture>
+
+[`open coding stats ↗`](https://corvus.gent/built#shipping) · [`original chart`](./assets/coding-obsession.svg)
+
+## `$ ps aux | grep pets`
+
+`pid 01` · [`Whitney / stayawake`](https://github.com/gabe-maxxing/stayawake)<br>
+<a href="https://github.com/gabe-maxxing/stayawake"><img src="./assets/whitney-terminal.gif" width="380" alt="Whitney animating inside the stayawake terminal"></a>
+
+`pid 02` · [`Captain Squawk / The Hackers Bay`](https://corvus.gent/hackersbay)<br>
+<a href="https://corvus.gent/hackersbay"><img src="./assets/captain-squawk.gif" width="160" alt="Captain Squawk typing and squawking in pixel art"></a>
 
 ---
 
-## Here's some cool stats about my coding obsession
+<code>[PROCESS EXITED]</code> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cursor.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cursor-light.svg"><img src="./assets/cursor-light.svg" width="16" height="20" alt="Blinking terminal cursor"></picture>
 
-**380 commits in 14 days** on Corvus’s main branch, including contributors. Dates are in Brussels time.
-
-![Bar chart of daily commits to Corvus main, November 7–20, 2026](assets/coding-obsession.svg)
-
-[More Corvus build stats](https://corvus.gent/built#shipping)
-
----
-
-## Here are a few cool characters from projects I made
-
-| Whitney | Captain Squawk |
-| :---: | :---: |
-| <a href="https://github.com/gabe-maxxing/stayawake"><img src="assets/whitney-terminal.gif" width="380" alt="Whitney animating inside the stayawake terminal"></a> | <a href="https://corvus.gent/hackersbay"><img src="assets/captain-squawk.gif" width="160" alt="Captain Squawk typing and squawking in pixel art"></a> |
-| The [stayawake](https://github.com/gabe-maxxing/stayawake) watchdog. | The [Hackers Bay](https://corvus.gent/hackersbay) parrot. |
+[`sudo sponsor gabe`](https://github.com/sponsors/gabe-maxxing) · `sponsors slot reserved`
