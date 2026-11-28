@@ -1,8 +1,8 @@
 <a href="https://corvus.gent/logo">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/corvus-flight-dark.gif">
-    <source media="(prefers-color-scheme: light)" srcset="assets/corvus-flight-light.gif">
-    <img align="right" src="assets/corvus-flight-light.gif" width="144" alt="Corvus in flight">
+    <source media="(prefers-color-scheme: dark)" srcset="https://corvus.gent/assets/readme/corvus-flight-dark-80pp2m08.gif">
+    <source media="(prefers-color-scheme: light)" srcset="https://corvus.gent/assets/readme/corvus-flight-light-bzh525b8.gif">
+    <img align="right" src="https://corvus.gent/assets/readme/corvus-flight-light-bzh525b8.gif" width="144" alt="Corvus in flight">
   </picture>
 </a>
 
@@ -36,7 +36,7 @@ I'm building a playable Rubik's Cube for Corvus. Its lab lets you step through a
 
 **380 commits in 14 days** on Corvus’s main branch, including contributors. Dates are in Brussels time.
 
-![Bar chart of daily commits to Corvus main, November 7–20, 2026](assets/coding-obsession.svg)
+![Bar chart of daily commits to Corvus main, November 7–20, 2026](https://corvus.gent/assets/readme/coding-obsession-wmvvelhe.svg)
 
 [More Corvus build stats](https://corvus.gent/built#shipping)
 
@@ -46,5 +46,5 @@ I'm building a playable Rubik's Cube for Corvus. Its lab lets you step through a
 
 | Whitney | Captain Squawk |
 | :---: | :---: |
-| <a href="https://github.com/gabe-maxxing/stayawake"><img src="assets/whitney-terminal.gif" width="380" alt="Whitney animating inside the stayawake terminal"></a> | <a href="https://corvus.gent/hackersbay"><img src="assets/captain-squawk.gif" width="160" alt="Captain Squawk typing and squawking in pixel art"></a> |
+| <a href="https://github.com/gabe-maxxing/stayawake"><img src="https://corvus.gent/assets/court/whitney-terminal-ixd6cgh1.gif" width="380" alt="Whitney animating inside the stayawake terminal"></a> | <a href="https://corvus.gent/hackersbay"><img src="https://corvus.gent/assets/court/captain-squawk-fdqqfvpr.gif" width="160" alt="Captain Squawk typing and squawking in pixel art"></a> |
 | The [stayawake](https://github.com/gabe-maxxing/stayawake) watchdog. | The [Hackers Bay](https://corvus.gent/hackersbay) parrot. |
