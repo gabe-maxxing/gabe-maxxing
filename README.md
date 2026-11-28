@@ -98,3 +98,5 @@ Corvus main · all contributors<br>
 <code>[PROCESS EXITED]</code> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cursor.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cursor-light.svg"><img src="./assets/cursor-light.svg" width="16" height="20" alt="Blinking terminal cursor"></picture>
 
 [`sudo sponsor gabe`](https://github.com/sponsors/gabe-maxxing) · `sponsors slot reserved`
+
+> [`sudo support corvus  // goal: €1,000`](https://corvus.gent/support)
