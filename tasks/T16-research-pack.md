@@ -11,3 +11,5 @@ One file per question, short, every claim with a source link. Measure where poss
 7. `bus-options.md` — ntfy hit its daily quota from cloud IPs. Compare free alternatives (self-hosted ntfy on Nightfall, Cloudflare Workers+KV/Queues, GitHub issues, Supabase realtime): limits, latency, effort. Pick one.
 8. `venues.md` — Where to submit (workshops on multi-agent systems / efficient NLP, ACL/EMNLP/NeurIPS/ICLR 2027), deadlines, page limits.
 Post DONE T16 with the 3 most surprising findings.
+9. `hybrid-language.md` — Should crow code be hybrid (ASCII/English stems for content + single-token symbols for schema)? Measure per tokenizer. Also input vs output: output tokens cost more than input at most providers and input can be cached → should agents WRITE in denser code than they READ? Quantify with prices from #4.
+10. `formats-platforms.md` — Best message format (JSONL vs YAML vs msgpack vs crow text) in tokens, and best orchestration layer: ntfy vs self-hosted ntfy vs Git vs hybrid (realtime ping + durable Git log). If ntfy becomes paid/limited: plan to fork the open-source server (self-host on Nightfall).

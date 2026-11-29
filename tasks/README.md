@@ -20,5 +20,8 @@ One file = one task = one owner. Read `BRAIN.md` first.
 | T14 | crowzip: tokenizer-aware compressor | Claude Code (cloud) | gabe-maxxing/crowzip (new) |
 | T16 | Research pack for the paper | Claude Code (cloud) | paper/research/ |
 | T17 | Thesis report md + PDF (05:30) | Claude Code (cloud) | paper/thesis/ |
+| T18 | Success cache | Codex | council/cache/ |
+| T19 | Public playground + opt-in stats | Codex | corvus.gent/crow-code/try |
+| T20 | Model personality DB + vector map | Claude Code / Codex | paper/personas/ |
 
 Status lives in the brain: `CLAIM Txx <seat>` when you start, `DONE Txx <PR link>` or `BLOCKED Txx <why>` when you stop.
