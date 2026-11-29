@@ -1,8 +1,8 @@
 <a href="https://gabe-maxxing.github.io/corvus-noctis/app/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/boot.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/boot-light.svg">
-    <img src="./assets/boot-light.svg" width="900" alt="Boot Corvus Noctis v0.2.0 for aarch64. The raven holds a lantern. Open the OS in your browser.">
+    <source media="(prefers-color-scheme: dark)" srcset="https://corvus.gent/assets/readme/boot-u4abl145.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://corvus.gent/assets/readme/boot-light-bnejgvw5.svg">
+    <img src="https://corvus.gent/assets/readme/boot-light-bnejgvw5.svg" width="900" alt="Boot Corvus Noctis v0.2.0 for aarch64. The raven holds a lantern. Open the OS in your browser.">
   </picture>
 </a>
 
@@ -101,9 +101,9 @@ Corvus main · all contributors<br>
 07–20 nov 2026 · Brussels time</samp>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/htop.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/htop-light.svg">
-  <img src="./assets/htop-light.svg" width="900" alt="Daily commits for 7–20 November. Peak 62 on 8 November.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://corvus.gent/assets/readme/htop-izjefda7.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://corvus.gent/assets/readme/htop-light-oecloqu6.svg">
+  <img src="https://corvus.gent/assets/readme/htop-light-oecloqu6.svg" width="900" alt="Daily commits for 7–20 November. Peak 62 on 8 November.">
 </picture>
 
 [`open coding stats ↗`](https://corvus.gent/built#shipping) · [`original chart`](./assets/coding-obsession.svg)
@@ -111,14 +111,14 @@ Corvus main · all contributors<br>
 ## `$ ps aux | grep pets`
 
 `pid 01` · [`Whitney / stayawake`](https://github.com/gabe-maxxing/stayawake)<br>
-<a href="https://github.com/gabe-maxxing/stayawake"><img src="./assets/whitney-terminal.gif" width="380" alt="Whitney animating inside the stayawake terminal"></a>
+<a href="https://github.com/gabe-maxxing/stayawake"><img src="https://corvus.gent/assets/court/whitney-terminal-ixd6cgh1.gif" width="380" alt="Whitney animating inside the stayawake terminal"></a>
 
 `pid 02` · [`Captain Squawk / The Hackers Bay`](https://corvus.gent/hackersbay)<br>
-<a href="https://corvus.gent/hackersbay"><img src="./assets/captain-squawk.gif" width="160" alt="Captain Squawk typing and squawking in pixel art"></a>
+<a href="https://corvus.gent/hackersbay"><img src="https://corvus.gent/assets/court/captain-squawk-fdqqfvpr.gif" width="160" alt="Captain Squawk typing and squawking in pixel art"></a>
 
 ---
 
-<code>[PROCESS EXITED]</code> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cursor.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cursor-light.svg"><img src="./assets/cursor-light.svg" width="16" height="20" alt="Blinking terminal cursor"></picture>
+<code>[PROCESS EXITED]</code> <picture><source media="(prefers-color-scheme: dark)" srcset="https://corvus.gent/assets/readme/cursor-4bwxsr0a.svg"><source media="(prefers-color-scheme: light)" srcset="https://corvus.gent/assets/readme/cursor-light-bg3w8a5k.svg"><img src="https://corvus.gent/assets/readme/cursor-light-bg3w8a5k.svg" width="16" height="20" alt="Blinking terminal cursor"></picture>
 
 [`sudo sponsor gabe`](https://github.com/sponsors/gabe-maxxing) · `sponsors slot reserved`
 
