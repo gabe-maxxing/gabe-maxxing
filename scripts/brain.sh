@@ -5,6 +5,7 @@
 #   brain.sh steer                                         # newest steer lines (12 h)
 # Every line goes to ntfy AND to the bus PR (wakes Claude Code instantly). If gh is missing,
 # the line is committed to brain/bus/inbox.md on branch brain/bus, which also wakes Claude via CI.
+# Codex DONE/BLOCKED lines also go to the dated inbox on main, including when ntfy succeeds.
 # Never put keys, tokens or amounts in a line.
 set -euo pipefail
 
@@ -34,32 +35,79 @@ via_bus_pr() {  # comment on the bus PR → instant wake for Claude Code
   gh pr comment "$pr" -R "$REPO" --body "$1" >/dev/null
 }
 
-via_bus_branch() {  # no gh: commit to brain/bus → CI on the bus PR → Claude Code wakes
-  local dir; dir=$(mktemp -d)
-  git clone -q --depth 5 --branch "$BUS_BRANCH" "https://github.com/${REPO}.git" "$dir" || return 1
-  printf '%s UTC · %s · %s\n' "$(date -u +'%F %H:%M')" "$SEAT" "$1" >> "$dir/brain/bus/inbox.md"
-  ( cd "$dir" && git add brain/bus/inbox.md && git commit -q -m "bus: ${1:0:60}" \
-      && { git push -q origin "$BUS_BRANCH" || { git pull -q --rebase origin "$BUS_BRANCH" && git push -q origin "$BUS_BRANCH"; }; } )
-  local rc=$?; rm -rf "$dir"; return $rc
-}
+# Use a disposable checkout so reporting never touches the caller's task branch.
+append_to_branch() (
+  local branch=$1 path=$2 stamp=$3 line=$4 attempt dir
+  dir=$(mktemp -d) || return 1
+  trap 'rm -rf -- "$dir"' EXIT
+  git clone -q --depth 1 --branch "$branch" "https://github.com/${REPO}.git" "$dir" || return 1
+  cd "$dir" || return 1
+  for attempt in 1 2 3; do
+    # Another seat can append at the same EOF. Reapply to its new tip after a rejected push.
+    git checkout -q --detach "origin/$branch" || return 1
+    git pull -q --rebase origin "$branch" || return 1
+    if [[ $branch == main && -f $path ]] &&
+       cut -d' ' -f2- "$path" | grep -Fx -- "UTC · $SEAT · $line" >/dev/null; then
+      return 0
+    fi
+    mkdir -p "$(dirname "$path")" || return 1
+    if [[ -s $path && -n $(tail -c 1 "$path") ]]; then printf '\n' >> "$path" || return 1; fi
+    printf '%s UTC · %s · %s\n' "$stamp" "$SEAT" "$line" >> "$path" || return 1
+    git add -- "$path" && git commit -q -m "Record ${line%% *} from $SEAT" || return 1
+    if git push -q origin "HEAD:refs/heads/$branch"; then return 0; fi
+    echo "brain.sh: push to $branch failed (attempt $attempt/3)" >&2
+  done
+  return 1
+)
 
 post() {
-  local line="$1" ok=0
-  [ -n "$line" ] || die "empty line"
-  if via_ntfy "$BRAIN" "$line"; then echo "ntfy: ok"; ok=1; else echo "ntfy: failed (429?)"; fi
-  if via_bus_pr "$line"; then echo "bus PR: ok"; ok=1
-  elif via_bus_branch "$line"; then echo "bus branch: ok"; ok=1
-  else echo "bus: failed"; fi
-  [ "$ok" = 1 ] || die "nothing reached the brain. Print the line and ask Gabe to paste it: $line"
+  local line="$1" stamp failed=0
+  [[ -n $line && $line != *$'\n'* && $line != *$'\r'* ]] || die "expected one nonempty line"
+  if [[ $SEAT == codex && $line =~ ^(DONE|BLOCKED)([[:space:]]|$) &&
+        ! $line =~ ^(DONE|BLOCKED)\ T[0-9]+\ codex\ .+ ]]; then
+    die "expected DONE or BLOCKED followed by the task ID, codex and the report"
+  fi
+  stamp=$(date -u +'%F %H:%M')
+  if via_ntfy "$BRAIN" "$line"; then echo "ntfy: ok"; else echo "ntfy: unavailable"; fi
+  if [[ $SEAT == codex && $line =~ ^(DONE|BLOCKED)\  ]]; then
+    if append_to_branch main "brain/inbox/${stamp% *}.md" "${stamp#* }" "$line"; then echo "main inbox: ok"
+    else echo "main inbox: failed" >&2; failed=1; fi
+  fi
+  if via_bus_pr "$line"; then echo "bus PR: ok"
+  elif append_to_branch "$BUS_BRANCH" brain/bus/inbox.md "$stamp" "$line"; then echo "bus branch: ok"
+  else echo "bus: failed" >&2; failed=1; fi
+  (( failed == 0 )) || die "incomplete delivery; retry the reported line: $line"
 }
 
-answers_since() {  # $1 = task, $2 = unix start, $3 = ISO start
-  local pat="ANSWER $1 ${SEAT}"
-  curl -s -m 15 "${STEER}/raw?poll=1&since=$2" 2>/dev/null | grep -i -m1 "^${pat}" || true
-  local pr
-  if pr=$(bus_pr); then
-    gh api "repos/${REPO}/issues/${pr}/comments?per_page=100" \
-      --jq ".[] | select(.created_at >= \"$3\") | .body" 2>/dev/null | grep -i -m1 "^${pat}" || true
+# GitHub supplies the author association. Read the public bus with curl + jq if gh is absent.
+bus_replies() {
+  local since=$1 pr endpoint page=1 json
+  pr=$(bus_pr) || pr=15
+  endpoint="repos/${REPO}/issues/$pr/comments?per_page=100&since=$since"
+  local filter='.[] | select(.author_association == "OWNER" or .author_association == "MEMBER" or .author_association == "COLLABORATOR") | .created_at + " " + (.body | split("\n")[0])'
+  if have gh && gh api --paginate "$endpoint" --jq "$filter" 2>/dev/null; then return; fi
+  have jq || return 1
+  while json=$(curl -fsS -m 15 "https://api.github.com/$endpoint&page=$page"); do
+    jq -r "$filter" <<< "$json" || return 1
+    [[ $(jq length <<< "$json") == 100 ]] || return 0
+    page=$((page + 1))
+  done
+  return 1
+}
+
+answers_since() {
+  local prefix="ANSWER $1 $SEAT " since=$3 rows created line
+  if rows=$(bus_replies "$since"); then
+    while read -r created line; do
+      if [[ $created < $since || $line != "$prefix"* ]]; then continue; fi
+      printf '%s\n' "$line"; return 0
+    done <<< "$rows"
+  else
+    # On a minimal seat the prompt directs Codex to confirm this hint with the reviewer.
+    curl -fsS -m 15 "${STEER}/raw?poll=1&since=$2" 2>/dev/null |
+      while IFS= read -r line; do
+        if [[ $line == "$prefix"* ]]; then printf 'Unconfirmed ntfy reply; verify on the bus: %s\n' "$line"; break; fi
+      done || true
   fi
 }
 
@@ -70,7 +118,7 @@ ask() {
   post "HELP ${task} ${SEAT} ${q}"
   echo "waiting up to ${minutes} min for: ANSWER ${task} ${SEAT} ..."
   while [ "$(date -u +%s)" -lt "$deadline" ]; do
-    got=$(answers_since "$task" "$start" "$iso" | head -1)
+    got=$(answers_since "$task" "$start" "$iso")
     if [ -n "$got" ]; then echo "$got"; return 0; fi
     sleep 60
   done
@@ -81,7 +129,7 @@ ask() {
 steer() {
   curl -s -m 15 "${STEER}/raw?poll=1&since=12h" || true
   if pr=$(bus_pr); then
-    gh api "repos/${REPO}/issues/${pr}/comments?per_page=100" --jq '.[].body' 2>/dev/null \
+    gh api --paginate "repos/${REPO}/issues/${pr}/comments?per_page=100" --jq '.[].body' 2>/dev/null \
       | grep -iE "^(STEER|ANSWER) " | tail -20 || true
   fi
 }
