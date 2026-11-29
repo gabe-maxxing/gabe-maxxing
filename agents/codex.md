@@ -6,7 +6,7 @@
 
 ## Kickoff (Gabe pastes)
 ```
-You are Codex on the Corvus shared brain. Read BRAIN.md and brain/STEER.md in gabe-maxxing/gabe-maxxing, then the newest steer: curl -s "https://ntfy.sh/corvus-steer-1729/raw?poll=1&since=12h". Take the next task in tasks/README.md whose Owner is Codex, post your CLAIM before starting, build it on night/<txx>-<slug> and open a PR. No keys in code or brain.
+You are Codex on the Corvus shared brain. Read BRAIN.md and brain/STEER.md in gabe-maxxing/gabe-maxxing, then the newest steer: scripts/brain.sh steer. Take the next task in tasks/README.md whose Owner is Codex, post your CLAIM before starting, build it on night/<txx>-<slug> and open a PR. No keys in code or brain.
 
 RELAY (mandatory, from a clone of gabe-maxxing/gabe-maxxing):
 Post every CLAIM, DONE and BLOCKED with scripts/brain.sh post. Example:

@@ -2,17 +2,19 @@
 //!   brainbus check "<line>"           validate a line before posting (exit 1 = do not send)
 //!   brainbus replay <files...>        replay real brain logs, print measured report
 //!   brainbus sim                      run the simulations (seed 1729), print CSV
-use brainbus::{check, replay, sim, LineError};
+use brainbus::{config::Config, check, replay, sim, LineError};
 use std::{env, fs, process::exit};
 
 fn main() {
     let args: Vec<String> = env::args().skip(1).collect();
+    let config = Config::load().unwrap_or_else(|e| { eprintln!("configuration: {e}"); exit(2) });
     match args.first().map(String::as_str) {
+        Some("config") => println!("{}", serde_json::to_string(&config).unwrap()),
         Some("check") => {
             let line = args[1..].join(" ");
-            match check(&line) {
+            match check(&line, &config.seats, config.max_line_length) {
                 Ok(l) => println!("ok {:?} {} {} p{}", l.op, l.task, l.seat, l.op.priority()),
-                Err(LineError::TooLong(n)) => { eprintln!("too long: {n} > {} chars. Put the details in a file or PR and post the link.", brainbus::MAX_LINE); exit(1) }
+                Err(LineError::TooLong(n)) => { eprintln!("too long: {n} > {} chars. Put the details in a file or PR and post the link.", config.max_line_length); exit(1) }
                 Err(LineError::Secret(w)) => { eprintln!("refused: looks like a {w}. Never post secrets."); exit(1) }
                 Err(e) => { eprintln!("bad line: {e:?}. Format: OP Txx seat text (OP = CLAIM|BEAT|DONE|BLOCKED|HELP|ANSWER|WILL|RELEASE|REPORT|STEER)"); exit(1) }
             }
@@ -20,23 +22,23 @@ fn main() {
         Some("replay") => {
             let mut ev = vec![];
             for p in &args[1..] {
-                let src = fs::read_to_string(p).unwrap_or_default();
+                let src = fs::read_to_string(p).unwrap_or_else(|e| { eprintln!("{p}: {e}"); exit(1) });
                 let name = p.rsplit('/').next().unwrap_or(p);
                 let date = name.get(0..10).unwrap_or("1970-01-01");
-                if p.contains("/inbox/") || p.contains("bus/inbox") {
-                    ev.extend(replay::parse_inbox(date, &src, if p.contains("bus/") { "bus" } else { "inbox" }));
+                if p.split('/').any(|part| part == "inbox") || p.ends_with("bus/inbox.md") {
+                    ev.extend(replay::parse_inbox(date, &src, if p.contains("bus/") { "bus" } else { "inbox" }, &config.seats));
                 } else if date.chars().nth(4) == Some('-') {
-                    ev.extend(replay::parse_mirror(date, &src));
+                    ev.extend(replay::parse_mirror(date, &src, &config.seats));
                 }
             }
-            let r = replay::analyse(ev, 1);
+            let r = replay::analyse(ev, &config);
             println!("metric,value");
             for (k, v) in [("events", r.events as f64), ("seats", r.seats as f64), ("tasks", r.tasks as f64),
                 ("chars_mean", r.chars_mean), ("chars_p50", r.chars_p50 as f64), ("chars_max", r.chars_max as f64),
-                ("over_280", r.over_limit as f64), ("bytes_now", r.bytes_now as f64), ("bytes_dma", r.bytes_dma as f64),
+                (&*format!("over_{}", config.max_line_length), r.over_limit as f64), ("bytes_now", r.bytes_now as f64), ("bytes_dma", r.bytes_dma as f64),
                 ("duplicates_qos1", r.duplicates as f64), ("arbitration_losses", r.arbitration_losses as f64),
                 ("pages_naive", r.pages_naive as f64), ("pages_policy_now", r.pages_policy_now as f64),
-                ("digests", r.digests as f64), ("lines_needing_gabe", r.human_lines as f64)] {
+                ("digests", r.digests as f64), (&*format!("lines_needing_{}", config.human_seat), r.human_lines as f64)] {
                 println!("{k},{v:.1}");
             }
             for (op, n) in r.by_op { println!("op_{op},{n}"); }

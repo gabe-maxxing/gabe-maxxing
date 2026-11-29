@@ -6,6 +6,9 @@ description = "Corvus shared-brain bus: line ISA, priorities, leases, last will,
 license = "MIT"
 
 [dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
 
 [profile.release]
 opt-level = 3

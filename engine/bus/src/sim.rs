@@ -1,5 +1,5 @@
 //! Deterministic simulations (seed 1729). Every number they print is SIMULATED, not observed;
-//! the paper labels them that way. Parameters mirror the real night of 29 Nov 2026.
+//! the paper labels them that way. The scenarios use a fixed workload.
 use crate::{parse, Ledger, Outcome};
 
 pub struct Rng(u64);
@@ -68,6 +68,7 @@ pub struct CrashStats { pub crashes: usize, pub mean_recovery_min: f64, pub fals
 /// (3 × beat, like ROS 2 liveliness), WILL fired by the ledger. Either way a free seat polls
 /// every `poll` s to notice.
 pub fn crash_recovery(n: usize, p_crash: f64, heartbeat: bool, poll: f64, rng: &mut Rng) -> CrashStats {
+    let seats = vec![String::from("builder")];
     let mut st = CrashStats::default();
     let mut rec = vec![];
     for i in 0..n {
@@ -77,13 +78,13 @@ pub fn crash_recovery(n: usize, p_crash: f64, heartbeat: bool, poll: f64, rng: &
         let mut b = Ledger::new();
         b.lease = if heartbeat { 45 * 60 } else { 2 * 3600 };
         let task = format!("T{}", 100 + i % 900);
-        b.apply(&parse(&format!("CLAIM {task} codex"), None).unwrap(), 0);
+        b.apply(&parse(&format!("CLAIM {task} builder"), None, &seats).unwrap(), 0);
         let mut t = 0.0f64;
         if heartbeat {
             loop {
                 t += 900.0;
                 if t >= crash_at.min(work) { break; }
-                b.apply(&parse(&format!("BEAT {task} codex"), None).unwrap(), t as i64);
+                b.apply(&parse(&format!("BEAT {task} builder"), None, &seats).unwrap(), t as i64);
             }
         }
         // a second seat polls; it takes over when the ledger says the lease expired

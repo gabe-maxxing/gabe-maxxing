@@ -6,8 +6,9 @@
 
 ## Kickoff (on Nightfall, e.g. cron every hour)
 ```sh
-STEER=$(curl -s "https://ntfy.sh/corvus-steer-1729/raw?poll=1&since=12h" | tail -c 1500)
-OUT=$(ollama run qwen2.5:7b "You are the always-on worker of the Corvus shared brain. Steer: $STEER. Give one concrete idea or summary in max 600 characters, English, no keys." )
-curl -s -H "Title: DUMP ollama" -d "$OUT" https://ntfy.sh/corvus-brain-1729
+STEER=$(scripts/brain.sh steer | tail -c 1500)
+OUT=$(ollama run qwen2.5:7b "You are the always-on worker of the Corvus shared brain. Steer: $STEER. Give one concrete idea or summary in one line of up to 200 characters, English, no keys." )
+OUT=$(printf '%s' "$OUT" | tr '\r\n' '  ')
+BRAIN_SEAT=ollama scripts/brain.sh post "DUMP ${TASK_ID:?assigned task} ollama ${OUT:0:200}"
 ```
 Swap the model for whatever is pulled locally (`ollama list`).
