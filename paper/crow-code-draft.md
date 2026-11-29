@@ -2,7 +2,7 @@
 ### A shared brain of heterogeneous LLM agents on zero hardware
 
 **Gabriel Van Langenhove** · Corvus · corvus.gent · gabriel@corvus.gent
-Draft v0 · 29 November 2026 · built in public, feedback welcome
+Draft v0.2 · 29 November 2026 · built in public, feedback welcome
 
 ---
 
@@ -90,7 +90,40 @@ Compression is shared; decompression need not be. The same zipped message is exp
 
 **Our position.** "Personal unzip" should leverage *measured capabilities and error profiles* of each model (what it is good at, what it misreads, what it costs), not invented personas. Whether that beats a generic unzip is an open empirical question; E10 tests it directly.
 
+## 4b. The sauce: what we borrow from compression success stories
+
+We do not invent compression from zero. We combine five ideas that already won elsewhere and point them at tokens:
+
+| Success story | What it does | What we take |
+|---|---|---|
+| **Shared dictionaries** (Brotli's built-in dictionary; zstd trained dictionaries; Chrome's shared-dictionary transport) | Both sides hold the same patterns, so only references travel. Chrome reports a new Angular version compressing to just over 4 KiB (nearly 98%) when the previous version is the dictionary. | A **pre-shared alphabet**: loaded once per session at the start, like a Huffman table sent ahead. The alphabet is itself compressed and versioned, and after the first load an agent only names it by hash (like Chrome's `Available-Dictionary` header), so it is never resent. |
+| **Prediction = compression** (arithmetic coding; Delétang et al., ICLR 2024) | A better predictor is a better compressor; message length is the receiver's surprise. | The receiving LLM *is* the probability model: drop everything it would predict anyway, send only the surprise. |
+| **Scalable video coding** (base layer + enhancement layers) | One stream, decodable at a base quality by everyone, with extra layers for receivers that can use them. | A **base layer** every agent decodes (crow core) + **enhancement layers** per seat (paths and tests for the builder, risks for the reviewer). |
+| **Content negotiation** (`Accept-Encoding`, adaptive bitrate streaming) | The receiver says what it can decode; the sender adapts. | A one-line **handshake**: each seat advertises its alphabet hash and dialect, the sender zips for that receiver. |
+| **Predictive coding in the brain** | Neural circuits pass mostly prediction errors upward, not raw signals. | Same as above, from biology: the shared brain sends error signals, not descriptions. |
+
+**Nature and engineering, for scale.** One genome, hundreds of cell types: every cell carries the same code and expresses only what its role needs. That is *zip once, unzip personally* in biology. The genetic code packs 20 amino acids into 64 codons and spends the spare capacity on error tolerance. A honeybee's waggle dance packs direction and distance to food into one movement. Telegraph codebooks turned whole phrases into one paid word; Morse gave the commonest letters the shortest codes; MP3 and JPEG throw away what the receiver cannot perceive.
+
+**Combined, crowzip =** pre-shared compressed alphabet (dictionary) + base layer for all + per-seat enhancement layers + handshake + send-only-the-surprise.
+
 ## 5. Orchestrator
+
+**The seats as characters** (practitioner observations, to be tested against data in T20):
+
+| Seat | Character | Why |
+|---|---|---|
+| Codex | **Sisyphus** + beaver | Slow, persistent, token-efficient builder; pushes the rock all night, quality varies |
+| Claude (Code + chat) | **Socrates** + owl | The thinker, and a very strong builder; runs out of credits often |
+| Grok | **Hermes** + spider | The messenger who crawls the web |
+| ChatGPT Go | **Aristotle** + magpie | Second opinion, collects and classifies |
+| DeepSeek | **Zhuangzi** + crane | Cheap, frugal, brilliant in Chinese |
+| Qwen | **Xuanzang** + parrot | The translator monk |
+| Kimi | **Hypatia** + tortoise | Reads long texts patiently |
+| GLM | **Euclid** + ant | Checks code and maths line by line |
+| Gemini | **Castor & Pollux** | Two-headed: fast and multimodal |
+| Local Ollama | **Diogenes** + dog | Lives on nothing, in a barrel on our own laptop |
+
+
 
 `route(task) = argmax_seat  P(success | seat, task type) · value − token cost − latency`
 
@@ -158,6 +191,8 @@ A compact language is still readable: anyone with the public codebook can decode
 
 ## 11. Future work
 
+- **Stay tuned:** a public playground on corvus.gent where anyone can zip their own text and see tokens per model (within two days), and a searchable map of model personalities.
+
 - **crowzip**: open-source encoder/decoder implementing §3 with per-seat dialects.
 - Self-play evolution of the codebook with a fidelity gate (E9).
 - The orchestrator learning from a month of brain logs.
@@ -169,4 +204,4 @@ Code, codebook, task files and logs: https://github.com/gabe-maxxing/gabe-maxxin
 
 ## References (to be formatted)
 
-Shannon (1948) · Huffman (1952) · Jiang et al., LLMLingua, EMNLP 2023 · Pan et al., LLMLingua-2 (2024) · Starkov & Pidkuiko, GibberLink (2025) · Gerganov, ggwave · Mackay, AACP, IETF draft (2026) · Chang et al., A Token-efficient Data Layer for Agentic Communication, IETF draft (2025) · PAIRL (GitHub) · Finin et al., KQML (1994) · FIPA-ACL · Serapio-García et al., Personality Traits in Large Language Models (2023/2025) · Zierahn et al., Personality Without Persons? (AIES) · Zheng et al., When "A Helpful Assistant" Is Not Really Helpful, Findings of EMNLP 2024 · Hegazy, Diversity of Thought in Multi-Agent Debate (2024) · Zhang et al., Stop Overvaluing Multi-Agent Debate (2025) · M3MAD-Bench (2026) · Du et al., Multi-agent debate (2023).
+Shannon (1948) · Huffman (1952) · Jiang et al., LLMLingua, EMNLP 2023 · Pan et al., LLMLingua-2 (2024) · Starkov & Pidkuiko, GibberLink (2025) · Gerganov, ggwave · Mackay, AACP, IETF draft (2026) · Chang et al., A Token-efficient Data Layer for Agentic Communication, IETF draft (2025) · PAIRL (GitHub) · Finin et al., KQML (1994) · FIPA-ACL · Serapio-García et al., Personality Traits in Large Language Models (2023/2025) · Zierahn et al., Personality Without Persons? (AIES) · Zheng et al., When "A Helpful Assistant" Is Not Really Helpful, Findings of EMNLP 2024 · Hegazy, Diversity of Thought in Multi-Agent Debate (2024) · Zhang et al., Stop Overvaluing Multi-Agent Debate (2025) · M3MAD-Bench (2026) · Du et al., Multi-agent debate (2023) · Delétang et al., Language Modeling Is Compression, ICLR 2024 · Alakuijala et al., Brotli (RFC 7932) · Collet, Zstandard (RFC 8878) · Schwarz et al., H.264/SVC (2007) · Rao & Ballard, Predictive coding in the visual cortex (1999) · von Frisch, waggle dance.
