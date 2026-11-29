@@ -1,0 +1,2156 @@
+{
+ "meta": {
+  "title": "Corvus model persona & capability database (T20)",
+  "version": "2026-11-29",
+  "built_by": "claude-code (night shift, T20)",
+  "accessed": "2026-11-29",
+  "rules": [
+   "Every number comes from a cited page read on the access date. No number is estimated or invented.",
+   "quality=verbatim: read from the page text. quality=summary: read from a tool's extracted summary of the page, not checked against the raw text; re-verify before citing in the paper.",
+   "null means the value was not found on the pages read. It does not mean zero.",
+   "practitioner_observations is Gabe's field notes: anecdotal, not evidence. It is kept apart from the sourced columns on purpose.",
+   "Prices are list prices in USD per 1M tokens for the standard tier and the lowest prompt-length tier, unless the note says otherwise. Prices change; re-check before use.",
+   "Artificial Analysis (AA) columns are as shown on its leaderboard: Intelligence Index, cost per task (USD), time per task (minutes), first answer token (seconds). AA names a model with a reasoning setting (e.g. 'Max'); that setting is recorded in aa.aa_name.",
+   "vendor_country is general knowledge (not from a fetched page) and is labelled as such."
+  ],
+  "derived_labels": {
+   "price_tier": "from list output price per 1M tokens: <=1 very cheap, <=5 cheap, <=15 mid, >15 expensive; local = runs on own hardware, no token bill. A deterministic label, not a claim from a source."
+  }
+ },
+ "sources": [
+  {
+   "id": "claude-models",
+   "title": "Anthropic: Models overview",
+   "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+   "quality": "verbatim"
+  },
+  {
+   "id": "claude-pricing",
+   "title": "Anthropic: Pricing",
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "quality": "verbatim"
+  },
+  {
+   "id": "openai-models",
+   "title": "OpenAI API: Models",
+   "url": "https://developers.openai.com/api/docs/models",
+   "quality": "summary",
+   "note": "OpenAI pricing page could not be fetched this run; OpenAI figures are from the models-page summary only."
+  },
+  {
+   "id": "openai-latest",
+   "title": "OpenAI API: Using the latest model",
+   "url": "https://developers.openai.com/api/docs/guides/latest-model",
+   "quality": "summary"
+  },
+  {
+   "id": "xai-pricing",
+   "title": "xAI: Pricing (last updated 2026-11-24)",
+   "url": "https://docs.x.ai/developers/pricing",
+   "quality": "verbatim"
+  },
+  {
+   "id": "xai-grok47",
+   "title": "xAI: grok-4.7 model page",
+   "url": "https://docs.x.ai/developers/models/grok-4.7",
+   "quality": "verbatim"
+  },
+  {
+   "id": "xai-models",
+   "title": "xAI: Models (markdown)",
+   "url": "https://docs.x.ai/docs/models.md",
+   "quality": "verbatim"
+  },
+  {
+   "id": "gemini-pricing",
+   "title": "Google: Gemini API pricing",
+   "url": "https://ai.google.dev/gemini-api/docs/pricing",
+   "quality": "verbatim"
+  },
+  {
+   "id": "gemini-models",
+   "title": "Google: Gemini API models",
+   "url": "https://ai.google.dev/gemini-api/docs/models",
+   "quality": "verbatim"
+  },
+  {
+   "id": "deepseek-pricing",
+   "title": "DeepSeek API: Models & Pricing",
+   "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+   "quality": "verbatim",
+   "note": "Table columns are not labelled by model; values mapped by column position (first = deepseek-flash)."
+  },
+  {
+   "id": "kimi-models",
+   "title": "Kimi API: model list",
+   "url": "https://platform.kimi.ai/docs/pricing/chat-k25",
+   "quality": "verbatim"
+  },
+  {
+   "id": "kimi-chat",
+   "title": "Kimi API: chat pricing",
+   "url": "https://platform.kimi.ai/docs/pricing/chat.md",
+   "quality": "verbatim",
+   "note": "Price table rows were empty in the fetched text; Kimi prices are null."
+  },
+  {
+   "id": "zai-pricing",
+   "title": "Z.ai: Pricing",
+   "url": "https://docs.z.ai/guides/overview/pricing",
+   "quality": "verbatim"
+  },
+  {
+   "id": "qwen37max",
+   "title": "Alibaba Cloud Model Studio: qwen3.7-max",
+   "url": "https://www.alibabacloud.com/help/en/model-studio/qwen3-7-max.md",
+   "quality": "verbatim"
+  },
+  {
+   "id": "aa-leaderboard",
+   "title": "Artificial Analysis: LLM leaderboard (Status: Current)",
+   "url": "https://artificialanalysis.ai/leaderboards/models?deprecation=all",
+   "quality": "verbatim",
+   "note": "First ~40% of the page read verbatim; rows not in that part were not used."
+  },
+  {
+   "id": "ollama-library",
+   "title": "Ollama: model library",
+   "url": "https://www.ollama.com/library",
+   "quality": "verbatim"
+  },
+  {
+   "id": "bhandari2025",
+   "title": "Bhandari, Naseem, Datta, Fay, Nasim (2025). Evaluating Personality Traits in Large Language Models: Insights from Psychological Questionnaires. WWW Companion '25.",
+   "url": "https://arxiv.org/abs/2502.05248",
+   "quality": "verbatim"
+  },
+  {
+   "id": "serapio2023",
+   "title": "Serapio-García et al. Personality Traits in Large Language Models (arXiv 2307.00184).",
+   "url": "https://arxiv.org/abs/2307.00184",
+   "quality": "verbatim (partial)"
+  },
+  {
+   "id": "zheng2024",
+   "title": "Zheng, Pei, Logeswaran, Lee, Jurgens (2024). When \"A Helpful Assistant\" Is Not Really Helpful: Personas in System Prompts Do Not Improve Performances of LLMs. Findings of EMNLP 2024.",
+   "url": "https://aclanthology.org/2024.findings-emnlp.888/",
+   "quality": "verbatim"
+  },
+  {
+   "id": "persona-vectors",
+   "title": "Anthropic (2025). Persona vectors: monitoring and controlling character traits in language models.",
+   "url": "https://www.anthropic.com/research/persona-vectors",
+   "quality": "verbatim"
+  },
+  {
+   "id": "assistant-axis",
+   "title": "Anthropic (2026). The assistant axis.",
+   "url": "https://www.anthropic.com/research/assistant-axis",
+   "quality": "verbatim"
+  },
+  {
+   "id": "helm",
+   "title": "Stanford CRFM (2022). Holistic Evaluation of Language Models (HELM).",
+   "url": "https://crfm.stanford.edu/2022/11/17/helm.html",
+   "quality": "verbatim"
+  },
+  {
+   "id": "openllm-old",
+   "title": "Hugging Face: Open LLM Leaderboard Archive (org page)",
+   "url": "https://huggingface.co/open-llm-leaderboard-old",
+   "quality": "verbatim"
+  }
+ ],
+ "not_read": [
+  {
+   "url": "https://lmarena.ai/leaderboard/text/coding",
+   "why": "fetch refused (permission/provenance) in this unattended run"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12183331",
+   "why": "fetch refused; 'Large Language Models Demonstrate Distinct Personality Profiles' (2025) not used"
+  },
+  {
+   "url": "https://ojs.aaai.org/index.php/AIES/article/download/43359/50919/47465",
+   "why": "anti-bot page; AIES validity paper not used"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/pricing",
+   "why": "fetch refused; OpenAI prices rest on the models-page summary"
+  }
+ ],
+ "models": [
+  {
+   "id": "claude-fable-5-2",
+   "name": "Claude Fable 5.2",
+   "vendor": "Anthropic",
+   "family": "Claude",
+   "corvus_seat": "Claude (gabriel / kekexgabe), Claude Code",
+   "access": "API",
+   "model_id": {
+    "value": "claude-fable-5-2",
+    "src": [
+     "claude-models"
+    ]
+   },
+   "vendor_positioning": {
+    "value": "For demanding reasoning and long-horizon agentic work",
+    "src": [
+     "claude-models"
+    ]
+   },
+   "context_tokens": {
+    "value": 1000000,
+    "src": [
+     "claude-models"
+    ]
+   },
+   "max_output_tokens": {
+    "value": 128000,
+    "src": [
+     "claude-models"
+    ]
+   },
+   "price": {
+    "input": 8,
+    "output": 40,
+    "note": "cache hit $0.20/MTok",
+    "src": [
+     "claude-pricing"
+    ]
+   },
+   "latency_label": {
+    "value": "Moderate (vendor's comparative latency)",
+    "src": [
+     "claude-models"
+    ]
+   },
+   "knowledge_cutoff": {
+    "value": "Jun 2026",
+    "src": [
+     "claude-models"
+    ]
+   },
+   "capabilities": {
+    "value": [
+     "text and image input",
+     "tool use",
+     "vision",
+     "multilingual"
+    ],
+    "src": [
+     "claude-models"
+    ]
+   },
+   "aa": {
+    "aa_name": "Claude Fable 5.2 Max",
+    "intelligence_index": 65,
+    "cost_per_task_usd": 26.54,
+    "time_per_task_min": 40.4,
+    "first_answer_token_s": 239.86,
+    "src": [
+     "aa-leaderboard"
+    ]
+   },
+   "strengths": [
+    {
+     "value": "Highest AA Intelligence Index in this table (65); AA headline names it the highest-intelligence model",
+     "src": [
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "weaknesses": [
+    {
+     "value": "Highest list price and highest AA cost per task ($26.54) and time per task (40.4 min) in this table",
+     "src": [
+      "claude-pricing",
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "psychometric": {
+    "value": null,
+    "note": "No published psychometric profile of this version found in the sources read."
+   },
+   "typical_errors": {
+    "value": null
+   },
+   "practitioner_observations": {
+    "author": "Gabe",
+    "status": "anecdotal, not evidence",
+    "text": "Claude = thinker and very strong builder, runs out of credits often.",
+    "applies_to": "Claude family (note does not name a version)"
+   },
+   "vendor_country": {
+    "value": "United States",
+    "src": [],
+    "note": "general knowledge, not taken from a fetched page"
+   }
+  },
+  {
+   "id": "claude-opus-5-5",
+   "name": "Claude Opus 5.5",
+   "vendor": "Anthropic",
+   "family": "Claude",
+   "corvus_seat": "Claude (gabriel / kekexgabe), Claude Code",
+   "access": "API",
+   "model_id": {
+    "value": "claude-opus-5-5",
+    "src": [
+     "claude-models"
+    ]
+   },
+   "vendor_positioning": {
+    "value": "For long-running agentic coding and knowledge work",
+    "src": [
+     "claude-models"
+    ]
+   },
+   "context_tokens": {
+    "value": 1000000,
+    "src": [
+     "claude-models"
+    ]
+   },
+   "max_output_tokens": {
+    "value": 128000,
+    "src": [
+     "claude-models"
+    ]
+   },
+   "price": {
+    "input": 4,
+    "output": 20,
+    "note": "cache hit $0.20/MTok",
+    "src": [
+     "claude-pricing"
+    ]
+   },
+   "latency_label": {
+    "value": "Moderate (vendor's comparative latency)",
+    "src": [
+     "claude-models"
+    ]
+   },
+   "knowledge_cutoff": {
+    "value": "Jun 2026",
+    "src": [
+     "claude-models"
+    ]
+   },
+   "capabilities": {
+    "value": [
+     "text and image input",
+     "tool use",
+     "vision",
+     "multilingual"
+    ],
+    "src": [
+     "claude-models"
+    ]
+   },
+   "aa": {
+    "aa_name": "Claude Opus 5.5 Max",
+    "intelligence_index": 59,
+    "cost_per_task_usd": 10.04,
+    "time_per_task_min": 24.7,
+    "first_answer_token_s": 334.1,
+    "src": [
+     "aa-leaderboard"
+    ]
+   },
+   "strengths": [
+    {
+     "value": "AA Intelligence Index 59; vendor recommends it as the default starting model",
+     "src": [
+      "aa-leaderboard",
+      "claude-models"
+     ]
+    }
+   ],
+   "weaknesses": [
+    {
+     "value": "AA cost per task $10.04, about 10x GPT-6.2 Sol ($1.01) at a similar index",
+     "src": [
+      "aa-leaderboard"
+     ]
+    },
+    {
+     "value": "Slowest AA first answer token in this table (334.10 s at Max reasoning)",
+     "src": [
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "psychometric": {
+    "value": null,
+    "note": "No published psychometric profile of this version found in the sources read."
+   },
+   "typical_errors": {
+    "value": null
+   },
+   "practitioner_observations": {
+    "author": "Gabe",
+    "status": "anecdotal, not evidence",
+    "text": "Claude = thinker and very strong builder, runs out of credits often.",
+    "applies_to": "Claude family (note does not name a version)"
+   },
+   "vendor_country": {
+    "value": "United States",
+    "src": [],
+    "note": "general knowledge, not taken from a fetched page"
+   }
+  },
+  {
+   "id": "claude-sonnet-5-5",
+   "name": "Claude Sonnet 5.5",
+   "vendor": "Anthropic",
+   "family": "Claude",
+   "corvus_seat": "Claude (gabriel / kekexgabe)",
+   "access": "API",
+   "model_id": {
+    "value": "claude-sonnet-5-5",
+    "src": [
+     "claude-models"
+    ]
+   },
+   "vendor_positioning": {
+    "value": "The best combination of speed and intelligence",
+    "src": [
+     "claude-models"
+    ]
+   },
+   "context_tokens": {
+    "value": 1000000,
+    "src": [
+     "claude-models"
+    ]
+   },
+   "max_output_tokens": {
+    "value": 128000,
+    "src": [
+     "claude-models"
+    ]
+   },
+   "price": {
+    "input": 2,
+    "output": 10,
+    "note": "cache hit $0.10/MTok",
+    "src": [
+     "claude-pricing"
+    ]
+   },
+   "latency_label": {
+    "value": "Fast (vendor's comparative latency)",
+    "src": [
+     "claude-models"
+    ]
+   },
+   "knowledge_cutoff": {
+    "value": "Jun 2026",
+    "src": [
+     "claude-models"
+    ]
+   },
+   "capabilities": {
+    "value": [
+     "text and image input",
+     "tool use",
+     "vision",
+     "multilingual"
+    ],
+    "src": [
+     "claude-models"
+    ]
+   },
+   "aa": {
+    "aa_name": "Claude Sonnet 5.5 Max",
+    "intelligence_index": 55,
+    "cost_per_task_usd": 10.02,
+    "time_per_task_min": 31.1,
+    "first_answer_token_s": 231.53,
+    "src": [
+     "aa-leaderboard"
+    ]
+   },
+   "strengths": [
+    {
+     "value": "Half Opus's list price per token; AA index 55",
+     "src": [
+      "claude-pricing",
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "weaknesses": [
+    {
+     "value": "AA cost per task ($10.02) is about the same as Opus 5.5, so the lower token price did not lower cost per task on AA's run",
+     "src": [
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "psychometric": {
+    "value": null
+   },
+   "typical_errors": {
+    "value": null
+   },
+   "practitioner_observations": {
+    "author": "Gabe",
+    "status": "anecdotal, not evidence",
+    "text": "Claude = thinker and very strong builder, runs out of credits often.",
+    "applies_to": "Claude family (note does not name a version)"
+   },
+   "vendor_country": {
+    "value": "United States",
+    "src": [],
+    "note": "general knowledge, not taken from a fetched page"
+   }
+  },
+  {
+   "id": "claude-haiku-5-5",
+   "name": "Claude Haiku 5.5",
+   "vendor": "Anthropic",
+   "family": "Claude",
+   "corvus_seat": null,
+   "access": "API",
+   "model_id": {
+    "value": "claude-haiku-5-5",
+    "src": [
+     "claude-models"
+    ]
+   },
+   "vendor_positioning": {
+    "value": "For high-volume, latency-sensitive tasks such as classification, extraction, and routing",
+    "src": [
+     "claude-models"
+    ]
+   },
+   "context_tokens": {
+    "value": 1000000,
+    "src": [
+     "claude-models"
+    ]
+   },
+   "max_output_tokens": {
+    "value": 128000,
+    "src": [
+     "claude-models"
+    ]
+   },
+   "price": {
+    "input": 0.1,
+    "output": 0.5,
+    "note": "prompts up to 100k tokens; over 100k: $0.50 in / $2.50 out",
+    "src": [
+     "claude-pricing"
+    ]
+   },
+   "latency_label": {
+    "value": "Fastest (vendor's comparative latency)",
+    "src": [
+     "claude-models"
+    ]
+   },
+   "knowledge_cutoff": {
+    "value": "Jun 2026",
+    "src": [
+     "claude-models"
+    ]
+   },
+   "capabilities": {
+    "value": [
+     "text and image input",
+     "tool use",
+     "vision",
+     "multilingual"
+    ],
+    "src": [
+     "claude-models"
+    ]
+   },
+   "aa": {
+    "aa_name": "Claude Haiku 5.5 Max",
+    "intelligence_index": 37,
+    "cost_per_task_usd": 0.41,
+    "time_per_task_min": 15.4,
+    "first_answer_token_s": 205.04,
+    "src": [
+     "aa-leaderboard"
+    ]
+   },
+   "strengths": [
+    {
+     "value": "Very cheap per token ($0.10/$0.50) and AA cost per task $0.41",
+     "src": [
+      "claude-pricing",
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "weaknesses": [
+    {
+     "value": "AA index 37, well below the larger Claude models",
+     "src": [
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "psychometric": {
+    "value": null
+   },
+   "typical_errors": {
+    "value": null
+   },
+   "practitioner_observations": null,
+   "vendor_country": {
+    "value": "United States",
+    "src": [],
+    "note": "general knowledge, not taken from a fetched page"
+   }
+  },
+  {
+   "id": "gpt-6-2-astra",
+   "name": "GPT-6.2 Astra",
+   "vendor": "OpenAI",
+   "family": "GPT / Codex",
+   "corvus_seat": "Codex (assumed: the field note says Codex, the model behind Codex is not stated)",
+   "access": "API",
+   "model_id": {
+    "value": "gpt-6.2-astra",
+    "src": [
+     "openai-models",
+     "openai-latest"
+    ],
+    "quality": "summary"
+   },
+   "vendor_positioning": {
+    "value": "Our most capable model for your hardest projects, from start to finish.",
+    "src": [
+     "openai-models"
+    ],
+    "quality": "summary"
+   },
+   "context_tokens": {
+    "value": 1050000,
+    "src": [
+     "openai-models"
+    ],
+    "quality": "summary"
+   },
+   "max_output_tokens": {
+    "value": 128000,
+    "src": [
+     "openai-models"
+    ],
+    "quality": "summary"
+   },
+   "price": {
+    "input": 8,
+    "output": 40,
+    "note": "from models-page summary; pricing page not read",
+    "src": [
+     "openai-models"
+    ],
+    "quality": "summary"
+   },
+   "latency_label": {
+    "value": null
+   },
+   "knowledge_cutoff": {
+    "value": "May 18, 2026",
+    "src": [
+     "openai-models"
+    ],
+    "quality": "summary"
+   },
+   "capabilities": {
+    "value": [
+     "functions",
+     "web search",
+     "file search",
+     "computer use",
+     "reasoning levels low..max"
+    ],
+    "src": [
+     "openai-models"
+    ],
+    "quality": "summary"
+   },
+   "aa": {
+    "aa_name": "GPT-6.2 Astra Max",
+    "intelligence_index": 62,
+    "cost_per_task_usd": 4.0,
+    "time_per_task_min": 16.8,
+    "first_answer_token_s": 177.67,
+    "src": [
+     "aa-leaderboard"
+    ]
+   },
+   "strengths": [
+    {
+     "value": "Second-highest AA index here (62) at $4.00 per task, cheaper and faster per task than Claude Fable 5.2 or Opus 5.5 on AA's run",
+     "src": [
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "weaknesses": [
+    {
+     "value": "List price $8/$40 per MTok (summary figure), same as Claude Fable 5.2",
+     "src": [
+      "openai-models"
+     ],
+     "quality": "summary"
+    }
+   ],
+   "psychometric": {
+    "value": "Older GPT versions only: GPT-4 and GPT-4o-mini scored highest on Agreeableness across BFI, HEXACO, Mini-IPIP, IPIP-NEO and TIPI (means 4.32 and 4.40 on 1-5). GPT-4o showed convergent validity r=0.90 between IPIP-NEO and BFI. Not measured on GPT-6.x; may not transfer.",
+    "src": [
+     "bhandari2025",
+     "serapio2023"
+    ]
+   },
+   "typical_errors": {
+    "value": null
+   },
+   "practitioner_observations": {
+    "author": "Gabe",
+    "status": "anecdotal, not evidence",
+    "text": "Codex = slow, token-efficient, persistent builder (Sisyphus), quality varies.",
+    "applies_to": "Codex (product); mapped to OpenAI rows by assumption"
+   },
+   "vendor_country": {
+    "value": "United States",
+    "src": [],
+    "note": "general knowledge, not taken from a fetched page"
+   }
+  },
+  {
+   "id": "gpt-6-2-sol",
+   "name": "GPT-6.2 Sol",
+   "vendor": "OpenAI",
+   "family": "GPT / Codex",
+   "corvus_seat": "Codex (assumed)",
+   "access": "API",
+   "model_id": {
+    "value": "gpt-6.2-sol",
+    "src": [
+     "openai-models"
+    ],
+    "quality": "summary"
+   },
+   "vendor_positioning": {
+    "value": "Our go-to model for everyday work, from coding to powering agents at scale.",
+    "src": [
+     "openai-models"
+    ],
+    "quality": "summary"
+   },
+   "context_tokens": {
+    "value": 1050000,
+    "src": [
+     "openai-models"
+    ],
+    "quality": "summary"
+   },
+   "max_output_tokens": {
+    "value": 128000,
+    "src": [
+     "openai-models"
+    ],
+    "quality": "summary"
+   },
+   "price": {
+    "input": 2,
+    "output": 10,
+    "note": "from models-page summary; pricing page not read",
+    "src": [
+     "openai-models"
+    ],
+    "quality": "summary"
+   },
+   "latency_label": {
+    "value": null
+   },
+   "knowledge_cutoff": {
+    "value": "Jun 1, 2026",
+    "src": [
+     "openai-models"
+    ],
+    "quality": "summary"
+   },
+   "capabilities": {
+    "value": [
+     "coding",
+     "agents"
+    ],
+    "src": [
+     "openai-models"
+    ],
+    "quality": "summary"
+   },
+   "aa": {
+    "aa_name": "GPT-6.2 Sol Max",
+    "intelligence_index": 57,
+    "cost_per_task_usd": 1.01,
+    "time_per_task_min": 11.7,
+    "first_answer_token_s": 125.96,
+    "src": [
+     "aa-leaderboard"
+    ]
+   },
+   "strengths": [
+    {
+     "value": "AA index 57 at $1.01 per task and 11.7 min per task: the lowest cost and time per task among models scoring 55+ here",
+     "src": [
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "weaknesses": [],
+   "psychometric": {
+    "value": "See GPT-6.2 Astra: only older GPT versions measured.",
+    "src": [
+     "bhandari2025"
+    ]
+   },
+   "typical_errors": {
+    "value": null
+   },
+   "practitioner_observations": {
+    "author": "Gabe",
+    "status": "anecdotal, not evidence",
+    "text": "Codex = slow, token-efficient, persistent builder (Sisyphus), quality varies.",
+    "applies_to": "Codex (product); mapped to OpenAI rows by assumption"
+   },
+   "vendor_country": {
+    "value": "United States",
+    "src": [],
+    "note": "general knowledge, not taken from a fetched page"
+   }
+  },
+  {
+   "id": "grok-4-7",
+   "name": "Grok 4.7",
+   "vendor": "xAI (shown as SpaceXAI / SpaceXSI on vendor pages and AA)",
+   "family": "Grok",
+   "corvus_seat": "Grok (30)",
+   "access": "API",
+   "model_id": {
+    "value": "grok-4.7",
+    "src": [
+     "xai-grok47"
+    ]
+   },
+   "vendor_positioning": {
+    "value": "frontier model for coding, agentic tasks, and knowledge work",
+    "src": [
+     "xai-grok47"
+    ]
+   },
+   "context_tokens": {
+    "value": 500000,
+    "src": [
+     "xai-grok47",
+     "xai-models"
+    ]
+   },
+   "max_output_tokens": {
+    "value": null
+   },
+   "price": {
+    "input": 2,
+    "output": 6,
+    "note": "<200k prompt tokens; >=200k: $4 / $12. Web Search tool $5 per 1k calls; X Search $5 per 1k posts",
+    "src": [
+     "xai-pricing",
+     "xai-models"
+    ]
+   },
+   "latency_label": {
+    "value": null
+   },
+   "knowledge_cutoff": {
+    "value": "May 2026",
+    "src": [
+     "xai-models"
+    ]
+   },
+   "capabilities": {
+    "value": [
+     "function calling",
+     "structured outputs",
+     "reasoning (low..xhigh)",
+     "server-side Web Search and X Search tools"
+    ],
+    "src": [
+     "xai-grok47",
+     "xai-pricing"
+    ]
+   },
+   "aa": {
+    "aa_name": "Grok 4.7 Xhigh",
+    "intelligence_index": 35,
+    "cost_per_task_usd": 7.77,
+    "time_per_task_min": 22.5,
+    "first_answer_token_s": 47.82,
+    "src": [
+     "aa-leaderboard"
+    ]
+   },
+   "strengths": [
+    {
+     "value": "Native web and X (Twitter) search tools on the API",
+     "src": [
+      "xai-pricing"
+     ]
+    },
+    {
+     "value": "Fast first answer token on AA (47.82 s) compared with the frontier Claude/GPT rows",
+     "src": [
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "weaknesses": [
+    {
+     "value": "AA index 35 at $7.77 per task: lower index and higher cost per task than GPT-6.2 Sol",
+     "src": [
+      "aa-leaderboard"
+     ]
+    },
+    {
+     "value": "Vendor: no access to realtime events without search tools enabled",
+     "src": [
+      "xai-models"
+     ]
+    }
+   ],
+   "psychometric": {
+    "value": null
+   },
+   "typical_errors": {
+    "value": null
+   },
+   "practitioner_observations": {
+    "author": "Gabe",
+    "status": "anecdotal, not evidence",
+    "text": "Grok = web crawler.",
+    "applies_to": "Grok family"
+   },
+   "vendor_country": {
+    "value": "United States",
+    "src": [],
+    "note": "general knowledge, not taken from a fetched page"
+   }
+  },
+  {
+   "id": "gemini-4-argon",
+   "name": "Gemini 4 Argon",
+   "vendor": "Google",
+   "family": "Gemini",
+   "corvus_seat": "council (Gemini)",
+   "access": "API",
+   "model_id": {
+    "value": "gemini-4-argon",
+    "src": [
+     "gemini-models"
+    ]
+   },
+   "vendor_positioning": {
+    "value": "Our flagship reasoning model",
+    "src": [
+     "gemini-models"
+    ]
+   },
+   "context_tokens": {
+    "value": 1000000,
+    "src": [
+     "gemini-models"
+    ]
+   },
+   "max_output_tokens": {
+    "value": null,
+    "note": "page says 'long decodes up to 1M tokens'"
+   },
+   "price": {
+    "input": 2,
+    "output": 10,
+    "note": "through 2026-11-30; from 2026-12-01: $4 / $20. Not on the free tier.",
+    "src": [
+     "gemini-pricing"
+    ]
+   },
+   "latency_label": {
+    "value": null
+   },
+   "knowledge_cutoff": {
+    "value": null
+   },
+   "capabilities": {
+    "value": [
+     "reasoning",
+     "1M context"
+    ],
+    "src": [
+     "gemini-models"
+    ]
+   },
+   "aa": {
+    "aa_name": "Gemini 4 Argon High",
+    "intelligence_index": 51,
+    "cost_per_task_usd": 7.06,
+    "time_per_task_min": 24.8,
+    "first_answer_token_s": 40.54,
+    "src": [
+     "aa-leaderboard"
+    ]
+   },
+   "strengths": [
+    {
+     "value": "Fastest first answer token among 50+ index models on AA (40.54 s)",
+     "src": [
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "weaknesses": [
+    {
+     "value": "Price doubles on 2026-12-01",
+     "src": [
+      "gemini-pricing"
+     ]
+    },
+    {
+     "value": "AA lists other Gemini 4 variants (Neon 62, Carbon 60, Hydrogen 54) above Argon; their API names and prices were not on the pages read",
+     "src": [
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "psychometric": {
+    "value": null
+   },
+   "typical_errors": {
+    "value": null
+   },
+   "practitioner_observations": null,
+   "vendor_country": {
+    "value": "United States",
+    "src": [],
+    "note": "general knowledge, not taken from a fetched page"
+   }
+  },
+  {
+   "id": "gemini-3-8-flash",
+   "name": "Gemini 3.8 Flash",
+   "vendor": "Google",
+   "family": "Gemini",
+   "corvus_seat": "council (Gemini, free tier)",
+   "access": "API (free tier available)",
+   "model_id": {
+    "value": "gemini-3.8-flash",
+    "src": [
+     "gemini-models"
+    ]
+   },
+   "vendor_positioning": {
+    "value": "Our most intelligent Flash model",
+    "src": [
+     "gemini-models"
+    ]
+   },
+   "context_tokens": {
+    "value": null
+   },
+   "max_output_tokens": {
+    "value": null
+   },
+   "price": {
+    "input": 0.75,
+    "output": 3.75,
+    "note": "paid tier through 2026-12-31, then $1.50 / $7.50. Free tier: 'Free of charge'.",
+    "src": [
+     "gemini-pricing"
+    ]
+   },
+   "latency_label": {
+    "value": null
+   },
+   "knowledge_cutoff": {
+    "value": null
+   },
+   "capabilities": {
+    "value": [],
+    "src": []
+   },
+   "aa": null,
+   "strengths": [
+    {
+     "value": "Has a free tier on the Gemini API",
+     "src": [
+      "gemini-pricing"
+     ]
+    }
+   ],
+   "weaknesses": [
+    {
+     "value": "No AA row read for this model",
+     "src": [
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "psychometric": {
+    "value": null
+   },
+   "typical_errors": {
+    "value": null
+   },
+   "practitioner_observations": null,
+   "vendor_country": {
+    "value": "United States",
+    "src": [],
+    "note": "general knowledge, not taken from a fetched page"
+   }
+  },
+  {
+   "id": "deepseek-flash",
+   "name": "DeepSeek V4.1 Flash",
+   "vendor": "DeepSeek",
+   "family": "DeepSeek",
+   "corvus_seat": "council (DeepSeek)",
+   "access": "API",
+   "model_id": {
+    "value": "deepseek-flash (DeepSeek-V4.1-Flash-1017)",
+    "src": [
+     "deepseek-pricing"
+    ]
+   },
+   "vendor_positioning": {
+    "value": null
+   },
+   "context_tokens": {
+    "value": 1000000,
+    "src": [
+     "deepseek-pricing"
+    ]
+   },
+   "max_output_tokens": {
+    "value": 384000,
+    "src": [
+     "deepseek-pricing"
+    ]
+   },
+   "price": {
+    "input": 0.3,
+    "output": 1.2,
+    "note": "peak; off-peak is half ($0.15 / $0.60); cache hit $0.006 peak. Columns mapped by position.",
+    "src": [
+     "deepseek-pricing"
+    ]
+   },
+   "latency_label": {
+    "value": null
+   },
+   "knowledge_cutoff": {
+    "value": null
+   },
+   "capabilities": {
+    "value": [
+     "thinking and non-thinking modes",
+     "tool calls",
+     "JSON output",
+     "vision",
+     "OpenAI- and Anthropic-format API"
+    ],
+    "src": [
+     "deepseek-pricing"
+    ]
+   },
+   "aa": {
+    "aa_name": "DeepSeek V4.1 Flash 1017 Max",
+    "intelligence_index": 32,
+    "cost_per_task_usd": 0.6,
+    "time_per_task_min": 13.1,
+    "first_answer_token_s": 47.51,
+    "src": [
+     "aa-leaderboard"
+    ]
+   },
+   "strengths": [
+    {
+     "value": "Among the cheapest per token in this table; AA cost per task $0.60",
+     "src": [
+      "deepseek-pricing",
+      "aa-leaderboard"
+     ]
+    },
+    {
+     "value": "Scores higher on AA (32) than the pricier DeepSeek V4 Pro (23)",
+     "src": [
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "weaknesses": [
+    {
+     "value": "AA index 32, about half the frontier rows",
+     "src": [
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "psychometric": {
+    "value": null
+   },
+   "typical_errors": {
+    "value": null
+   },
+   "practitioner_observations": {
+    "author": "Gabe",
+    "status": "anecdotal, not evidence",
+    "text": "DeepSeek = cheap, strong in Chinese.",
+    "applies_to": "DeepSeek family"
+   },
+   "vendor_country": {
+    "value": "China",
+    "src": [],
+    "note": "general knowledge, not taken from a fetched page"
+   }
+  },
+  {
+   "id": "deepseek-v4-pro",
+   "name": "DeepSeek V4 Pro",
+   "vendor": "DeepSeek",
+   "family": "DeepSeek",
+   "corvus_seat": "council (DeepSeek)",
+   "access": "API",
+   "model_id": {
+    "value": "deepseek-v4-pro (DeepSeek-V4-Pro-0813)",
+    "src": [
+     "deepseek-pricing"
+    ]
+   },
+   "vendor_positioning": {
+    "value": null
+   },
+   "context_tokens": {
+    "value": 1000000,
+    "src": [
+     "deepseek-pricing"
+    ]
+   },
+   "max_output_tokens": {
+    "value": 384000,
+    "src": [
+     "deepseek-pricing"
+    ]
+   },
+   "price": {
+    "input": 1.32,
+    "output": 3.96,
+    "note": "peak; off-peak half ($0.66 / $1.98). Columns mapped by position.",
+    "src": [
+     "deepseek-pricing"
+    ]
+   },
+   "latency_label": {
+    "value": null
+   },
+   "knowledge_cutoff": {
+    "value": null
+   },
+   "capabilities": {
+    "value": [
+     "thinking and non-thinking modes",
+     "tool calls",
+     "JSON output",
+     "no vision"
+    ],
+    "src": [
+     "deepseek-pricing"
+    ]
+   },
+   "aa": {
+    "aa_name": "DeepSeek V4 Pro 0813 Max",
+    "intelligence_index": 23,
+    "cost_per_task_usd": 1.77,
+    "time_per_task_min": 21.5,
+    "first_answer_token_s": 63.63,
+    "src": [
+     "aa-leaderboard"
+    ]
+   },
+   "strengths": [],
+   "weaknesses": [
+    {
+     "value": "Older than V4.1 Flash and lower AA index (23 vs 32) at higher price",
+     "src": [
+      "aa-leaderboard",
+      "deepseek-pricing"
+     ]
+    }
+   ],
+   "psychometric": {
+    "value": null
+   },
+   "typical_errors": {
+    "value": null
+   },
+   "practitioner_observations": {
+    "author": "Gabe",
+    "status": "anecdotal, not evidence",
+    "text": "DeepSeek = cheap, strong in Chinese.",
+    "applies_to": "DeepSeek family"
+   },
+   "vendor_country": {
+    "value": "China",
+    "src": [],
+    "note": "general knowledge, not taken from a fetched page"
+   }
+  },
+  {
+   "id": "qwen3-7-max",
+   "name": "Qwen3.7-Max",
+   "vendor": "Alibaba Cloud",
+   "family": "Qwen",
+   "corvus_seat": "council (Qwen)",
+   "access": "API",
+   "model_id": {
+    "value": "qwen3.7-max",
+    "src": [
+     "qwen37max"
+    ]
+   },
+   "vendor_positioning": {
+    "value": "a next-generation flagship model designed for the agent-centric era",
+    "src": [
+     "qwen37max"
+    ]
+   },
+   "context_tokens": {
+    "value": 1000000,
+    "src": [
+     "qwen37max"
+    ]
+   },
+   "max_output_tokens": {
+    "value": 131072,
+    "src": [
+     "qwen37max"
+    ]
+   },
+   "price": {
+    "input": 2.5,
+    "output": 7.5,
+    "note": "international (Singapore) deployment; implicit cache input $0.50",
+    "src": [
+     "qwen37max"
+    ]
+   },
+   "latency_label": {
+    "value": null
+   },
+   "knowledge_cutoff": {
+    "value": null
+   },
+   "capabilities": {
+    "value": [
+     "text (base snapshot)",
+     "image and video input (2026-06-08 snapshot)"
+    ],
+    "src": [
+     "qwen37max"
+    ]
+   },
+   "aa": null,
+   "strengths": [],
+   "weaknesses": [
+    {
+     "value": "No AA row read for this exact model; AA lists 'Qwen4 Max' (index 43, $3.27/task), a different model",
+     "src": [
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "psychometric": {
+    "value": null,
+    "note": "Persona-vector research used Qwen 2.5-7B-Instruct as a test bed (method, not a profile).",
+    "src": [
+     "persona-vectors"
+    ]
+   },
+   "typical_errors": {
+    "value": null
+   },
+   "practitioner_observations": null,
+   "vendor_country": {
+    "value": "China",
+    "src": [],
+    "note": "general knowledge, not taken from a fetched page"
+   }
+  },
+  {
+   "id": "qwen4-max",
+   "name": "Qwen4 Max (AA row only)",
+   "vendor": "Alibaba Cloud",
+   "family": "Qwen",
+   "corvus_seat": "council (Qwen)",
+   "access": "API",
+   "model_id": {
+    "value": null,
+    "note": "API name not on the pages read"
+   },
+   "vendor_positioning": {
+    "value": null
+   },
+   "context_tokens": {
+    "value": 984000,
+    "src": [
+     "aa-leaderboard"
+    ],
+    "note": "AA shows 984k"
+   },
+   "max_output_tokens": {
+    "value": null
+   },
+   "price": {
+    "input": null,
+    "output": null,
+    "src": []
+   },
+   "latency_label": {
+    "value": null
+   },
+   "knowledge_cutoff": {
+    "value": null
+   },
+   "capabilities": {
+    "value": [],
+    "src": []
+   },
+   "aa": {
+    "aa_name": "Qwen4 Max",
+    "intelligence_index": 43,
+    "cost_per_task_usd": 3.27,
+    "time_per_task_min": 15.3,
+    "first_answer_token_s": 60.07,
+    "src": [
+     "aa-leaderboard"
+    ]
+   },
+   "strengths": [
+    {
+     "value": "Highest AA index among the Chinese-vendor rows except Kimi K3.1 Pro (47)",
+     "src": [
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "weaknesses": [],
+   "psychometric": {
+    "value": null
+   },
+   "typical_errors": {
+    "value": null
+   },
+   "practitioner_observations": null,
+   "vendor_country": {
+    "value": "China",
+    "src": [],
+    "note": "general knowledge, not taken from a fetched page"
+   }
+  },
+  {
+   "id": "kimi-k3-1-pro",
+   "name": "Kimi K3.1 Pro",
+   "vendor": "Moonshot AI",
+   "family": "Kimi",
+   "corvus_seat": "council (Kimi)",
+   "access": "API",
+   "model_id": {
+    "value": "kimi-k3.1-pro",
+    "src": [
+     "kimi-models"
+    ]
+   },
+   "vendor_positioning": {
+    "value": "the first model of the new K3.1 series and Kimi's most capable flagship to date",
+    "src": [
+     "kimi-models"
+    ]
+   },
+   "context_tokens": {
+    "value": 1048576,
+    "src": [
+     "kimi-chat"
+    ]
+   },
+   "max_output_tokens": {
+    "value": null
+   },
+   "price": {
+    "input": null,
+    "output": null,
+    "note": "price table empty in fetched text; batch is 60% of standard price",
+    "src": [
+     "kimi-chat"
+    ]
+   },
+   "latency_label": {
+    "value": null
+   },
+   "knowledge_cutoff": {
+    "value": null
+   },
+   "capabilities": {
+    "value": [
+     "multimodal"
+    ],
+    "src": [
+     "kimi-models"
+    ]
+   },
+   "aa": {
+    "aa_name": "Kimi K3.1 Pro",
+    "intelligence_index": 47,
+    "cost_per_task_usd": 3.68,
+    "time_per_task_min": 32.8,
+    "first_answer_token_s": 160.96,
+    "src": [
+     "aa-leaderboard"
+    ]
+   },
+   "strengths": [
+    {
+     "value": "Highest AA index among Chinese-vendor rows here (47)",
+     "src": [
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "weaknesses": [
+    {
+     "value": "Slow on AA: 32.8 min per task",
+     "src": [
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "psychometric": {
+    "value": null
+   },
+   "typical_errors": {
+    "value": null
+   },
+   "practitioner_observations": null,
+   "vendor_country": {
+    "value": "China",
+    "src": [],
+    "note": "general knowledge, not taken from a fetched page"
+   }
+  },
+  {
+   "id": "glm-5-3",
+   "name": "GLM-5.3",
+   "vendor": "Z.ai",
+   "family": "GLM",
+   "corvus_seat": "council (GLM)",
+   "access": "API",
+   "model_id": {
+    "value": "GLM-5.3",
+    "src": [
+     "zai-pricing"
+    ]
+   },
+   "vendor_positioning": {
+    "value": null
+   },
+   "context_tokens": {
+    "value": 1000000,
+    "src": [
+     "aa-leaderboard"
+    ],
+    "note": "from AA; vendor pricing page has no context column"
+   },
+   "max_output_tokens": {
+    "value": null
+   },
+   "price": {
+    "input": 1.4,
+    "output": 4.4,
+    "note": "cached input $0.26",
+    "src": [
+     "zai-pricing"
+    ]
+   },
+   "latency_label": {
+    "value": null
+   },
+   "knowledge_cutoff": {
+    "value": null
+   },
+   "capabilities": {
+    "value": [],
+    "src": []
+   },
+   "aa": {
+    "aa_name": "GLM-5.3 Max",
+    "intelligence_index": 32,
+    "cost_per_task_usd": 5.01,
+    "time_per_task_min": 25.2,
+    "first_answer_token_s": 53.96,
+    "src": [
+     "aa-leaderboard"
+    ]
+   },
+   "strengths": [],
+   "weaknesses": [
+    {
+     "value": "AA cost per task $5.01 at index 32, despite a low token price (suggests many tokens per task on AA's run)",
+     "src": [
+      "aa-leaderboard",
+      "zai-pricing"
+     ]
+    }
+   ],
+   "psychometric": {
+    "value": null
+   },
+   "typical_errors": {
+    "value": null
+   },
+   "practitioner_observations": null,
+   "vendor_country": {
+    "value": "China",
+    "src": [],
+    "note": "general knowledge, not taken from a fetched page"
+   }
+  },
+  {
+   "id": "glm-5-3-flash",
+   "name": "GLM-5.3-Flash",
+   "vendor": "Z.ai",
+   "family": "GLM",
+   "corvus_seat": "council (GLM)",
+   "access": "API",
+   "model_id": {
+    "value": "GLM-5.3-Flash",
+    "src": [
+     "zai-pricing"
+    ]
+   },
+   "vendor_positioning": {
+    "value": null
+   },
+   "context_tokens": {
+    "value": 1000000,
+    "src": [
+     "aa-leaderboard"
+    ]
+   },
+   "max_output_tokens": {
+    "value": null
+   },
+   "price": {
+    "input": 0.15,
+    "output": 0.5,
+    "note": "cached $0.03. Older GLM-4.7-Flash and GLM-4.5-Flash are listed as Free.",
+    "src": [
+     "zai-pricing"
+    ]
+   },
+   "latency_label": {
+    "value": null
+   },
+   "knowledge_cutoff": {
+    "value": null
+   },
+   "capabilities": {
+    "value": [],
+    "src": []
+   },
+   "aa": {
+    "aa_name": "GLM-5.3-Flash Max",
+    "intelligence_index": 28,
+    "cost_per_task_usd": 0.58,
+    "time_per_task_min": 43.2,
+    "first_answer_token_s": 118.76,
+    "src": [
+     "aa-leaderboard"
+    ]
+   },
+   "strengths": [
+    {
+     "value": "Very cheap per token; free older Flash models exist on Z.ai",
+     "src": [
+      "zai-pricing"
+     ]
+    }
+   ],
+   "weaknesses": [
+    {
+     "value": "Slowest AA time per task in this table (43.2 min)",
+     "src": [
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "psychometric": {
+    "value": null
+   },
+   "typical_errors": {
+    "value": null
+   },
+   "practitioner_observations": null,
+   "vendor_country": {
+    "value": "China",
+    "src": [],
+    "note": "general knowledge, not taken from a fetched page"
+   }
+  },
+  {
+   "id": "ollama-gemma4",
+   "name": "Gemma 4 (local via Ollama)",
+   "vendor": "Google (open weights)",
+   "family": "Gemma",
+   "corvus_seat": "local Ollama on Nightfall",
+   "access": "local",
+   "model_id": {
+    "value": "gemma4 (e2b, e4b, 12b, 26b, 31b)",
+    "src": [
+     "ollama-library"
+    ]
+   },
+   "vendor_positioning": {
+    "value": "designed to deliver frontier-level performance at each size",
+    "src": [
+     "ollama-library"
+    ]
+   },
+   "context_tokens": {
+    "value": 256000,
+    "src": [
+     "aa-leaderboard"
+    ],
+    "note": "AA lists 256k for 26B A4B and 31B; 128k for E4B"
+   },
+   "max_output_tokens": {
+    "value": null
+   },
+   "price": {
+    "input": 0,
+    "output": 0,
+    "note": "no token bill when run locally; hardware and power cost not counted",
+    "src": [
+     "ollama-library"
+    ]
+   },
+   "latency_label": {
+    "value": null
+   },
+   "knowledge_cutoff": {
+    "value": null
+   },
+   "capabilities": {
+    "value": [],
+    "src": []
+   },
+   "aa": {
+    "aa_name": "Gemma 4 26B A4B Reasoning",
+    "intelligence_index": 4,
+    "cost_per_task_usd": 0.19,
+    "time_per_task_min": 21.7,
+    "first_answer_token_s": 25.62,
+    "src": [
+     "aa-leaderboard"
+    ]
+   },
+   "strengths": [
+    {
+     "value": "Runs locally, nothing leaves the machine; 30M pulls on Ollama",
+     "src": [
+      "ollama-library"
+     ]
+    }
+   ],
+   "weaknesses": [
+    {
+     "value": "AA index 4-5 across Gemma 4 sizes, far below hosted models",
+     "src": [
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "psychometric": {
+    "value": null,
+    "note": "Assistant-axis research used Gemma 2 27B (method, not a profile).",
+    "src": [
+     "assistant-axis"
+    ]
+   },
+   "typical_errors": {
+    "value": null
+   },
+   "practitioner_observations": null,
+   "vendor_country": {
+    "value": "United States",
+    "src": [],
+    "note": "general knowledge, not taken from a fetched page"
+   }
+  },
+  {
+   "id": "ollama-qwen3-5",
+   "name": "Qwen 3.5 (local via Ollama)",
+   "vendor": "Alibaba (open weights)",
+   "family": "Qwen",
+   "corvus_seat": "local Ollama on Nightfall",
+   "access": "local",
+   "model_id": {
+    "value": "qwen3.5 (0.8b to 122b)",
+    "src": [
+     "ollama-library"
+    ]
+   },
+   "vendor_positioning": {
+    "value": "a family of open-source multimodal models",
+    "src": [
+     "ollama-library"
+    ]
+   },
+   "context_tokens": {
+    "value": null
+   },
+   "max_output_tokens": {
+    "value": null
+   },
+   "price": {
+    "input": 0,
+    "output": 0,
+    "note": "local",
+    "src": [
+     "ollama-library"
+    ]
+   },
+   "latency_label": {
+    "value": null
+   },
+   "knowledge_cutoff": {
+    "value": null
+   },
+   "capabilities": {
+    "value": [
+     "multimodal"
+    ],
+    "src": [
+     "ollama-library"
+    ]
+   },
+   "aa": null,
+   "strengths": [
+    {
+     "value": "Wide size range (0.8b-122b) for small local contexts; 27.7M pulls",
+     "src": [
+      "ollama-library"
+     ]
+    }
+   ],
+   "weaknesses": [],
+   "psychometric": {
+    "value": null
+   },
+   "typical_errors": {
+    "value": null
+   },
+   "practitioner_observations": null,
+   "vendor_country": {
+    "value": "China",
+    "src": [],
+    "note": "general knowledge, not taken from a fetched page"
+   }
+  },
+  {
+   "id": "ollama-llama3-1",
+   "name": "Llama 3.1 (local via Ollama)",
+   "vendor": "Meta (open weights)",
+   "family": "Llama",
+   "corvus_seat": "local Ollama on Nightfall",
+   "access": "local",
+   "model_id": {
+    "value": "llama3.1 (8b, 70b, 405b)",
+    "src": [
+     "ollama-library"
+    ]
+   },
+   "vendor_positioning": {
+    "value": "Llama 3.1 is a new state-of-the-art model from Meta",
+    "src": [
+     "ollama-library"
+    ]
+   },
+   "context_tokens": {
+    "value": null
+   },
+   "max_output_tokens": {
+    "value": null
+   },
+   "price": {
+    "input": 0,
+    "output": 0,
+    "note": "local",
+    "src": [
+     "ollama-library"
+    ]
+   },
+   "latency_label": {
+    "value": null
+   },
+   "knowledge_cutoff": {
+    "value": null
+   },
+   "capabilities": {
+    "value": [],
+    "src": []
+   },
+   "aa": null,
+   "strengths": [
+    {
+     "value": "Most-pulled model on Ollama (121.5M pulls)",
+     "src": [
+      "ollama-library"
+     ]
+    }
+   ],
+   "weaknesses": [
+    {
+     "value": "Old generation (2024); no current AA row read",
+     "src": [
+      "aa-leaderboard"
+     ]
+    }
+   ],
+   "psychometric": {
+    "value": "Llama-3.1-8B-Instruct: Openness was the dominant trait (mean 4.54 on 1-5) and its Neuroticism scores varied most across instruments (CV 33.69%).",
+    "src": [
+     "bhandari2025"
+    ]
+   },
+   "typical_errors": {
+    "value": null
+   },
+   "practitioner_observations": null,
+   "vendor_country": {
+    "value": "United States",
+    "src": [],
+    "note": "general knowledge, not taken from a fetched page"
+   }
+  },
+  {
+   "id": "ollama-deepseek-r1",
+   "name": "DeepSeek-R1 (local via Ollama)",
+   "vendor": "DeepSeek (open weights)",
+   "family": "DeepSeek",
+   "corvus_seat": "local Ollama on Nightfall",
+   "access": "local",
+   "model_id": {
+    "value": "deepseek-r1 (1.5b to 671b)",
+    "src": [
+     "ollama-library"
+    ]
+   },
+   "vendor_positioning": {
+    "value": "a family of open reasoning models",
+    "src": [
+     "ollama-library"
+    ]
+   },
+   "context_tokens": {
+    "value": null
+   },
+   "max_output_tokens": {
+    "value": null
+   },
+   "price": {
+    "input": 0,
+    "output": 0,
+    "note": "local",
+    "src": [
+     "ollama-library"
+    ]
+   },
+   "latency_label": {
+    "value": null
+   },
+   "knowledge_cutoff": {
+    "value": null
+   },
+   "capabilities": {
+    "value": [
+     "reasoning"
+    ],
+    "src": [
+     "ollama-library"
+    ]
+   },
+   "aa": null,
+   "strengths": [
+    {
+     "value": "Open reasoning model in many sizes; 95.5M pulls",
+     "src": [
+      "ollama-library"
+     ]
+    }
+   ],
+   "weaknesses": [],
+   "psychometric": {
+    "value": null
+   },
+   "typical_errors": {
+    "value": null
+   },
+   "practitioner_observations": {
+    "author": "Gabe",
+    "status": "anecdotal, not evidence",
+    "text": "DeepSeek = cheap, strong in Chinese.",
+    "applies_to": "DeepSeek family"
+   },
+   "vendor_country": {
+    "value": "China",
+    "src": [],
+    "note": "general knowledge, not taken from a fetched page"
+   }
+  }
+ ],
+ "existing_databases": [
+  {
+   "name": "Artificial Analysis",
+   "what": "Intelligence index, cost and time per task, first-token latency and context for current models",
+   "src": [
+    "aa-leaderboard"
+   ],
+   "used": true
+  },
+  {
+   "name": "HELM (Stanford CRFM)",
+   "what": "7 metrics (accuracy, calibration, robustness, fairness, bias, toxicity, efficiency) over 16 core scenarios; 2022 launch covered 30 models from 12 providers",
+   "src": [
+    "helm"
+   ],
+   "used": false
+  },
+  {
+   "name": "Open LLM Leaderboard (Hugging Face)",
+   "what": "Now an 'Open LLM Leaderboard Archive' org; the pinned space shows 'Build error' (Sep 8, 2025). Retirement not stated in words on the page.",
+   "src": [
+    "openllm-old"
+   ],
+   "used": false
+  },
+  {
+   "name": "LMArena",
+   "what": "Pairwise human-vote leaderboard. Not read this run (fetch refused).",
+   "src": [],
+   "used": false
+  },
+  {
+   "name": "Psychometric LLM studies",
+   "what": "Per-model Big Five style profiles exist only for older models (GPT-4, GPT-4o(-mini), Llama 2/3, PaLM, Mistral). No published profile found for any current Corvus seat model.",
+   "src": [
+    "bhandari2025",
+    "serapio2023"
+   ],
+   "used": true
+  },
+  {
+   "name": "Interpretability of persona",
+   "what": "Persona vectors (evil, sycophancy, hallucination, plus politeness, apathy, humor, optimism) and the Assistant Axis (275 archetypes) measure persona inside open models; they are methods, not a cross-vendor table.",
+   "src": [
+    "persona-vectors",
+    "assistant-axis"
+   ],
+   "used": false
+  }
+ ],
+ "conclusion_on_existing_db": "No public database found that joins behaviour/personality with capability, cost and speed for the current models Corvus uses. Leaderboards cover capability/cost; psychometric papers cover old models only. So this file builds the join (T20 step 4).",
+ "field_notes_vs_evidence": [
+  {
+   "note": "Codex = slow",
+   "verdict": "disagrees (on AA's API run)",
+   "evidence": "GPT-6.2 Sol 11.7 min and Astra 16.8 min per task vs Claude Opus 5.5 24.7 min and Sonnet 5.5 31.1 min. Caveat: the Codex product adds its own agent loop; AA measures the model, and which model Codex runs is not stated.",
+   "src": [
+    "aa-leaderboard"
+   ]
+  },
+  {
+   "note": "Codex = token-efficient",
+   "verdict": "consistent",
+   "evidence": "GPT-6.2 Sol costs $1.01 per task at the same list price per token as Claude Sonnet 5.5 ($2/$10), which costs $10.02 per task on AA. Same price per token and ~10x lower cost per task implies far fewer tokens per task.",
+   "src": [
+    "aa-leaderboard",
+    "openai-models",
+    "claude-pricing"
+   ]
+  },
+  {
+   "note": "Codex = quality varies",
+   "verdict": "no evidence either way",
+   "evidence": "AA reports single index values, not variance.",
+   "src": [
+    "aa-leaderboard"
+   ]
+  },
+  {
+   "note": "Grok = web crawler",
+   "verdict": "partly consistent",
+   "evidence": "xAI sells server-side Web Search ($5/1k calls) and X Search tools; the vendor says the model has no realtime access without them. No benchmark of crawling quality was read.",
+   "src": [
+    "xai-pricing",
+    "xai-models"
+   ]
+  },
+  {
+   "note": "Claude = thinker",
+   "verdict": "consistent",
+   "evidence": "Claude Fable 5.2 has the top AA Intelligence Index (65); Opus 5.5 59.",
+   "src": [
+    "aa-leaderboard"
+   ]
+  },
+  {
+   "note": "Claude = very strong builder",
+   "verdict": "plausible, not measured here",
+   "evidence": "Vendor positions Opus 5.5 for 'long-running agentic coding'; no coding-specific benchmark (e.g. LMArena coding) was read this run.",
+   "src": [
+    "claude-models"
+   ]
+  },
+  {
+   "note": "Claude runs out of credits often",
+   "verdict": "consistent",
+   "evidence": "Highest AA cost per task in the table (Fable $26.54, Opus $10.04, Sonnet $10.02) and highest list prices with GPT-6.2 Astra.",
+   "src": [
+    "aa-leaderboard",
+    "claude-pricing"
+   ]
+  },
+  {
+   "note": "DeepSeek = cheap",
+   "verdict": "consistent",
+   "evidence": "deepseek-flash $0.30/$1.20 peak and half that off-peak; AA cost per task $0.60.",
+   "src": [
+    "deepseek-pricing",
+    "aa-leaderboard"
+   ]
+  },
+  {
+   "note": "DeepSeek = strong in Chinese",
+   "verdict": "no evidence read",
+   "evidence": "No Chinese-language benchmark was read this run. Open item for the paper.",
+   "src": []
+  }
+ ]
+}

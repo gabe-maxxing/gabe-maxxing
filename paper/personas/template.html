@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Persona Map</title>
+<meta name="description" content="Corvus T20: sourced database of model capability, cost, speed and published personality data, with Gabe's field notes kept separate, and a searchable 2D embedding map.">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1c1a;--mut:#6b6760;--line:#e3dfd6;--card:#fff;--acc:#2f5d8a;--note:#fff6e0;--note-b:#e6c56b;--hit:#c2410c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151517;--fg:#ecebe8;--mut:#a09c94;--line:#2c2c30;--card:#1d1d20;--acc:#7fb0e0;--note:#2b2617;--note-b:#8a7432;--hit:#fb923c}}
+:root[data-theme="dark"]{--bg:#151517;--fg:#ecebe8;--mut:#a09c94;--line:#2c2c30;--card:#1d1d20;--acc:#7fb0e0;--note:#2b2617;--note-b:#8a7432;--hit:#fb923c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.15rem;margin:36px 0 10px}
+p.lead{color:var(--mut);margin:0 0 16px;max-width:760px}
+.rules{font-size:.85rem;color:var(--mut);border-left:3px solid var(--line);padding:4px 12px;margin:0 0 20px}
+.search{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search input[type=text]{flex:1 1 320px;padding:10px 12px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.search button{padding:10px 14px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:inherit;cursor:pointer}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{font-size:.8rem;padding:3px 10px;border:1px solid var(--line);border-radius:99px;background:var(--card);cursor:pointer;color:var(--fg)}
+.status{font-size:.8rem;color:var(--mut);min-height:1.2em}
+.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;margin-top:12px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+svg{width:100%;height:auto;display:block}
+svg text{font-size:10px;fill:var(--fg)}
+.res li{margin:0 0 8px}a{color:var(--acc)}.grid>*{min-width:0}html,body{overflow-x:hidden}.res .sim{color:var(--mut);font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.82rem}
+th,td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{position:sticky;top:0;background:var(--card);font-weight:600}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.note,th.note{background:var(--note);border-left:2px dashed var(--note-b)}
+tr.hit td:first-child{box-shadow:inset 3px 0 0 var(--hit)}
+sup a{color:var(--acc);text-decoration:none;font-size:.75em}
+.q{font-size:.7rem;color:var(--mut)}
+ul.tight{margin:0;padding-left:16px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.75rem;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+ol.src{font-size:.8rem;color:var(--mut)}ol.src a{color:var(--acc);word-break:break-all}
+label.tog{font-size:.85rem;color:var(--mut);display:flex;gap:6px;align-items:center}
+</style>
+</head>
+<body>
+<main>
+<h1>Model persona &amp; capability map</h1>
+<p class="lead">One row per model Corvus uses: what the vendor says it is for, price, context, Artificial Analysis scores, published personality data, and <b>Gabe's field notes in a separate, labelled column</b>. Search by persona (for example "reviewer, cheap, Chinese") to find the nearest models.</p>
+<details class="rules"><summary>Rules for this data (read before citing)</summary><div id="rules"></div></details>
+
+<div class="search">
+  <input type="text" id="q" placeholder="persona: reviewer, cheap, Chinese" aria-label="Search by persona">
+  <button id="go">Find nearest</button>
+  <label class="tog"><input type="checkbox" id="notes" checked> include Gabe's field notes (anecdotal)</label>
+</div>
+<div class="chips" id="chips"></div>
+<div class="status" id="status"></div>
+
+<div class="grid">
+  <div class="card"><svg id="map" viewBox="0 0 600 420" role="img" aria-label="2D map of models"></svg><div class="legend" id="legend"></div><div class="q" id="mapnote"></div></div>
+  <div class="card"><b>Nearest models</b><ol class="res" id="res"><li class="q">Type a persona and press Find nearest.</li></ol></div>
+</div>
+
+<h2>Database</h2>
+<div class="tablewrap"><table id="tbl"></table></div>
+
+<h2>Field notes vs published data</h2>
+<div class="tablewrap"><table id="fn"></table></div>
+
+<h2>Existing databases we checked</h2>
+<div class="tablewrap"><table id="dbs"></table></div>
+<p class="q" id="concl"></p>
+
+<h2>Sources</h2>
+<ol class="src" id="src"></ol>
+<p class="q" id="notread"></p>
+</main>
+<script>
+const P = /*__PAYLOAD__*/null;
+const D = P.data, V = P.vec;
+const byId = Object.fromEntries(V.rows.map(r => [r.id, r]));
+const srcIdx = Object.fromEntries(D.sources.map((s, i) => [s.id, i + 1]));
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cite = ids => (ids || []).map(id => srcIdx[id] ? `<sup><a href="#s${srcIdx[id]}" title="${esc(D.sources[srcIdx[id]-1].title)}">[${srcIdx[id]}]</a></sup>` : "").join("");
+const qual = o => o && o.quality === "summary" ? ' <span class="q">(summary)</span>' : "";
+const fmt = v => v == null ? "—" : v;
+const ctx = v => v == null ? "—" : v >= 1e6 ? (v/1e6).toFixed(v%1e6?2:0)+"M" : Math.round(v/1000)+"k";
+
+document.getElementById("rules").innerHTML = D.meta.rules.map(esc).join("<br>") + "<br>Built " + esc(D.meta.version) + " · embeddings: " + esc(V.embedding_model) + " · " + esc(V.map);
+
+// palette per family
+const fams = [...new Set(D.models.map(m => m.family))];
+const pal = ["#2f6db3","#d1495b","#3a9d5d","#8e5bc2","#e08a1e","#1f9fa8","#9a6b3f","#c2417f","#6b7c2f","#5566aa","#aa5555"];
+const col = f => pal[fams.indexOf(f) % pal.length];
+document.getElementById("legend").innerHTML = fams.map(f => `<span><i style="background:${col(f)}"></i>${esc(f)}</span>`).join("");
+document.getElementById("mapnote").textContent = "Position = UMAP of evidence-only embeddings. Near = similar sourced description; axes have no meaning. With 20 points the layout is a sketch, not a measurement.";
+
+const svg = document.getElementById("map");
+function drawMap(hits) {
+  const W = 600, H = 420, pad = 40, rank = Object.fromEntries((hits||[]).map((h,i)=>[h.id,i+1]));
+  let s = "";
+  D.models.forEach(m => {
+    const r = byId[m.id], x = pad + r.xy[0]*(W-2*pad), y = pad + (1-r.xy[1])*(H-2*pad), k = rank[m.id];
+    s += `<g><circle cx="${x}" cy="${y}" r="${k?9:6}" fill="${col(m.family)}" stroke="${k?'var(--hit)':'none'}" stroke-width="3" opacity="${hits&&!k?0.35:1}"><title>${esc(m.name)}</title></circle>`;
+    const left = r.xy[0] > 0.7;
+    s += `<text x="${left?x-10:x+10}" y="${y+3}" text-anchor="${left?'end':'start'}" opacity="${hits&&!k?0.4:1}">${k?k+". ":""}${esc(m.name.replace(/ \(.*\)/,""))}</text></g>`;
+  });
+  svg.innerHTML = s;
+}
+drawMap();
+
+// table
+const T = document.getElementById("tbl");
+T.innerHTML = `<thead><tr><th>Model</th><th>Vendor says</th><th>Access</th><th>Context</th><th>$ in / out per 1M</th><th>AA index</th><th>AA $/task</th><th>AA min/task</th><th>Strengths (sourced)</th><th>Weaknesses (sourced)</th><th>Published personality</th><th class="note">Practitioner observations · Gabe · anecdotal, not evidence</th></tr></thead><tbody>` +
+D.models.map(m => {
+  const a = m.aa, p = m.price, po = m.practitioner_observations;
+  const li = xs => xs.length ? `<ul class="tight">${xs.map(x=>`<li>${esc(x.value)}${cite(x.src)}${qual(x)}</li>`).join("")}</ul>` : "—";
+  return `<tr id="r-${m.id}"><td><b>${esc(m.name)}</b><div class="q">${esc(m.model_id.value||"")}${cite(m.model_id.src)}${qual(m.model_id)}</div>${m.corvus_seat?`<div class="q">seat: ${esc(m.corvus_seat)}</div>`:""}</td>
+  <td>${m.vendor_positioning.value?"“"+esc(m.vendor_positioning.value)+"”"+cite(m.vendor_positioning.src)+qual(m.vendor_positioning):"—"}</td>
+  <td>${esc(m.access)}</td>
+  <td class="num">${ctx(m.context_tokens.value)}${cite(m.context_tokens.src)}</td>
+  <td class="num">${p.input==null?"—":"$"+p.input+" / $"+p.output}${cite(p.src)}${qual(p)}${p.note?`<div class="q">${esc(p.note)}</div>`:""}</td>
+  <td class="num">${a?a.intelligence_index+cite(a.src)+`<div class="q">${esc(a.aa_name)}</div>`:"—"}</td>
+  <td class="num">${a?"$"+a.cost_per_task_usd:"—"}</td>
+  <td class="num">${a?fmt(a.time_per_task_min):"—"}</td>
+  <td>${li(m.strengths)}</td><td>${li(m.weaknesses)}</td>
+  <td>${m.psychometric.value?esc(m.psychometric.value)+cite(m.psychometric.src):`<span class="q">none published${m.psychometric.note?": "+esc(m.psychometric.note)+cite(m.psychometric.src):""}</span>`}</td>
+  <td class="note">${po?`“${esc(po.text)}”<div class="q">${esc(po.applies_to)}</div>`:"—"}</td></tr>`;
+}).join("") + "</tbody>";
+
+document.getElementById("fn").innerHTML = `<thead><tr><th class="note">Field note (Gabe)</th><th>Verdict</th><th>Published evidence</th></tr></thead><tbody>` +
+  D.field_notes_vs_evidence.map(f => `<tr><td class="note">${esc(f.note)}</td><td>${esc(f.verdict)}</td><td>${esc(f.evidence)}${cite(f.src)}</td></tr>`).join("") + "</tbody>";
+document.getElementById("dbs").innerHTML = `<thead><tr><th>Database</th><th>What it covers</th><th>Used here</th></tr></thead><tbody>` +
+  D.existing_databases.map(d => `<tr><td>${esc(d.name)}</td><td>${esc(d.what)}${cite(d.src)}</td><td>${d.used?"yes":"no"}</td></tr>`).join("") + "</tbody>";
+document.getElementById("concl").textContent = D.conclusion_on_existing_db;
+document.getElementById("src").innerHTML = D.sources.map((s,i) => `<li id="s${i+1}">${esc(s.title)} · <a href="${esc(s.url)}" rel="noopener">${esc(s.url)}</a> · ${esc(s.quality)}${s.note?" · "+esc(s.note):""} · accessed ${esc(D.meta.accessed)}</li>`).join("");
+document.getElementById("notread").innerHTML = "Not read this run: " + D.not_read.map(n => `${esc(n.url)} (${esc(n.why)})`).join("; ");
+
+// search
+const chips = ["persona: reviewer, cheap, Chinese","deep thinker for hard reasoning","web search crawler","runs locally offline private","fast and cheap for routing","long-running agentic coding"];
+document.getElementById("chips").innerHTML = chips.map(c => `<button class="chip">${esc(c)}</button>`).join("");
+document.querySelectorAll(".chip").forEach(b => b.onclick = () => { q.value = b.textContent; run(); });
+const q = document.getElementById("q"), st = document.getElementById("status");
+let embedder = null, failed = false;
+async function getEmbedder() {
+  if (embedder || failed) return embedder;
+  st.textContent = "Loading the embedding model in your browser (≈25 MB, once)…";
+  try {
+    const { pipeline, env } = await import("https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2");
+    env.allowLocalModels = false;
+    embedder = await pipeline("feature-extraction", "Xenova/all-MiniLM-L6-v2");
+  } catch (e) { failed = true; }
+  return embedder;
+}
+function keyword(text, useNotes) {
+  const toks = text.toLowerCase().split(/[^a-z0-9.]+/).filter(t => t.length > 2 && !["persona","the","and","for"].includes(t));
+  return V.rows.map(r => { const hay = (useNotes ? r.text_with_notes : r.text_evidence).toLowerCase(); return { id: r.id, s: toks.reduce((a,t)=>a+(hay.includes(t)?1:0),0)/Math.max(1,toks.length) }; });
+}
+async function run() {
+  const text = q.value.trim(); if (!text) return;
+  const useNotes = document.getElementById("notes").checked;
+  const emb = await getEmbedder();
+  let scored, how;
+  const parts = text.replace(/^persona:/i, "").split(",").map(x => x.trim()).filter(Boolean);
+  if (emb) {
+    const pv = [];
+    for (const part of parts) { const o = await emb(part, { pooling: "mean", normalize: true }); pv.push(Array.from(o.data)); }
+    scored = V.rows.map(r => {
+      const F = r.facets.filter(f => useNotes || f.k !== "note");
+      const why = [];
+      const s = pv.reduce((acc, v, pi) => { let best = -1, bf = null; for (const f of F) { let d = 0; for (let i = 0; i < v.length; i++) d += v[i]*f.v[i]; if (d > best) { best = d; bf = f; } } why.push(`${parts[pi]} → ${bf.t}${bf.k==="note"?" (Gabe)":""}`); return acc + best; }, 0) / pv.length;
+      return { id: r.id, s, why };
+    });
+    how = "semantic: each comma part matched to the closest facet of each model (cosine, " + V.embedding_model + "), averaged";
+  } else {
+    scored = keyword(text, useNotes); how = "keyword match (embedding model could not load)";
+  }
+  scored.sort((a,b)=>b.s-a.s);
+  const top = scored.slice(0,5);
+  st.textContent = "Ranking: " + how + (useNotes ? " · field notes included" : " · evidence only");
+  document.getElementById("res").innerHTML = top.map(h => { const m = D.models.find(x=>x.id===h.id); return `<li><a href="#r-${m.id}">${esc(m.name)}</a> <span class="sim">${h.s.toFixed(3)}</span><div class="q">${esc(m.vendor)} · ${esc(byId[m.id].price_tier)}</div>${h.why?`<div class="q">${h.why.map(esc).join("<br>")}</div>`:""}</li>`; }).join("");
+  document.querySelectorAll("tr.hit").forEach(t=>t.classList.remove("hit"));
+  top.forEach(h => document.getElementById("r-"+h.id)?.classList.add("hit"));
+  drawMap(top);
+}
+document.getElementById("go").onclick = run;
+q.addEventListener("keydown", e => { if (e.key === "Enter") run(); });
+document.getElementById("notes").onchange = () => q.value.trim() && run();
+</script>
+</body>
+</html>

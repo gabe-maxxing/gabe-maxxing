@@ -1,0 +1,9 @@
+# facet search: query split on commas; per part, max cosine over a model's facets; score = mean over parts
+'persona: reviewer, cheap, Chinese' [evidence] -> DeepSeek V4 Pro 0.537, DeepSeek V4.1 Flash 0.537, GLM-5.3 0.537
+'persona: reviewer, cheap, Chinese' [with_notes] -> DeepSeek-R1 (local via Ollama) 0.638, DeepSeek V4.1 Flash 0.638, DeepSeek V4 Pro 0.638
+'deep thinker for hard reasoning' [evidence] -> GPT-6.2 Astra 0.602, Claude Fable 5.2 0.571, Gemini 4 Argon 0.541
+'deep thinker for hard reasoning' [with_notes] -> GPT-6.2 Astra 0.602, Claude Fable 5.2 0.571, DeepSeek-R1 (local via Ollama) 0.541
+'web search crawler' [evidence] -> GPT-6.2 Astra 0.780, Grok 4.7 0.612, Claude Opus 5.5 0.223
+'web search crawler' [with_notes] -> Grok 4.7 0.921, GPT-6.2 Astra 0.780, Claude Opus 5.5 0.223
+'runs locally offline private' [evidence] -> DeepSeek-R1 (local via Ollama) 0.608, Llama 3.1 (local via Ollama) 0.608, Qwen 3.5 (local via Ollama) 0.608
+'runs locally offline private' [with_notes] -> DeepSeek-R1 (local via Ollama) 0.608, Llama 3.1 (local via Ollama) 0.608, Qwen 3.5 (local via Ollama) 0.608

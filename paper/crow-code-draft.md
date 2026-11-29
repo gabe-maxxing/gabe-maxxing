@@ -91,6 +91,8 @@ Compression is shared; decompression need not be. The same zipped message is exp
 
 **Our position.** "Personal unzip" should leverage *measured capabilities and error profiles* of each model (what it is good at, what it misreads, what it costs), not invented personas. Whether that beats a generic unzip is an open empirical question; E10 tests it directly.
 
+**Measured, not imagined: the persona database (T20).** `paper/personas/` joins vendor positioning, list price, context, Artificial Analysis scores (intelligence index, cost and time per task) and published personality data for each seat's model, with every claim cited and Gabe's field notes kept in a separate, labelled column. No public database already joins these, and no published psychometric profile exists for any current seat model; the nearest are older GPT-4/GPT-4o and Llama 3 results. Field notes against the data (AA, accessed 2026-11-29): *Claude is a thinker* and *runs out of credits* agree (top index 65 for Fable 5.2; highest cost per task, $26.54 Fable and $10.04 Opus); *Codex is token-efficient* agrees (GPT-6.2 Sol costs $1.01 per task against $10.02 for Claude Sonnet 5.5 at the same list price); *Codex is slow* disagrees on AA's API run (11.7 min per task for Sol against 24.7 for Opus 5.5), though the Codex agent loop is not what AA measures; *Grok is a web crawler* is only partly supported (xAI sells server-side web and X search; no crawl benchmark read); *DeepSeek is cheap* agrees, *strong in Chinese* has no evidence yet.
+
 ## 4b. The sauce: what we borrow from compression success stories
 
 We do not invent compression from zero. We combine five ideas that already won elsewhere and point them at tokens:
