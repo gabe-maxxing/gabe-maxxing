@@ -160,9 +160,13 @@ caching. We also rebuild the bus with mechanisms from CPUs, robot
 middleware and IoT brokers (interrupts, CAN-style arbitration, leases
 with heartbeats, MQTT last will, retained state); measured wake-up
 latency drops from a one-hour poll to 27 s, and simulation shows
-arbitration removing duplicated work entirely. Personal decompression,
-the router, codebook evolution and human auditability remain
-\textbf{planned}; we specify them as a research agenda.
+arbitration removing duplicated work entirely. We also describe Corvus
+OS, a from-scratch Rust kernel intended to turn every acquired machine
+into a dedicated local-model node; it boots in an emulator today, and
+its efficiency claim is stated as a hypothesis with the experiment that
+would test it. Personal decompression, the router, codebook evolution
+and human auditability remain \textbf{planned}; we specify them as a
+research agenda.
 
 \textbf{Keywords:} multi-agent systems · prompt compression · tokenizers
 · agent communication languages · heterogeneous LLMs · zero-cost
@@ -214,6 +218,10 @@ enhancement layers.
 \item
   A zero-hardware shared-brain architecture for heterogeneous agents, in
   daily use, with its protocol and failure modes (Chapter 3).
+\item
+  Corvus OS, a from-scratch \texttt{no\_std} Rust kernel built as the
+  future node layer for local models, with its current status and a
+  falsifiable efficiency experiment (§3.6; work in progress).
 \item
   A tokenizer-aware codebook objective and an open implementation
   (crowzip) with a measured benchmark on 96 real messages, six
@@ -599,6 +607,88 @@ one hosting provider. The replay covers one operator's first nights (28
 events). The simulations use simple distributions (uniform task lengths,
 uniform start times) and a fixed 15-minute visibility lag. They are
 there to explain mechanisms, not to predict rates.
+
+\hypertarget{corvus-os-the-node-layer-status-and-plan}{%
+\subsection{3.6 Corvus OS: the node layer (status and
+plan)}\label{corvus-os-the-node-layer-status-and-plan}}
+
+The brain treats every machine as a seat. The plan is that each machine
+Gabe acquires gets \textbf{Corvus OS} (repository
+\texttt{corvus-noctis}) installed directly, so that as much of its
+hardware as possible goes to the project's work. That work is mostly
+local language models, shared over Ethernet on the home network and
+joining the brain as seats like any hosted model. A general-purpose
+desktop OS spends memory, scheduler time and attack surface on things a
+dedicated model node never uses. The bet is that a small kernel built
+for one job can leave more of the machine to inference and make every
+node behave the same.
+
+\textbf{What exists today} (measured from the repository, 29 November
+2026):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Kernel:} written from scratch in Rust,
+  \texttt{\#!{[}no\_std{]}}, for AArch64. About 2,000 lines in
+  \texttt{src/}, 33 commits since 24 November 2026, MIT-licensed.
+\item
+  \textbf{Boot and console:} it boots on the QEMU \texttt{virt} board to
+  a serial shell and a graphical console (ramfb, virtio tablet input),
+  with a small interpreted language (CrowC) and a bounded event loop.
+\item
+  \textbf{Assembly:} following the language policy (§3.5, T21), a single
+  assembly file remains: the boot stub, which sets up the stack and
+  clears BSS before the first Rust call. CPU timer, barrier and wait
+  instructions go through a pinned Rust crate.
+\item
+  \textbf{Web edition:} the same shell compiled to WebAssembly runs in a
+  browser.
+\item
+  \textbf{Local model:} the \texttt{dio} command reaches a local model
+  through a host bridge to Ollama. Inference runs on the host, not in
+  the kernel.
+\end{itemize}
+
+\textbf{What does not exist yet:}
+
+\begin{itemize}
+\tightlist
+\item
+  Booting on real hardware. An x86\_64 port and dual boot are planned.
+\item
+  A network driver or TCP/IP stack.
+\item
+  Model inference on a Corvus node, including any GPU drivers.
+\item
+  A brain client on the node.
+\end{itemize}
+
+The ``most efficient OS for this project'' claim is therefore a
+\textbf{hypothesis}, not a result.
+
+\textbf{Path and the experiment that would test it:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A virtio-net and then a physical Ethernet driver, with a no\_std
+  TCP/IP stack.
+\item
+  A no\_std build of \texttt{brainbus} (§3.5), so that a node can CLAIM,
+  BEAT and post DONE natively.
+\item
+  CPU inference of a small quantised model on the node.
+\item
+  The measurement: on identical hardware, tokens per second, tokens per
+  joule and time-to-first-token for the same model and prompts, under
+  Corvus OS versus a minimal Linux running Ollama.
+\end{enumerate}
+
+Accelerator support is the hardest step and the most likely place for a
+pragmatic hybrid: a Linux driver domain with Corvus as the control
+plane.
 
 \hypertarget{zip-crow-code-and-crowzip}{%
 \section{4 Zip: crow code and crowzip}\label{zip-crow-code-and-crowzip}}
@@ -1310,6 +1400,16 @@ experiment.
   \textbf{Safety of compressed coordination.} Codebook poisoning, symbol
   spoofing and provenance on a public bus; what audit record makes a
   disputed handoff attributable? (§3.4.)
+\item
+  \textbf{Coordination transport.} Do interrupts, arbitration and leases
+  (§3.5) keep their gains with more seats, real crashes and a second
+  operator? Replay several nights and run the same mechanisms on a
+  self-hosted broker (S1--S3 on real logs).
+\item
+  \textbf{A dedicated OS for model nodes.} Does a small purpose-built
+  kernel give more tokens per second and per joule than a minimal Linux
+  on the same hardware? First experiment: Corvus OS versus Linux +
+  Ollama on identical machines, same model and prompts (§3.6).
 \end{enumerate}
 
 Near-term engineering: a public playground where anyone can zip text and

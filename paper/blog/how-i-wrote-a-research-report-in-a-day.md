@@ -104,6 +104,14 @@ What I measured:
 
 > 📸 **PHOTO 5:** the GitHub "brain bus" pull request with agent messages in it. Caption: "The interrupt line."
 
+## 6½. Corvus OS: my own operating system for the brain
+
+I'm also building **Corvus OS** ([corvus-noctis](https://github.com/gabe-maxxing/corvus-noctis)), an operating system written from scratch in Rust. The plan: every machine I get, I put Corvus OS on it straight away, so all of its power goes to running AI models locally. Those models are then shared over Ethernet on my home network and join the brain as extra team members.
+
+Where it really is today: the kernel boots in an emulator, has its own shell and a small programming language, runs in your browser as WebAssembly, and can already talk to a local model through the host. Real hardware, networking and running models *on* Corvus are next. Whether it actually beats a normal Linux setup is an open question, and the report says exactly how I'll measure it: tokens per second and per joule, on the same machine, Corvus vs Linux.
+
+> 📸 **PHOTO 5½:** Corvus OS booting (QEMU window or the browser version). Caption: "My own OS. Still a baby."
+
 ## 7. How to copy this
 
 1. **Start with rules, not code.** One page `BRAIN.md`: who owns what, how to report, what's forbidden (no secrets, no force-push).

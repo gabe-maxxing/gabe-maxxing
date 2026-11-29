@@ -11,7 +11,7 @@ Teams of language-model agents are usually built inside one provider, on one mod
 
 We make three proposals. (1) **Zip**: a shared, human-readable codebook (*crow code*) whose symbols are chosen by a min–max objective, the spelling that is cheapest in the *worst* of the receiving tokenizers. (2) **Unzip personally**: the compressed base message is the same for everyone, but each receiver expands it into the brief its role needs. (3) **Route**: an expected-value orchestrator that picks the seat for a task.
 
-We report what has been measured so far, on 96 real messages from the brain. The tokenizer-aware compressor (crowzip) cuts tokens by **9.8% [95% CI 8.0, 11.7]** in the worst of three target tokenizers, and by 12.6–13.2% on three held-out tokenizers it was not optimised for. Hand-written Chinese crow-code symbols, by contrast, save only 1.6% [−0.3, 3.7] because 96% of short CJK candidates cost two or more tokens in at least one tokenizer. Byte compression (gzip+base64) *raises* token cost by 382%. LLMLingua-2 compresses far more (−49.8%), but in a 50-message round-trip with a small local decoder and a judge that passes both sanity controls, crowzip keeps meaning better: 4.20 vs 3.64 on a 1–5 scale, paired difference +0.55 [0.29, 0.84], sign test p < 0.001. The codebook legend (187–207 tokens) pays for itself after 55–63 messages per receiver without prompt caching. We also rebuild the bus with mechanisms from CPUs, robot middleware and IoT brokers (interrupts, CAN-style arbitration, leases with heartbeats, MQTT last will, retained state); measured wake-up latency drops from a one-hour poll to 27 s, and simulation shows arbitration removing duplicated work entirely. Personal decompression, the router, codebook evolution and human auditability remain **planned**; we specify them as a research agenda.
+We report what has been measured so far, on 96 real messages from the brain. The tokenizer-aware compressor (crowzip) cuts tokens by **9.8% [95% CI 8.0, 11.7]** in the worst of three target tokenizers, and by 12.6–13.2% on three held-out tokenizers it was not optimised for. Hand-written Chinese crow-code symbols, by contrast, save only 1.6% [−0.3, 3.7] because 96% of short CJK candidates cost two or more tokens in at least one tokenizer. Byte compression (gzip+base64) *raises* token cost by 382%. LLMLingua-2 compresses far more (−49.8%), but in a 50-message round-trip with a small local decoder and a judge that passes both sanity controls, crowzip keeps meaning better: 4.20 vs 3.64 on a 1–5 scale, paired difference +0.55 [0.29, 0.84], sign test p < 0.001. The codebook legend (187–207 tokens) pays for itself after 55–63 messages per receiver without prompt caching. We also rebuild the bus with mechanisms from CPUs, robot middleware and IoT brokers (interrupts, CAN-style arbitration, leases with heartbeats, MQTT last will, retained state); measured wake-up latency drops from a one-hour poll to 27 s, and simulation shows arbitration removing duplicated work entirely. We also describe Corvus OS, a from-scratch Rust kernel intended to turn every acquired machine into a dedicated local-model node; it boots in an emulator today, and its efficiency claim is stated as a hypothesis with the experiment that would test it. Personal decompression, the router, codebook evolution and human auditability remain **planned**; we specify them as a research agenda.
 
 **Keywords:** multi-agent systems · prompt compression · tokenizers · agent communication languages · heterogeneous LLMs · zero-cost infrastructure
 
@@ -32,6 +32,7 @@ Our answers are a shared compact code (Chapter 4), personal decompression (Chapt
 **Contributions.**
 
 - A zero-hardware shared-brain architecture for heterogeneous agents, in daily use, with its protocol and failure modes (Chapter 3).
+- Corvus OS, a from-scratch `no_std` Rust kernel built as the future node layer for local models, with its current status and a falsifiable efficiency experiment (§3.6; work in progress).
 - A tokenizer-aware codebook objective and an open implementation (crowzip) with a measured benchmark on 96 real messages, six tokenizers, eleven methods and two fidelity judges (Chapters 4 and 7).
 - The **zip once, unzip personally** principle and its formalisation as per-seat dialects (Chapter 5).
 - A negative result worth keeping: hand-picked CJK single characters, the original intuition behind crow code, do not save tokens once every receiving tokenizer is counted (§7.3).
@@ -153,6 +154,36 @@ The failure modes in §3.3 are old problems. Hardware buses, robot middleware an
 Two observations. First, with arbitration more seats help: makespan falls from 586 to 237 minutes going from 2 to 6 seats. Without a lock, extra seats mostly add duplicated work. Second, the old two-hour rule fails both ways: it is slow for crashed seats and wrong for healthy long tasks. A heartbeat separates "slow" from "dead", which is why every robot middleware has one.
 
 **Limits.** The latency probes are three samples on one day through one hosting provider. The replay covers one operator's first nights (28 events). The simulations use simple distributions (uniform task lengths, uniform start times) and a fixed 15-minute visibility lag. They are there to explain mechanisms, not to predict rates.
+
+## 3.6 Corvus OS: the node layer (status and plan)
+
+The brain treats every machine as a seat. The plan is that each machine Gabe acquires gets **Corvus OS** (repository `corvus-noctis`) installed directly, so that as much of its hardware as possible goes to the project's work. That work is mostly local language models, shared over Ethernet on the home network and joining the brain as seats like any hosted model. A general-purpose desktop OS spends memory, scheduler time and attack surface on things a dedicated model node never uses. The bet is that a small kernel built for one job can leave more of the machine to inference and make every node behave the same.
+
+**What exists today** (measured from the repository, 29 November 2026):
+
+- **Kernel:** written from scratch in Rust, `#![no_std]`, for AArch64. About 2,000 lines in `src/`, 33 commits since 24 November 2026, MIT-licensed.
+- **Boot and console:** it boots on the QEMU `virt` board to a serial shell and a graphical console (ramfb, virtio tablet input), with a small interpreted language (CrowC) and a bounded event loop.
+- **Assembly:** following the language policy (§3.5, T21), a single assembly file remains: the boot stub, which sets up the stack and clears BSS before the first Rust call. CPU timer, barrier and wait instructions go through a pinned Rust crate.
+- **Web edition:** the same shell compiled to WebAssembly runs in a browser.
+- **Local model:** the `dio` command reaches a local model through a host bridge to Ollama. Inference runs on the host, not in the kernel.
+
+**What does not exist yet:**
+
+- Booting on real hardware. An x86_64 port and dual boot are planned.
+- A network driver or TCP/IP stack.
+- Model inference on a Corvus node, including any GPU drivers.
+- A brain client on the node.
+
+The "most efficient OS for this project" claim is therefore a **hypothesis**, not a result.
+
+**Path and the experiment that would test it:**
+
+1. A virtio-net and then a physical Ethernet driver, with a no_std TCP/IP stack.
+2. A no_std build of `brainbus` (§3.5), so that a node can CLAIM, BEAT and post DONE natively.
+3. CPU inference of a small quantised model on the node.
+4. The measurement: on identical hardware, tokens per second, tokens per joule and time-to-first-token for the same model and prompts, under Corvus OS versus a minimal Linux running Ollama.
+
+Accelerator support is the hardest step and the most likely place for a pragmatic hybrid: a Linux driver domain with Corvus as the control plane.
 
 # 4 Zip: crow code and crowzip
 
@@ -413,6 +444,8 @@ The questions below would make a thesis; each names its first experiment.
 6. **Distance to the limit.** How close does each method come to the bits-per-message bound under a reference LM, and does the gap shrink with message length? (E6.)
 7. **Caching economics.** With provider prompt-caching prices, when does a shared legend pay, and how often should it be refreshed? (E4 with caching.)
 8. **Safety of compressed coordination.** Codebook poisoning, symbol spoofing and provenance on a public bus; what audit record makes a disputed handoff attributable? (§3.4.)
+9. **Coordination transport.** Do interrupts, arbitration and leases (§3.5) keep their gains with more seats, real crashes and a second operator? Replay several nights and run the same mechanisms on a self-hosted broker (S1–S3 on real logs).
+10. **A dedicated OS for model nodes.** Does a small purpose-built kernel give more tokens per second and per joule than a minimal Linux on the same hardware? First experiment: Corvus OS versus Linux + Ollama on identical machines, same model and prompts (§3.6).
 
 Near-term engineering: a public playground where anyone can zip text and see the cost per model, the standalone crowzip repository, the per-seat profile files and a second, larger night of logs.
 
