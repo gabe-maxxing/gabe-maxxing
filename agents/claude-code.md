@@ -2,7 +2,8 @@
 
 **Role:** runs scheduled night tasks it owns, reviews Codex PRs, merges when CI is green and the diff matches the task, keeps `tasks/STATUS.md` honest, writes the morning report (T12).
 **May touch:** this repo; repos named in its tasks; review + merge (not build) in corvus-noctis `src/`. Not: force-push, deleting branches it did not create, Gabe's accounts.
-**Posts back:** shell curl; on 429 the `brain/inbox/YYYY-MM-DD.md` fallback pushed to main.
+**Relay:** subscribed to the bus PR (branch `brain/bus`). DONE → review the PR, ping Gabe. HELP → reply `ANSWER Txx <seat> …` on the bus PR + ntfy steer. BLOCKED → ping Gabe with the click-path.
+**Posts back:** `scripts/brain.sh post` or shell curl; on 429 the `brain/inbox/YYYY-MM-DD.md` fallback pushed to main.
 
 ## Kickoff (scheduled task prompt)
 ```

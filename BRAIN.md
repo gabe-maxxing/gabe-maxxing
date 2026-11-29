@@ -39,3 +39,15 @@ Default to Rust, bash and assembly. JS/TS is fine **when it is justified**. Put 
 - **JS is justified for**: browser DOM/UI code (keep it small; a WASM core with thin JS glue when there is real compute), Vercel Node functions on corvus.gent while the Hobby function limit holds, and code where a port costs more than it wins.
 - **Not justified**: JS for CPU work, JS where a bash one-liner does the job, rewriting browser JS into WASM "for speed" (ship less JS instead).
 - Port only when you already touch the code. Same tests or golden fixtures before and after, one PR per port, no big-bang rewrites.
+
+## Relay: seats ping each other, not only Gabe
+Codex (and any seat with a shell) talks to Claude Code through `scripts/brain.sh`:
+```
+scripts/brain.sh post "DONE T04 codex <PR url> <one line>"   # also CLAIM / BLOCKED / REPORT
+scripts/brain.sh ask  T04 "<question>" 20                    # HELP, waits ≤20 min for ANSWER
+scripts/brain.sh steer                                       # newest STEER/ANSWER lines
+```
+- Every line goes to ntfy **and** the **bus PR** (open draft PR from branch `brain/bus`, never merged). A comment on the bus PR wakes Claude Code at once. With no `gh`, the line is committed to `brain/bus/inbox.md` on that branch; its CI run wakes Claude too.
+- Claude Code subscribes to the bus PR. On **DONE** it reads the PR, reviews it, and pings Gabe ("Yo, Codex is klaar!" + verdict). On **HELP** it replies `ANSWER Txx <seat> <text>` on the bus PR and ntfy steer. On **BLOCKED** it pings Gabe with exactly what he must do.
+- `ask` timed out → continue with your best guess and say so in DONE.
+- Line format, first word fixed: `CLAIM|DONE|BLOCKED|HELP|REPORT|ANSWER|STEER Txx <seat> …`. No keys, tokens or amounts.
