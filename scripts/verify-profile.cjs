@@ -8,6 +8,7 @@ const {chromium} = require('playwright');
 
 const exec = promisify(execFile);
 const revision = process.argv[2] || 'profile-v1';
+const fiverr = 'https://www.fiverr.com/gabe_maxxing';
 const base = 'https://github.com/gabe-maxxing/gabe-maxxing/tree/' + encodeURIComponent(revision);
 const out = path.resolve(__dirname, '../assets/previews/profile-v1');
 
@@ -35,6 +36,9 @@ async function run() {
         assert.equal(data.brokenImages, 0);
         assert.deepEqual(data.firstRow.slice(0, 4), ['❤️ Sponsor', '☕ Support', 'Buy Me a Coffee', 'Revolut']);
         assert.match(data.text, /Still learning\. Occasionally useful to others\./);
+        assert.deepEqual(data.links.slice(-2), ['https://corvus.gent/support', fiverr]);
+        assert.equal(data.links.filter(link => link === fiverr).length, 1);
+        assert.match(data.text.trim(), /also on Fiverr →$/);
         const color = Number(data.textColor.match(/\d+/)[0]);
         assert(theme === 'dark' ? color > 150 : color < 150, 'theme did not apply');
         for (const url of data.links) destinations.add(url);
@@ -53,12 +57,20 @@ async function run() {
     await noteArticle.getByRole('heading', {name: 'Harrie & Whitney'}).waitFor();
     assert.equal(await noteArticle.locator('a[href="#harrie--whitney"]').count(), 1);
     for (const url of await noteArticle.locator('a[href]:not(.anchor)').evaluateAll(items => items.map(a => a.href))) destinations.add(url);
+    let verified = 0;
     for (const url of destinations) {
       const {stdout} = await exec('curl', ['-q', '-sSL', '--retry', '2', '--max-time', '45', '-A', 'Mozilla/5.0', '-o', '/dev/null', '-w', '%{http_code} %{url_effective}', '--', url]);
+      if (url === fiverr && stdout.startsWith('403 ')) {
+        const {stdout: body} = await exec('curl', ['-q', '-sSL', '--max-time', '30', '-A', 'Mozilla/5.0', '--', url]);
+        assert.match(body, /It needs a human touch|captcha/i);
+        console.log('Fiverr returned a human-verification challenge (HTTP 403)');
+        continue;
+      }
       assert.match(stdout, /^200 /, url + ' → ' + stdout);
+      verified++;
       if (url.startsWith('https://github.com/sponsors/')) console.log('GitHub Sponsors →', stdout);
     }
-    console.log(destinations.size, 'rendered destinations returned HTTP 200 after redirects');
+    console.log(verified, 'of', destinations.size, 'rendered destinations returned HTTP 200 after redirects');
   } finally {
     await browser.close();
   }

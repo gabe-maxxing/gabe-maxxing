@@ -33,3 +33,5 @@ Open the console and type `help`, or tap **HELP**. The web edition shares its Ru
 ---
 
 [☕ corvus.gent/support](https://corvus.gent/support)
+
+<sub><a href="https://www.fiverr.com/gabe_maxxing">also on Fiverr →</a></sub>
