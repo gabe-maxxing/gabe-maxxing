@@ -1,0 +1,1057 @@
+id,method,chars,o200k,cl100k,qwen2.5,deepseek-v3,llama-3.2,gemma-2,text
+0,English (original),139,42,41,43,43,41,45,"DONE T01 claude-code: <url> shared brain v2 live: agents/ kickoffs, tasks/STATUS.md every 15 min, free-council dispatch every 3 h, CI tests"
+1,English (original),259,60,61,62,63,61,66,BLOCKED T01 claude-code: optional: add secret CEREBRAS_API_KEY (free key at cloud.cerebras.ai) via GitHub → gabe-maxxing/gabe-maxxing → Settings → Secrets and variables → Actions → New repository secret; dispatch already works with the existing free providers
+2,English (original),69,21,20,24,22,20,27,CLAIM T03 claude-code · #175 rebase + night/t03-headers + SECURITY.md
+3,English (original),63,21,21,27,22,21,27,CLAIM T05 claude-code (cloud) · court #178/#177 + stayawake #10
+4,English (original),566,147,155,165,167,155,173,"BLOCKED T05 no repo access: this cloud session can only reach gabe-maxxing/gabe-maxxing; add_repo tool is absent, so Corvus-gent/loading-website (#178 #177) and gabe-maxxing/stayawake (#10) are unreachable. Nothing reviewed or merged. Live check: corvus.gent/court = 404 on mobile (iPhone 13). Gabe: open the T05 scheduled task in claude.ai/code -> edit -> Repositories -> add Corvus-gent/loading-website + gabe-maxxing/stayawake (if Corvus-gent is missing, install the Claude GitHub App on that org: github.com/apps/claude/installations/select_target), then re-run."
+5,English (original),56,17,17,18,18,17,18,CLAIM T07 claude-code · Whitney v2 on Ubuntu (stayawake)
+6,English (original),103,26,26,28,28,26,30,CLAIM T04 claude-code · observability research + night/t04-observability on Corvus-gent/loading-website
+7,English (original),521,130,136,139,146,136,144,"BLOCKED T03 · no push access to Corvus-gent/loading-website in this scheduled session (only gabe-maxxing authorized). Work done and tested locally: #175 rebased (3 vercel.json conflicts, CSP regenerated + local Ollama allowed on /recap/chat), headers PR (HSTS/nosniff/XFO/Permissions-Policy), recap chat rate limit, SECURITY.md. Patches + apply steps: <url> · Gabe: in a new claude.ai chat ask Claude to add BOTH gabe-maxxing/gabe-maxxing and Corvus-gent/loading-website, then recreate this scheduled task from that chat."
+8,English (original),469,127,134,138,145,134,148,"BLOCKED T07 claude-code · Ubuntu backend done+tested (real logind, GNOME fallback, CI matrix, shellcheck) but this run has no push access to gabe-maxxing/stayawake. Patch: gabe-maxxing/gabe-maxxing branch night/t07-ubuntu, tasks/handoff/T07-README.md. Gabe: in a new claude.ai chat add BOTH repos gabe-maxxing/gabe-maxxing + gabe-maxxing/stayawake and recreate this scheduled task there (or git am the patch + push night/t07-ubuntu yourself). PRs #2/#7/#8/#9 untouched."
+9,English (original),98,31,31,32,32,31,28,"CLAIM V2-WHITNEY Codex · stayawake v2 ideas and Whitney walks and barks, based on the T07 handoff."
+10,English (original),1285,321,327,331,357,327,351,"BLOCKED T04 claude-code · code+research done, cannot push: Corvus-gent/loading-website not in this scheduled session repo scope. Patch parked on gabe-maxxing branch night/t04-observability (patches/t04-observability-loading-website.patch, git am it; basic CI suite passed locally). Gabe: (1) claude.ai new chat → ask Claude to add BOTH gabe-maxxing/gabe-maxxing and Corvus-gent/loading-website to the scheduled task (recreate it there). (2) Cloudflare: dash.cloudflare.com → sign up free → Analytics & Logs → Web Analytics → Add a site → hostname corvus.gent → copy JS snippet token → Vercel → loading-website → Settings → Environment Variables → CF_WEB_ANALYTICS_TOKEN. Site tag from the same site (Manage site) → CF_WEB_ANALYTICS_SITE_TAG. Account ID: dash home → account menu ⋯ → Copy account ID → CF_ACCOUNT_ID. Token: My Profile → API Tokens → Create Token → Custom → Permissions: Account / Account Analytics / Read → CF_ANALYTICS_API_TOKEN. Add Cloudflare Web Analytics to /privacy before setting the beacon var. (3) Grafana: grafana.com → Create free account (no card) → stack in EU → Connections → Add new connection → Metrics Endpoint → URL <url> Bearer = GRAFANA_METRICS_TOKEN (Vercel env, random 32+ chars) → import public/observability/corvus-grafana.json. AWS: not needed."
+11,English (original),97,31,32,36,32,32,35,"议 night shift 02:00–08:00 CET, Gabe asleep. one file = one task = one owner. read BRAIN.md first."
+12,English (original),45,13,13,13,13,13,14,知 tasks: tasks/README.md · protocol: BRAIN.md
+13,English (original),153,49,52,60,51,51,58,码 CODEX: T02 donations #185/#186 (急) → T06 harrie repo → T09 OS process viewer → T10 corvus app → T08 Nightfall desktop (ssh corvus-remote). one PR each.
+14,English (original),171,56,57,71,56,56,70,"码 CLAUDE CODE (cloud, scheduled): T01 shared brain (急) · T03 security #175 · T04 stats · T05 court #178/#177 · T07 whitney ubuntu · T14 crowzip · T12 morning report 07:45."
+15,English (original),80,25,29,30,27,29,24,"码 GROK + CHATGPT GO + COUNCIL: T11 — review every DONE PR, one REVIEW line each."
+16,English (original),113,32,33,31,34,31,32,"疑 two seats on one task → CLAIM first; a CLAIM silent >2 h may be taken over. no keys, no amounts, no force-push."
+17,English (original),89,28,29,31,32,29,30,"文 post CLAIM / DONE / BLOCKED to corvus-brain-1729 (fallback: brain/inbox, see BRAIN.md)."
+18,English (original),34,12,13,13,13,13,12,"议 3h, Gabe away. nobody sends yet."
+19,English (original),281,90,91,101,92,91,103,"知 checks 01:59: corvus.gent/6 + /the6cube = 404 (Codex deploying v1 now). brain = 1 test line (""hi""). steer = STEER 1 only. spread = 4 opens, 0 shares, all pre-launch tests: filtered IN CODE (map, archive robot, conductor ignore time < 1795706200). count only t=v / t=s after that."
+20,English (original),349,91,91,91,92,91,92,"知 built since your plan: short link corvus.gent/6 (Gabe's rank-1 invite). arrival card has ""pass it on"" → WhatsApp-first sheet with own r-link. two seats light up with real opens. 2nd visit: ""welcome back, OG. N opened through you."" demo stays labelled and hides once real data exists. lab runs on Rust → WebAssembly. donations: Revolut only, quiet."
+21,English (original),213,70,73,72,73,72,69,"答 Gabe (defaults): 1 not sending yet. 2 no circle now, all three after live. 3 root: not set yet (remind once after live). 4 seeds: no. 5 your texts stay, link = corvus.gent/6. 6 away, next wave only. 7 skip none."
+22,English (original),366,108,112,118,110,112,114,"码 GROK: send nothing. (a) page still 404 → one line for Codex, no sending advice. (b) the follow-up line Gabe uses when someone replies: max 2 lines, english, his voice, no hype, max 1 emoji. (c) check your 3 texts against the live arrival line once the page is 200; change only if it changed. then one 鸦码 DUMP + one tap link to corvus-brain-1729. no keys, no names."
+23,English (original),35,8,10,8,8,8,8,疑 sending before live = dead links.
+24,English (original),56,14,15,15,15,15,14,"文 done after that one dump. next round = a ""."" from Gabe"
+25,English (original),92,27,25,27,26,25,30,"CLAIM T01 claude-code · shared brain v2 (agents/, board, dispatch) on night/t01-shared-brain"
+26,English (original),86,16,16,17,16,16,16,Retain the expanded draft and restore the verified benchmark and experiment plan (#12)
+27,English (original),65,17,19,20,19,19,18,T07 handoff: stayawake Ubuntu patch (no push access to stayawake)
+28,English (original),71,17,17,18,17,17,18,T03 handoff: loading-website patches (session had no push access there)
+29,English (original),80,13,13,13,13,13,12,Retain the expanded draft and restore the verified benchmark and experiment plan
+30,English (original),138,30,29,29,32,29,29,"paper v0.2: the sauce (shared dictionaries, prediction=compression, SVC layers, handshake, predictive coding), seat characters, stay tuned"
+31,English (original),68,15,15,15,15,15,15,tasks: agent selection pipeline (EV → persona match → probe → learn)
+32,English (original),85,22,21,25,22,21,26,"tasks: T18 success cache, T19 playground, T20 persona DB, T16 hybrid/format questions"
+33,English (original),69,17,17,18,19,17,19,board: DONE wins a same-minute tie with BLOCKED; refresh STATUS (#11)
+34,English (original),63,14,14,14,16,14,15,board: DONE wins a same-minute tie with BLOCKED; refresh STATUS
+35,English (original),48,12,12,13,13,12,14,brain inbox: DONE T01 claude-code; board refresh
+36,English (original),77,23,22,24,22,22,24,"T01: shared brain v2 — seat kickoffs, task board, free-council dispatch (#10)"
+37,English (original),54,16,16,18,16,16,18,"tasks: T16 research pack, T17 thesis report (md + PDF)"
+38,English (original),57,11,11,11,13,11,11,agents: one kickoff per seat; README shared brain section
+39,English (original),73,17,17,17,17,17,17,"actions: board in brain mirror, dispatch every 3 h, CI runs council tests"
+40,English (original),80,20,19,19,18,19,17,council: dispatch.mjs gives free-council tasks to think(); add Cerebras provider
+41,English (original),68,18,17,17,18,17,17,"council: board.mjs builds tasks/STATUS.md from the brain, with tests"
+42,English (original),57,16,16,17,17,16,17,"paper: v0 draft 'Zip once, unzip personally' + T14 update"
+43,English (original),34,9,9,10,10,9,11,brain inbox: CLAIM T01 claude-code
+44,English (original),69,14,14,14,15,14,15,Draft the crow code paper with a reproduced token-count baseline (#9)
+45,English (original),64,11,11,11,12,11,12,Draft the crow code paper with a reproduced token-count baseline
+46,English (original),63,13,13,13,14,13,13,"tasks: paper framing — shared brain, zip once, unzip personally"
+47,English (original),72,17,17,19,17,17,19,"tasks: T14 adaptive per-seat dialects, router, 10 experiments worked out"
+48,English (original),37,8,8,9,8,8,10,tasks: T14 paper-grade benchmark list
+49,English (original),39,13,14,16,14,14,14,"tasks: T02 to Codex, T13 waits for Gabe"
+50,English (original),67,15,15,15,15,15,14,brain: night steer + GitHub inbox fallback when ntfy hits its quota
+51,English (original),64,10,10,10,11,10,10,Refresh the four rendered profile previews with the final footer
+52,English (original),76,22,22,26,22,22,26,"tasks: night shift 2026-11-29 — one md per task, brain protocol, token bench"
+53,English (original),54,10,12,12,12,12,10,Retain the Fiverr credit once below the support footer
+54,English (original),66,12,11,11,11,11,11,Open the project notes and render checks on GitHub directory pages
+55,English (original),56,8,8,8,9,8,7,Refresh profile screenshots with the NEST implementation
+56,English (original),65,12,12,12,12,12,11,Link the NEST implementation in review and describe its watchdogs
+57,English (original),66,11,10,10,11,10,10,Capture the GitHub profile in four viewport and theme combinations
+58,English (original),71,12,14,14,14,14,13,Introduce Gabriel and the Corvus projects from a terminal-style profile
+59,English (original),26,6,6,6,6,6,6,brain + spread: new events
+60,English (original),26,7,8,8,8,8,7,Link Corvus donations (#7)
+61,English (original),36,8,9,9,9,9,8,Use Revolut and Corvus funding links
+62,English (original),29,6,7,7,7,7,6,Link the Corvus donation page
+63,English (original),57,12,13,13,13,13,11,Apply hosted artwork to the current Corvus Noctis profile
+64,English (original),30,8,9,9,9,9,8,assets: serve from corvus.gent
+65,English (original),60,11,13,13,13,13,12,Put support below the profile intro and Fiverr in the footer
+66,English (original),40,12,13,13,13,13,11,Boot the profile into Corvus Noctis (#4)
+67,English (original),55,13,14,14,14,14,12,"Profile: own stats pipeline, Corvus cards, project GIFs"
+68,English (original),22,5,4,4,5,4,4,Deploy to GitHub pages
+69,English (original),31,6,8,8,8,8,7,Add Fiverr hire link to profile
+70,English (original),51,13,13,13,14,13,13,"Add sponsor links: Revolut, Stripe, Buy Me a Coffee"
+71,English (original),40,9,10,10,11,10,9,Add Corvus web boot and AI editing demos
+72,English (original),63,13,13,13,13,13,11,"Preserve Instagram, WeChat and X channels in the spread archive"
+73,English (original),67,12,12,12,11,12,11,Run consented loans inside the Worker and enforce each daily budget
+74,English (original),84,12,12,12,13,12,12,Prepare the council and conductor with provider fallback and human steering priority
+75,English (original),53,9,9,9,10,9,9,Publish an empty event archive before the first share
+76,English (original),51,8,8,8,9,8,8,Mirror brain and share events every fifteen minutes
+77,English (original),34,8,8,8,8,8,7,The Parrot answers: carry the call
+78,English (original),38,9,10,10,10,10,9,Introduce The Cube on the profile (#2)
+79,English (original),33,6,7,7,7,7,6,Introduce The Cube on the profile
+80,English (original),38,10,11,11,11,11,9,> Feature Corvus Noctis on the profile
+81,English (original),32,10,11,11,10,11,10,Add SINK LUMA to The Hackers Bay
+82,English (original),29,6,6,6,7,6,6,Refresh Gabe’s GitHub profile
+83,English (original),67,12,13,13,13,13,12,Tease upcoming Compound × Corvus skills and new breakdown Instagram
+84,English (original),48,9,10,10,10,10,10,Give Corvus an animated theme-aware profile mark
+85,English (original),42,7,7,7,8,7,7,Clarify community and open source sections
+86,English (original),46,8,10,10,9,10,8,Explain Corvus Git activity with dated numbers
+87,English (original),51,9,9,9,9,9,8,Simplify profile README and add small project logos
+88,English (original),45,10,11,11,11,11,10,Show the Corvus daily ship log on the profile
+89,English (original),39,8,8,8,8,8,7,Remove previous Pidgy role from profile
+90,English (original),55,8,8,8,8,8,8,Put open source contributions and active projects first
+91,English (original),53,17,17,17,17,17,15,"Order stack logos: Claude, Codex, Grok, Vercel, Redis"
+92,English (original),54,9,9,9,9,9,9,Display five linked product marks in the profile stack
+93,English (original),62,13,13,13,13,13,12,Add monochrome OpenAI and Grok marks from their official sites
+94,English (original),60,12,13,13,14,13,13,Put Corvus and recruiting at the center of Gabriel’s profile
+95,English (original),51,13,12,14,14,12,15,Credit Gabriel’s salsa routine on PartyCrasher 3000
+0,JSON envelope,177,59,58,61,60,58,63,"{""kind"": ""DONE"", ""task"": ""T01"", ""text"": ""T01 claude-code: <url> shared brain v2 live: agents/ kickoffs, tasks/STATUS.md every 15 min, free-council dispatch every 3 h, CI tests""}"
+1,JSON envelope,297,77,78,80,80,78,84,"{""kind"": ""BLOCKED"", ""task"": ""T01"", ""text"": ""T01 claude-code: optional: add secret CEREBRAS_API_KEY (free key at cloud.cerebras.ai) via GitHub → gabe-maxxing/gabe-maxxing → Settings → Secrets and variables → Actions → New repository secret; dispatch already works with the existing free providers""}"
+2,JSON envelope,107,38,37,42,39,37,45,"{""kind"": ""CLAIM"", ""task"": ""T03"", ""text"": ""T03 claude-code · #175 rebase + night/t03-headers + SECURITY.md""}"
+3,JSON envelope,101,38,38,45,39,38,45,"{""kind"": ""CLAIM"", ""task"": ""T05"", ""text"": ""T05 claude-code (cloud) · court #178/#177 + stayawake #10""}"
+4,JSON envelope,604,164,172,183,184,172,191,"{""kind"": ""BLOCKED"", ""task"": ""T05"", ""text"": ""T05 no repo access: this cloud session can only reach gabe-maxxing/gabe-maxxing; add_repo tool is absent, so Corvus-gent/loading-website (#178 #177) and gabe-maxxing/stayawake (#10) are unreachable. Nothing reviewed or merged. Live check: corvus.gent/court = 404 on mobile (iPhone 13). Gabe: open the T05 scheduled task in claude.ai/code -> edit -> Repositories -> add Corvus-gent/loading-website + gabe-maxxing/stayawake (if Corvus-gent is missing, install the Claude GitHub App on that org: github.com/apps/claude/installations/select_target), then re-run.""}"
+5,JSON envelope,94,34,34,36,35,34,36,"{""kind"": ""CLAIM"", ""task"": ""T07"", ""text"": ""T07 claude-code · Whitney v2 on Ubuntu (stayawake)""}"
+6,JSON envelope,141,43,43,46,45,43,48,"{""kind"": ""CLAIM"", ""task"": ""T04"", ""text"": ""T04 claude-code · observability research + night/t04-observability on Corvus-gent/loading-website""}"
+7,JSON envelope,559,147,153,157,163,153,162,"{""kind"": ""BLOCKED"", ""task"": ""T03"", ""text"": ""T03 · no push access to Corvus-gent/loading-website in this scheduled session (only gabe-maxxing authorized). Work done and tested locally: #175 rebased (3 vercel.json conflicts, CSP regenerated + local Ollama allowed on /recap/chat), headers PR (HSTS/nosniff/XFO/Permissions-Policy), recap chat rate limit, SECURITY.md. Patches + apply steps: <url> · Gabe: in a new claude.ai chat ask Claude to add BOTH gabe-maxxing/gabe-maxxing and Corvus-gent/loading-website, then recreate this scheduled task from that chat.""}"
+8,JSON envelope,507,144,151,156,162,151,166,"{""kind"": ""BLOCKED"", ""task"": ""T07"", ""text"": ""T07 claude-code · Ubuntu backend done+tested (real logind, GNOME fallback, CI matrix, shellcheck) but this run has no push access to gabe-maxxing/stayawake. Patch: gabe-maxxing/gabe-maxxing branch night/t07-ubuntu, tasks/handoff/T07-README.md. Gabe: in a new claude.ai chat add BOTH repos gabe-maxxing/gabe-maxxing + gabe-maxxing/stayawake and recreate this scheduled task there (or git am the patch + push night/t07-ubuntu yourself). PRs #2/#7/#8/#9 untouched.""}"
+9,JSON envelope,136,48,48,50,49,48,46,"{""kind"": ""CLAIM"", ""task"": ""T07"", ""text"": ""V2-WHITNEY Codex · stayawake v2 ideas and Whitney walks and barks, based on the T07 handoff.""}"
+10,JSON envelope,1323,338,344,349,374,344,369,"{""kind"": ""BLOCKED"", ""task"": ""T04"", ""text"": ""T04 claude-code · code+research done, cannot push: Corvus-gent/loading-website not in this scheduled session repo scope. Patch parked on gabe-maxxing branch night/t04-observability (patches/t04-observability-loading-website.patch, git am it; basic CI suite passed locally). Gabe: (1) claude.ai new chat → ask Claude to add BOTH gabe-maxxing/gabe-maxxing and Corvus-gent/loading-website to the scheduled task (recreate it there). (2) Cloudflare: dash.cloudflare.com → sign up free → Analytics & Logs → Web Analytics → Add a site → hostname corvus.gent → copy JS snippet token → Vercel → loading-website → Settings → Environment Variables → CF_WEB_ANALYTICS_TOKEN. Site tag from the same site (Manage site) → CF_WEB_ANALYTICS_SITE_TAG. Account ID: dash home → account menu ⋯ → Copy account ID → CF_ACCOUNT_ID. Token: My Profile → API Tokens → Create Token → Custom → Permissions: Account / Account Analytics / Read → CF_ANALYTICS_API_TOKEN. Add Cloudflare Web Analytics to /privacy before setting the beacon var. (3) Grafana: grafana.com → Create free account (no card) → stack in EU → Connections → Add new connection → Metrics Endpoint → URL <url> Bearer = GRAFANA_METRICS_TOKEN (Vercel env, random 32+ chars) → import public/observability/corvus-grafana.json. AWS: not needed.""}"
+11,JSON envelope,137,46,47,51,47,47,50,"{""kind"": null, ""task"": null, ""text"": ""议 night shift 02:00–08:00 CET, Gabe asleep. one file = one task = one owner. read BRAIN.md first.""}"
+12,JSON envelope,85,28,28,28,28,28,29,"{""kind"": null, ""task"": null, ""text"": ""知 tasks: tasks/README.md · protocol: BRAIN.md""}"
+13,JSON envelope,194,66,69,78,68,68,76,"{""kind"": null, ""task"": ""T02"", ""text"": ""码 CODEX: T02 donations #185/#186 (急) → T06 harrie repo → T09 OS process viewer → T10 corvus app → T08 Nightfall desktop (ssh corvus-remote). one PR each.""}"
+14,JSON envelope,212,73,74,89,73,73,88,"{""kind"": null, ""task"": ""T01"", ""text"": ""码 CLAUDE CODE (cloud, scheduled): T01 shared brain (急) · T03 security #175 · T04 stats · T05 court #178/#177 · T07 whitney ubuntu · T14 crowzip · T12 morning report 07:45.""}"
+15,JSON envelope,121,42,46,48,44,46,42,"{""kind"": null, ""task"": ""T11"", ""text"": ""码 GROK + CHATGPT GO + COUNCIL: T11 — review every DONE PR, one REVIEW line each.""}"
+16,JSON envelope,153,47,48,46,49,46,47,"{""kind"": null, ""task"": null, ""text"": ""疑 two seats on one task → CLAIM first; a CLAIM silent >2 h may be taken over. no keys, no amounts, no force-push.""}"
+17,JSON envelope,129,43,44,46,47,44,45,"{""kind"": null, ""task"": null, ""text"": ""文 post CLAIM / DONE / BLOCKED to corvus-brain-1729 (fallback: brain/inbox, see BRAIN.md).""}"
+18,JSON envelope,74,27,28,28,28,28,27,"{""kind"": null, ""task"": null, ""text"": ""议 3h, Gabe away. nobody sends yet.""}"
+19,JSON envelope,323,107,108,118,109,108,120,"{""kind"": null, ""task"": null, ""text"": ""知 checks 01:59: corvus.gent/6 + /the6cube = 404 (Codex deploying v1 now). brain = 1 test line (\""hi\""). steer = STEER 1 only. spread = 4 opens, 0 shares, all pre-launch tests: filtered IN CODE (map, archive robot, conductor ignore time < 1795706200). count only t=v / t=s after that.""}"
+20,JSON envelope,393,106,106,106,108,106,107,"{""kind"": null, ""task"": null, ""text"": ""知 built since your plan: short link corvus.gent/6 (Gabe's rank-1 invite). arrival card has \""pass it on\"" → WhatsApp-first sheet with own r-link. two seats light up with real opens. 2nd visit: \""welcome back, OG. N opened through you.\"" demo stays labelled and hides once real data exists. lab runs on Rust → WebAssembly. donations: Revolut only, quiet.""}"
+21,JSON envelope,253,85,88,87,88,87,84,"{""kind"": null, ""task"": null, ""text"": ""答 Gabe (defaults): 1 not sending yet. 2 no circle now, all three after live. 3 root: not set yet (remind once after live). 4 seeds: no. 5 your texts stay, link = corvus.gent/6. 6 away, next wave only. 7 skip none.""}"
+22,JSON envelope,406,123,127,133,125,127,129,"{""kind"": null, ""task"": null, ""text"": ""码 GROK: send nothing. (a) page still 404 → one line for Codex, no sending advice. (b) the follow-up line Gabe uses when someone replies: max 2 lines, english, his voice, no hype, max 1 emoji. (c) check your 3 texts against the live arrival line once the page is 200; change only if it changed. then one 鸦码 DUMP + one tap link to corvus-brain-1729. no keys, no names.""}"
+23,JSON envelope,75,23,25,23,23,23,23,"{""kind"": null, ""task"": null, ""text"": ""疑 sending before live = dead links.""}"
+24,JSON envelope,98,31,32,32,32,32,31,"{""kind"": null, ""task"": null, ""text"": ""文 done after that one dump. next round = a \"".\"" from Gabe""}"
+25,JSON envelope,130,44,42,45,43,42,48,"{""kind"": ""CLAIM"", ""task"": ""T01"", ""text"": ""T01 claude-code · shared brain v2 (agents/, board, dispatch) on night/t01-shared-brain""}"
+26,JSON envelope,126,31,31,32,31,31,31,"{""kind"": null, ""task"": null, ""text"": ""Retain the expanded draft and restore the verified benchmark and experiment plan (#12)""}"
+27,JSON envelope,106,34,36,38,36,36,36,"{""kind"": null, ""task"": ""T07"", ""text"": ""T07 handoff: stayawake Ubuntu patch (no push access to stayawake)""}"
+28,JSON envelope,112,34,34,36,34,34,36,"{""kind"": null, ""task"": ""T03"", ""text"": ""T03 handoff: loading-website patches (session had no push access there)""}"
+29,JSON envelope,120,28,28,28,28,28,27,"{""kind"": null, ""task"": null, ""text"": ""Retain the expanded draft and restore the verified benchmark and experiment plan""}"
+30,JSON envelope,178,45,44,44,47,44,44,"{""kind"": null, ""task"": null, ""text"": ""paper v0.2: the sauce (shared dictionaries, prediction=compression, SVC layers, handshake, predictive coding), seat characters, stay tuned""}"
+31,JSON envelope,108,30,30,30,30,30,30,"{""kind"": null, ""task"": null, ""text"": ""tasks: agent selection pipeline (EV → persona match → probe → learn)""}"
+32,JSON envelope,126,39,38,43,39,38,44,"{""kind"": null, ""task"": ""T18"", ""text"": ""tasks: T18 success cache, T19 playground, T20 persona DB, T16 hybrid/format questions""}"
+33,JSON envelope,109,32,32,33,34,32,34,"{""kind"": null, ""task"": null, ""text"": ""board: DONE wins a same-minute tie with BLOCKED; refresh STATUS (#11)""}"
+34,JSON envelope,103,29,29,29,31,29,30,"{""kind"": null, ""task"": null, ""text"": ""board: DONE wins a same-minute tie with BLOCKED; refresh STATUS""}"
+35,JSON envelope,89,29,29,31,30,29,32,"{""kind"": null, ""task"": ""T01"", ""text"": ""brain inbox: DONE T01 claude-code; board refresh""}"
+36,JSON envelope,118,40,39,42,39,39,42,"{""kind"": null, ""task"": ""T01"", ""text"": ""T01: shared brain v2 — seat kickoffs, task board, free-council dispatch (#10)""}"
+37,JSON envelope,95,33,33,36,33,33,36,"{""kind"": null, ""task"": ""T16"", ""text"": ""tasks: T16 research pack, T17 thesis report (md + PDF)""}"
+38,JSON envelope,97,26,26,26,28,26,26,"{""kind"": null, ""task"": null, ""text"": ""agents: one kickoff per seat; README shared brain section""}"
+39,JSON envelope,113,32,32,32,32,32,32,"{""kind"": null, ""task"": null, ""text"": ""actions: board in brain mirror, dispatch every 3 h, CI runs council tests""}"
+40,JSON envelope,120,35,34,34,33,34,32,"{""kind"": null, ""task"": null, ""text"": ""council: dispatch.mjs gives free-council tasks to think(); add Cerebras provider""}"
+41,JSON envelope,108,33,32,32,33,32,32,"{""kind"": null, ""task"": null, ""text"": ""council: board.mjs builds tasks/STATUS.md from the brain, with tests""}"
+42,JSON envelope,98,33,33,35,34,33,35,"{""kind"": null, ""task"": ""T14"", ""text"": ""paper: v0 draft 'Zip once, unzip personally' + T14 update""}"
+43,JSON envelope,75,26,26,28,27,26,29,"{""kind"": null, ""task"": ""T01"", ""text"": ""brain inbox: CLAIM T01 claude-code""}"
+44,JSON envelope,109,29,29,29,30,29,30,"{""kind"": null, ""task"": null, ""text"": ""Draft the crow code paper with a reproduced token-count baseline (#9)""}"
+45,JSON envelope,104,26,26,26,27,26,27,"{""kind"": null, ""task"": null, ""text"": ""Draft the crow code paper with a reproduced token-count baseline""}"
+46,JSON envelope,103,28,28,28,29,28,28,"{""kind"": null, ""task"": null, ""text"": ""tasks: paper framing — shared brain, zip once, unzip personally""}"
+47,JSON envelope,113,34,34,37,34,34,37,"{""kind"": null, ""task"": ""T14"", ""text"": ""tasks: T14 adaptive per-seat dialects, router, 10 experiments worked out""}"
+48,JSON envelope,78,25,25,27,25,25,28,"{""kind"": null, ""task"": ""T14"", ""text"": ""tasks: T14 paper-grade benchmark list""}"
+49,JSON envelope,80,30,31,34,31,31,32,"{""kind"": null, ""task"": ""T02"", ""text"": ""tasks: T02 to Codex, T13 waits for Gabe""}"
+50,JSON envelope,107,30,30,30,30,30,29,"{""kind"": null, ""task"": null, ""text"": ""brain: night steer + GitHub inbox fallback when ntfy hits its quota""}"
+51,JSON envelope,104,25,25,25,26,25,25,"{""kind"": null, ""task"": null, ""text"": ""Refresh the four rendered profile previews with the final footer""}"
+52,JSON envelope,116,37,37,41,37,37,41,"{""kind"": null, ""task"": null, ""text"": ""tasks: night shift 2026-11-29 — one md per task, brain protocol, token bench""}"
+53,JSON envelope,94,25,27,27,27,27,25,"{""kind"": null, ""task"": null, ""text"": ""Retain the Fiverr credit once below the support footer""}"
+54,JSON envelope,106,27,26,26,26,26,26,"{""kind"": null, ""task"": null, ""text"": ""Open the project notes and render checks on GitHub directory pages""}"
+55,JSON envelope,96,23,23,23,24,23,22,"{""kind"": null, ""task"": null, ""text"": ""Refresh profile screenshots with the NEST implementation""}"
+56,JSON envelope,105,27,27,27,27,27,26,"{""kind"": null, ""task"": null, ""text"": ""Link the NEST implementation in review and describe its watchdogs""}"
+57,JSON envelope,106,26,25,25,26,25,25,"{""kind"": null, ""task"": null, ""text"": ""Capture the GitHub profile in four viewport and theme combinations""}"
+58,JSON envelope,111,27,29,29,29,29,28,"{""kind"": null, ""task"": null, ""text"": ""Introduce Gabriel and the Corvus projects from a terminal-style profile""}"
+59,JSON envelope,66,21,21,21,21,21,21,"{""kind"": null, ""task"": null, ""text"": ""brain + spread: new events""}"
+60,JSON envelope,66,22,23,23,23,23,22,"{""kind"": null, ""task"": null, ""text"": ""Link Corvus donations (#7)""}"
+61,JSON envelope,76,23,24,24,24,24,23,"{""kind"": null, ""task"": null, ""text"": ""Use Revolut and Corvus funding links""}"
+62,JSON envelope,69,21,22,22,22,22,21,"{""kind"": null, ""task"": null, ""text"": ""Link the Corvus donation page""}"
+63,JSON envelope,97,27,28,28,28,28,26,"{""kind"": null, ""task"": null, ""text"": ""Apply hosted artwork to the current Corvus Noctis profile""}"
+64,JSON envelope,70,23,24,24,24,24,23,"{""kind"": null, ""task"": null, ""text"": ""assets: serve from corvus.gent""}"
+65,JSON envelope,100,26,28,28,28,28,27,"{""kind"": null, ""task"": null, ""text"": ""Put support below the profile intro and Fiverr in the footer""}"
+66,JSON envelope,80,27,28,28,28,28,26,"{""kind"": null, ""task"": null, ""text"": ""Boot the profile into Corvus Noctis (#4)""}"
+67,JSON envelope,95,28,29,29,29,29,27,"{""kind"": null, ""task"": null, ""text"": ""Profile: own stats pipeline, Corvus cards, project GIFs""}"
+68,JSON envelope,62,20,19,19,20,19,19,"{""kind"": null, ""task"": null, ""text"": ""Deploy to GitHub pages""}"
+69,JSON envelope,71,21,23,23,23,23,22,"{""kind"": null, ""task"": null, ""text"": ""Add Fiverr hire link to profile""}"
+70,JSON envelope,91,28,28,28,29,28,28,"{""kind"": null, ""task"": null, ""text"": ""Add sponsor links: Revolut, Stripe, Buy Me a Coffee""}"
+71,JSON envelope,80,24,25,25,26,25,24,"{""kind"": null, ""task"": null, ""text"": ""Add Corvus web boot and AI editing demos""}"
+72,JSON envelope,103,28,28,28,28,28,26,"{""kind"": null, ""task"": null, ""text"": ""Preserve Instagram, WeChat and X channels in the spread archive""}"
+73,JSON envelope,107,27,27,27,26,27,26,"{""kind"": null, ""task"": null, ""text"": ""Run consented loans inside the Worker and enforce each daily budget""}"
+74,JSON envelope,124,27,27,27,28,27,27,"{""kind"": null, ""task"": null, ""text"": ""Prepare the council and conductor with provider fallback and human steering priority""}"
+75,JSON envelope,93,24,24,24,25,24,24,"{""kind"": null, ""task"": null, ""text"": ""Publish an empty event archive before the first share""}"
+76,JSON envelope,91,23,23,23,24,23,23,"{""kind"": null, ""task"": null, ""text"": ""Mirror brain and share events every fifteen minutes""}"
+77,JSON envelope,74,23,23,23,23,23,22,"{""kind"": null, ""task"": null, ""text"": ""The Parrot answers: carry the call""}"
+78,JSON envelope,78,24,25,25,25,25,24,"{""kind"": null, ""task"": null, ""text"": ""Introduce The Cube on the profile (#2)""}"
+79,JSON envelope,73,21,22,22,22,22,21,"{""kind"": null, ""task"": null, ""text"": ""Introduce The Cube on the profile""}"
+80,JSON envelope,78,24,25,25,26,25,23,"{""kind"": null, ""task"": null, ""text"": ""> Feature Corvus Noctis on the profile""}"
+81,JSON envelope,72,25,26,26,25,26,25,"{""kind"": null, ""task"": null, ""text"": ""Add SINK LUMA to The Hackers Bay""}"
+82,JSON envelope,69,21,21,21,22,21,21,"{""kind"": null, ""task"": null, ""text"": ""Refresh Gabe’s GitHub profile""}"
+83,JSON envelope,107,27,28,28,28,28,27,"{""kind"": null, ""task"": null, ""text"": ""Tease upcoming Compound × Corvus skills and new breakdown Instagram""}"
+84,JSON envelope,88,24,25,25,25,25,25,"{""kind"": null, ""task"": null, ""text"": ""Give Corvus an animated theme-aware profile mark""}"
+85,JSON envelope,82,22,22,22,23,22,22,"{""kind"": null, ""task"": null, ""text"": ""Clarify community and open source sections""}"
+86,JSON envelope,86,23,25,25,24,25,23,"{""kind"": null, ""task"": null, ""text"": ""Explain Corvus Git activity with dated numbers""}"
+87,JSON envelope,91,24,24,24,24,24,23,"{""kind"": null, ""task"": null, ""text"": ""Simplify profile README and add small project logos""}"
+88,JSON envelope,85,25,26,26,26,26,25,"{""kind"": null, ""task"": null, ""text"": ""Show the Corvus daily ship log on the profile""}"
+89,JSON envelope,79,23,23,23,23,23,22,"{""kind"": null, ""task"": null, ""text"": ""Remove previous Pidgy role from profile""}"
+90,JSON envelope,95,23,23,23,23,23,23,"{""kind"": null, ""task"": null, ""text"": ""Put open source contributions and active projects first""}"
+91,JSON envelope,93,32,32,32,32,32,30,"{""kind"": null, ""task"": null, ""text"": ""Order stack logos: Claude, Codex, Grok, Vercel, Redis""}"
+92,JSON envelope,94,24,24,24,24,24,24,"{""kind"": null, ""task"": null, ""text"": ""Display five linked product marks in the profile stack""}"
+93,JSON envelope,102,28,28,28,28,28,27,"{""kind"": null, ""task"": null, ""text"": ""Add monochrome OpenAI and Grok marks from their official sites""}"
+94,JSON envelope,100,27,28,28,29,28,28,"{""kind"": null, ""task"": null, ""text"": ""Put Corvus and recruiting at the center of Gabriel’s profile""}"
+95,JSON envelope,91,28,27,29,29,27,30,"{""kind"": null, ""task"": null, ""text"": ""Credit Gabriel’s salsa routine on PartyCrasher 3000""}"
+0,filler drop only,139,42,41,43,43,41,45,"DONE T01 claude-code: <url> shared brain v2 live: agents/ kickoffs, tasks/STATUS.md every 15 min, free-council dispatch every 3 h, CI tests"
+1,filler drop only,247,58,59,60,61,59,64,BLOCKED T01 claude-code: optional: add secret CEREBRAS_API_KEY (free key at cloud.cerebras.ai) via GitHub → gabe-maxxing/gabe-maxxing → Settings → Secrets and variables → Actions → New repository secret; dispatch works with existing free providers
+2,filler drop only,69,21,20,24,22,20,27,CLAIM T03 claude-code · #175 rebase + night/t03-headers + SECURITY.md
+3,filler drop only,63,21,21,27,22,21,27,CLAIM T05 claude-code (cloud) · court #178/#177 + stayawake #10
+4,filler drop only,530,138,146,156,158,146,164,"BLOCKED T05 no repo access: cloud session can only reach gabe-maxxing/gabe-maxxing; add_repo tool absent, Corvus-gent/loading-website (#178 #177) and gabe-maxxing/stayawake (#10) unreachable. Nothing reviewed or merged. Live check: corvus.gent/court = 404 on mobile (iPhone 13). Gabe: open T05 scheduled task in claude.ai/code -> edit -> Repositories -> add Corvus-gent/loading-website + gabe-maxxing/stayawake (if Corvus-gent missing, install Claude GitHub App on org: github.com/apps/claude/installations/select_target), re-run."
+5,filler drop only,56,17,17,18,18,17,18,CLAIM T07 claude-code · Whitney v2 on Ubuntu (stayawake)
+6,filler drop only,103,26,26,28,28,26,30,CLAIM T04 claude-code · observability research + night/t04-observability on Corvus-gent/loading-website
+7,filler drop only,499,125,131,134,141,131,139,"BLOCKED T03 · no push access to Corvus-gent/loading-website in scheduled session (only gabe-maxxing authorized). Work done and tested locally: #175 rebased (3 vercel.json conflicts, CSP regenerated + local Ollama allowed on /recap/chat), headers PR (HSTS/nosniff/XFO/Permissions-Policy), recap chat rate limit, SECURITY.md. Patches + apply steps: <url> · Gabe: in new claude.ai chat ask Claude to add BOTH gabe-maxxing/gabe-maxxing and Corvus-gent/loading-website, recreate scheduled task from chat."
+8,filler drop only,440,120,127,131,138,127,141,"BLOCKED T07 claude-code · Ubuntu backend done+tested (real logind, GNOME fallback, CI matrix, shellcheck) but run no push access to gabe-maxxing/stayawake. Patch: gabe-maxxing/gabe-maxxing branch night/t07-ubuntu, tasks/handoff/T07-README.md. Gabe: in new claude.ai chat add BOTH repos gabe-maxxing/gabe-maxxing + gabe-maxxing/stayawake and recreate scheduled task (or git patch + push night/t07-ubuntu yourself). PRs #2/#7/#8/#9 untouched."
+9,filler drop only,94,30,30,31,31,30,27,"CLAIM V2-WHITNEY Codex · stayawake v2 ideas and Whitney walks and barks, based on T07 handoff."
+10,filler drop only,1257,313,319,323,349,319,343,"BLOCKED T04 claude-code · code+research done, cannot push: Corvus-gent/loading-website not in scheduled session repo scope. Patch parked on gabe-maxxing branch night/t04-observability (patches/t04-observability-loading-website.patch, git; basic CI suite passed locally). Gabe: (1) claude.ai new chat → ask Claude to add BOTH gabe-maxxing/gabe-maxxing and Corvus-gent/loading-website to scheduled task (recreate there). (2) Cloudflare: dash.cloudflare.com → sign up free → Analytics & Logs → Web Analytics → Add site → hostname corvus.gent → copy JS snippet token → Vercel → loading-website → Settings → Environment Variables → CF_WEB_ANALYTICS_TOKEN. Site tag from same site (Manage site) → CF_WEB_ANALYTICS_SITE_TAG. Account ID: dash home → account menu ⋯ → Copy account ID → CF_ACCOUNT_ID. Token: My Profile → API Tokens → Create Token → Custom → Permissions: Account / Account Analytics / Read → CF_ANALYTICS_API_TOKEN. Add Cloudflare Web Analytics to /privacy before setting beacon var. (3) Grafana: grafana.com → Create free account (no card) → stack in EU → Connections → Add new connection → Metrics Endpoint → URL <url> Bearer = GRAFANA_METRICS_TOKEN (Vercel env, random 32+ chars) → import public/observability/corvus-grafana.json. AWS: not needed."
+11,filler drop only,97,31,32,36,32,32,35,"议 night shift 02:00–08:00 CET, Gabe asleep. one file = one task = one owner. read BRAIN.md first."
+12,filler drop only,45,13,13,13,13,13,14,知 tasks: tasks/README.md · protocol: BRAIN.md
+13,filler drop only,153,49,52,60,51,51,58,码 CODEX: T02 donations #185/#186 (急) → T06 harrie repo → T09 OS process viewer → T10 corvus app → T08 Nightfall desktop (ssh corvus-remote). one PR each.
+14,filler drop only,171,56,57,71,56,56,70,"码 CLAUDE CODE (cloud, scheduled): T01 shared brain (急) · T03 security #175 · T04 stats · T05 court #178/#177 · T07 whitney ubuntu · T14 crowzip · T12 morning report 07:45."
+15,filler drop only,80,25,29,30,27,29,24,"码 GROK + CHATGPT GO + COUNCIL: T11 — review every DONE PR, one REVIEW line each."
+16,filler drop only,108,30,31,29,32,29,30,"疑 two seats on one task → CLAIM first; CLAIM silent >2 h may taken over. no keys, no amounts, no force-push."
+17,filler drop only,89,28,29,31,32,29,30,"文 post CLAIM / DONE / BLOCKED to corvus-brain-1729 (fallback: brain/inbox, see BRAIN.md)."
+18,filler drop only,34,12,13,13,13,13,12,"议 3h, Gabe away. nobody sends yet."
+19,filler drop only,276,89,90,100,91,90,102,"知 checks 01:59: corvus.gent/6 + /the6cube = 404 (Codex deploying v1 now). brain = 1 test line (""hi""). steer = STEER 1 only. spread = 4 opens, 0 shares, all pre-launch tests: filtered IN CODE (map, archive robot, conductor ignore time < 1795706200). count only t=v / t=s after."
+20,filler drop only,342,89,89,89,90,89,90,"知 built since your plan: short link corvus.gent/6 (Gabe's rank-1 invite). arrival card ""pass on"" → WhatsApp-first sheet with own r-link. two seats light up with real opens. 2nd visit: ""welcome back, OG. N opened through you."" demo stays labelled and hides once real data exists. lab runs on Rust → WebAssembly. donations: Revolut only, quiet."
+21,filler drop only,209,69,72,71,72,71,68,"答 Gabe (defaults): 1 not sending yet. 2 no circle, all three after live. 3 root: not set yet (remind once after live). 4 seeds: no. 5 your texts stay, link = corvus.gent/6. 6 away, next wave only. 7 skip none."
+22,filler drop only,343,102,106,112,104,106,108,"码 GROK: send nothing. (a) page still 404 → one line for Codex, no sending advice. (b) follow-up line Gabe uses when someone replies: max 2 lines, english, his voice, no hype, max 1 emoji. (c) check your 3 texts against live arrival line once page 200; change only if changed. one 鸦码 DUMP + one tap link to corvus-brain-1729. no keys, no names."
+23,filler drop only,35,8,10,8,8,8,8,疑 sending before live = dead links.
+24,filler drop only,49,12,13,13,13,13,12,"文 done after one dump. next round = ""."" from Gabe"
+25,filler drop only,92,27,25,27,26,25,30,"CLAIM T01 claude-code · shared brain v2 (agents/, board, dispatch) on night/t01-shared-brain"
+26,filler drop only,78,14,14,15,14,14,14,Retain expanded draft and restore verified benchmark and experiment plan (#12)
+27,filler drop only,65,17,19,20,19,19,18,T07 handoff: stayawake Ubuntu patch (no push access to stayawake)
+28,filler drop only,67,16,16,17,16,16,17,T03 handoff: loading-website patches (session no push access there)
+29,filler drop only,72,11,11,11,11,11,10,Retain expanded draft and restore verified benchmark and experiment plan
+30,filler drop only,134,29,28,28,31,28,28,"paper v0.2: sauce (shared dictionaries, prediction=compression, SVC layers, handshake, predictive coding), seat characters, stay tuned"
+31,filler drop only,68,15,15,15,15,15,15,tasks: agent selection pipeline (EV → persona match → probe → learn)
+32,filler drop only,85,22,21,25,22,21,26,"tasks: T18 success cache, T19 playground, T20 persona DB, T16 hybrid/format questions"
+33,filler drop only,67,16,16,17,18,16,18,board: DONE wins same-minute tie with BLOCKED; refresh STATUS (#11)
+34,filler drop only,61,13,13,13,15,13,14,board: DONE wins same-minute tie with BLOCKED; refresh STATUS
+35,filler drop only,48,12,12,13,13,12,14,brain inbox: DONE T01 claude-code; board refresh
+36,filler drop only,77,23,22,24,22,22,24,"T01: shared brain v2 — seat kickoffs, task board, free-council dispatch (#10)"
+37,filler drop only,54,16,16,18,16,16,18,"tasks: T16 research pack, T17 thesis report (md + PDF)"
+38,filler drop only,57,11,11,11,13,11,11,agents: one kickoff per seat; README shared brain section
+39,filler drop only,73,17,17,17,17,17,17,"actions: board in brain mirror, dispatch every 3 h, CI runs council tests"
+40,filler drop only,80,20,19,19,18,19,17,council: dispatch.mjs gives free-council tasks to think(); add Cerebras provider
+41,filler drop only,64,17,16,16,17,16,16,"council: board.mjs builds tasks/STATUS.md from brain, with tests"
+42,filler drop only,57,16,16,17,17,16,17,"paper: v0 draft 'Zip once, unzip personally' + T14 update"
+43,filler drop only,34,9,9,10,10,9,11,brain inbox: CLAIM T01 claude-code
+44,filler drop only,63,12,12,12,13,12,13,Draft crow code paper with reproduced token-count baseline (#9)
+45,filler drop only,58,9,9,9,10,9,10,Draft crow code paper with reproduced token-count baseline
+46,filler drop only,63,13,13,13,14,13,13,"tasks: paper framing — shared brain, zip once, unzip personally"
+47,filler drop only,72,17,17,19,17,17,19,"tasks: T14 adaptive per-seat dialects, router, 10 experiments worked out"
+48,filler drop only,37,8,8,9,8,8,10,tasks: T14 paper-grade benchmark list
+49,filler drop only,39,13,14,16,14,14,14,"tasks: T02 to Codex, T13 waits for Gabe"
+50,filler drop only,63,14,14,14,14,14,13,brain: night steer + GitHub inbox fallback when ntfy hits quota
+51,filler drop only,56,8,8,8,9,8,8,Refresh four rendered profile previews with final footer
+52,filler drop only,76,22,22,26,22,22,26,"tasks: night shift 2026-11-29 — one md per task, brain protocol, token bench"
+53,filler drop only,46,8,10,10,10,10,8,Retain Fiverr credit once below support footer
+54,filler drop only,62,11,10,10,10,10,10,Open project notes and render checks on GitHub directory pages
+55,filler drop only,52,7,7,7,8,7,6,Refresh profile screenshots with NEST implementation
+56,filler drop only,57,10,10,10,10,10,9,Link NEST implementation in review and describe watchdogs
+57,filler drop only,62,10,9,9,10,9,9,Capture GitHub profile in four viewport and theme combinations
+58,filler drop only,65,10,12,12,12,12,11,Introduce Gabriel and Corvus projects from terminal-style profile
+59,filler drop only,26,6,6,6,6,6,6,brain + spread: new events
+60,filler drop only,26,7,8,8,8,8,7,Link Corvus donations (#7)
+61,filler drop only,36,8,9,9,9,9,8,Use Revolut and Corvus funding links
+62,filler drop only,25,5,6,6,6,6,5,Link Corvus donation page
+63,filler drop only,53,11,12,12,12,12,10,Apply hosted artwork to current Corvus Noctis profile
+64,filler drop only,30,8,9,9,9,9,8,assets: serve from corvus.gent
+65,filler drop only,52,9,11,11,11,11,10,Put support below profile intro and Fiverr in footer
+66,filler drop only,31,10,11,11,11,11,9,Boot profile Corvus Noctis (#4)
+67,filler drop only,55,13,14,14,14,14,12,"Profile: own stats pipeline, Corvus cards, project GIFs"
+68,filler drop only,22,5,4,4,5,4,4,Deploy to GitHub pages
+69,filler drop only,31,6,8,8,8,8,7,Add Fiverr hire link to profile
+70,filler drop only,49,12,12,12,13,12,12,"Add sponsor links: Revolut, Stripe, Buy Me Coffee"
+71,filler drop only,40,9,10,10,11,10,9,Add Corvus web boot and AI editing demos
+72,filler drop only,59,12,12,12,12,12,10,"Preserve Instagram, WeChat and X channels in spread archive"
+73,filler drop only,63,11,11,11,10,11,10,Run consented loans inside Worker and enforce each daily budget
+74,filler drop only,80,11,11,11,12,11,11,Prepare council and conductor with provider fallback and human steering priority
+75,filler drop only,46,7,7,7,8,7,7,Publish empty event archive before first share
+76,filler drop only,51,8,8,8,9,8,8,Mirror brain and share events every fifteen minutes
+77,filler drop only,26,6,6,6,6,6,6,Parrot answers: carry call
+78,filler drop only,30,7,8,8,8,8,7,Introduce Cube on profile (#2)
+79,filler drop only,25,4,5,5,5,5,4,Introduce Cube on profile
+80,filler drop only,34,9,10,10,10,10,8,> Feature Corvus Noctis on profile
+81,filler drop only,28,9,10,10,9,10,9,Add SINK LUMA to Hackers Bay
+82,filler drop only,29,6,6,6,7,6,6,Refresh Gabe’s GitHub profile
+83,filler drop only,67,12,13,13,13,13,12,Tease upcoming Compound × Corvus skills and new breakdown Instagram
+84,filler drop only,45,8,9,9,9,9,9,Give Corvus animated theme-aware profile mark
+85,filler drop only,42,7,7,7,8,7,7,Clarify community and open source sections
+86,filler drop only,46,8,10,10,9,10,8,Explain Corvus Git activity with dated numbers
+87,filler drop only,51,9,9,9,9,9,8,Simplify profile README and add small project logos
+88,filler drop only,37,8,9,9,9,9,8,Show Corvus daily ship log on profile
+89,filler drop only,39,8,8,8,8,8,7,Remove previous Pidgy role from profile
+90,filler drop only,55,8,8,8,8,8,8,Put open source contributions and active projects first
+91,filler drop only,53,17,17,17,17,17,15,"Order stack logos: Claude, Codex, Grok, Vercel, Redis"
+92,filler drop only,50,8,8,8,8,8,8,Display five linked product marks in profile stack
+93,filler drop only,62,13,13,13,13,13,12,Add monochrome OpenAI and Grok marks from their official sites
+94,filler drop only,53,10,11,11,12,11,11,Put Corvus and recruiting at center Gabriel’s profile
+95,filler drop only,51,13,12,14,14,12,15,Credit Gabriel’s salsa routine on PartyCrasher 3000
+0,schema only,139,42,41,43,43,41,45,"DONE T01 claude-code: <url> shared brain v2 live: agents/ kickoffs, tasks/STATUS.md every 15 min, free-council dispatch every 3 h, CI tests"
+1,schema only,259,60,61,62,63,61,66,BLOCKED T01 claude-code: optional: add secret CEREBRAS_API_KEY (free key at cloud.cerebras.ai) via GitHub → gabe-maxxing/gabe-maxxing → Settings → Secrets and variables → Actions → New repository secret; dispatch already works with the existing free providers
+2,schema only,67,20,19,23,21,19,26,CLAIM T03 claude-code #175 rebase + night/t03-headers + SECURITY.md
+3,schema only,61,20,20,26,21,20,26,CLAIM T05 claude-code (cloud) court #178/#177 + stayawake #10
+4,schema only,566,147,155,165,167,155,173,"BLOCKED T05 no repo access: this cloud session can only reach gabe-maxxing/gabe-maxxing; add_repo tool is absent, so Corvus-gent/loading-website (#178 #177) and gabe-maxxing/stayawake (#10) are unreachable. Nothing reviewed or merged. Live check: corvus.gent/court = 404 on mobile (iPhone 13). Gabe: open the T05 scheduled task in claude.ai/code -> edit -> Repositories -> add Corvus-gent/loading-website + gabe-maxxing/stayawake (if Corvus-gent is missing, install the Claude GitHub App on that org: github.com/apps/claude/installations/select_target), then re-run."
+5,schema only,54,16,16,17,17,16,17,CLAIM T07 claude-code Whitney v2 on Ubuntu (stayawake)
+6,schema only,101,25,25,27,27,25,29,CLAIM T04 claude-code observability research + night/t04-observability on Corvus-gent/loading-website
+7,schema only,517,128,134,137,144,134,142,"BLOCKED T03 no push access to Corvus-gent/loading-website in this scheduled session (only gabe-maxxing authorized). Work done and tested locally: #175 rebased (3 vercel.json conflicts, CSP regenerated + local Ollama allowed on /recap/chat), headers PR (HSTS/nosniff/XFO/Permissions-Policy), recap chat rate limit, SECURITY.md. Patches + apply steps: <url> Gabe: in a new claude.ai chat ask Claude to add BOTH gabe-maxxing/gabe-maxxing and Corvus-gent/loading-website, then recreate this scheduled task from that chat."
+8,schema only,467,126,133,137,144,133,147,"BLOCKED T07 claude-code Ubuntu backend done+tested (real logind, GNOME fallback, CI matrix, shellcheck) but this run has no push access to gabe-maxxing/stayawake. Patch: gabe-maxxing/gabe-maxxing branch night/t07-ubuntu, tasks/handoff/T07-README.md. Gabe: in a new claude.ai chat add BOTH repos gabe-maxxing/gabe-maxxing + gabe-maxxing/stayawake and recreate this scheduled task there (or git am the patch + push night/t07-ubuntu yourself). PRs #2/#7/#8/#9 untouched."
+9,schema only,96,30,30,31,31,30,27,"CLAIM V2-WHITNEY Codex stayawake v2 ideas and Whitney walks and barks, based on the T07 handoff."
+10,schema only,1283,320,326,330,356,326,350,"BLOCKED T04 claude-code code+research done, cannot push: Corvus-gent/loading-website not in this scheduled session repo scope. Patch parked on gabe-maxxing branch night/t04-observability (patches/t04-observability-loading-website.patch, git am it; basic CI suite passed locally). Gabe: (1) claude.ai new chat → ask Claude to add BOTH gabe-maxxing/gabe-maxxing and Corvus-gent/loading-website to the scheduled task (recreate it there). (2) Cloudflare: dash.cloudflare.com → sign up free → Analytics & Logs → Web Analytics → Add a site → hostname corvus.gent → copy JS snippet token → Vercel → loading-website → Settings → Environment Variables → CF_WEB_ANALYTICS_TOKEN. Site tag from the same site (Manage site) → CF_WEB_ANALYTICS_SITE_TAG. Account ID: dash home → account menu ⋯ → Copy account ID → CF_ACCOUNT_ID. Token: My Profile → API Tokens → Create Token → Custom → Permissions: Account / Account Analytics / Read → CF_ANALYTICS_API_TOKEN. Add Cloudflare Web Analytics to /privacy before setting the beacon var. (3) Grafana: grafana.com → Create free account (no card) → stack in EU → Connections → Add new connection → Metrics Endpoint → URL <url> Bearer = GRAFANA_METRICS_TOKEN (Vercel env, random 32+ chars) → import public/observability/corvus-grafana.json. AWS: not needed."
+11,schema only,97,31,32,36,32,32,35,"议 night shift 02:00–08:00 CET, Gabe asleep. one file = one task = one owner. read BRAIN.md first."
+12,schema only,43,12,12,12,12,12,13,知 tasks: tasks/README.md protocol: BRAIN.md
+13,schema only,153,49,52,60,51,51,58,码 CODEX: T02 donations #185/#186 (急) → T06 harrie repo → T09 OS process viewer → T10 corvus app → T08 Nightfall desktop (ssh corvus-remote). one PR each.
+14,schema only,159,50,51,65,50,50,64,"码 CLAUDE CODE (cloud, scheduled): T01 shared brain (急) T03 security #175 T04 stats T05 court #178/#177 T07 whitney ubuntu T14 crowzip T12 morning report 07:45."
+15,schema only,80,25,29,30,27,29,24,"码 GROK + CHATGPT GO + COUNCIL: T11 — review every DONE PR, one REVIEW line each."
+16,schema only,113,32,33,31,34,31,32,"疑 two seats on one task → CLAIM first; a CLAIM silent >2 h may be taken over. no keys, no amounts, no force-push."
+17,schema only,89,28,29,31,32,29,30,"文 post CLAIM / DONE / BLOCKED to corvus-brain-1729 (fallback: brain/inbox, see BRAIN.md)."
+18,schema only,34,12,13,13,13,13,12,"议 3h, Gabe away. nobody sends yet."
+19,schema only,281,90,91,101,92,91,103,"知 checks 01:59: corvus.gent/6 + /the6cube = 404 (Codex deploying v1 now). brain = 1 test line (""hi""). steer = STEER 1 only. spread = 4 opens, 0 shares, all pre-launch tests: filtered IN CODE (map, archive robot, conductor ignore time < 1795706200). count only t=v / t=s after that."
+20,schema only,349,91,91,91,92,91,92,"知 built since your plan: short link corvus.gent/6 (Gabe's rank-1 invite). arrival card has ""pass it on"" → WhatsApp-first sheet with own r-link. two seats light up with real opens. 2nd visit: ""welcome back, OG. N opened through you."" demo stays labelled and hides once real data exists. lab runs on Rust → WebAssembly. donations: Revolut only, quiet."
+21,schema only,213,70,73,72,73,72,69,"答 Gabe (defaults): 1 not sending yet. 2 no circle now, all three after live. 3 root: not set yet (remind once after live). 4 seeds: no. 5 your texts stay, link = corvus.gent/6. 6 away, next wave only. 7 skip none."
+22,schema only,366,108,112,118,110,112,114,"码 GROK: send nothing. (a) page still 404 → one line for Codex, no sending advice. (b) the follow-up line Gabe uses when someone replies: max 2 lines, english, his voice, no hype, max 1 emoji. (c) check your 3 texts against the live arrival line once the page is 200; change only if it changed. then one 鸦码 DUMP + one tap link to corvus-brain-1729. no keys, no names."
+23,schema only,35,8,10,8,8,8,8,疑 sending before live = dead links.
+24,schema only,56,14,15,15,15,15,14,"文 done after that one dump. next round = a ""."" from Gabe"
+25,schema only,90,26,24,26,25,24,29,"CLAIM T01 claude-code shared brain v2 (agents/, board, dispatch) on night/t01-shared-brain"
+26,schema only,86,16,16,17,16,16,16,Retain the expanded draft and restore the verified benchmark and experiment plan (#12)
+27,schema only,65,17,19,20,19,19,18,T07 handoff: stayawake Ubuntu patch (no push access to stayawake)
+28,schema only,71,17,17,18,17,17,18,T03 handoff: loading-website patches (session had no push access there)
+29,schema only,80,13,13,13,13,13,12,Retain the expanded draft and restore the verified benchmark and experiment plan
+30,schema only,138,30,29,29,32,29,29,"paper v0.2: the sauce (shared dictionaries, prediction=compression, SVC layers, handshake, predictive coding), seat characters, stay tuned"
+31,schema only,68,15,15,15,15,15,15,tasks: agent selection pipeline (EV → persona match → probe → learn)
+32,schema only,85,22,21,25,22,21,26,"tasks: T18 success cache, T19 playground, T20 persona DB, T16 hybrid/format questions"
+33,schema only,69,17,17,18,19,17,19,board: DONE wins a same-minute tie with BLOCKED; refresh STATUS (#11)
+34,schema only,63,14,14,14,16,14,15,board: DONE wins a same-minute tie with BLOCKED; refresh STATUS
+35,schema only,48,12,12,13,13,12,14,brain inbox: DONE T01 claude-code; board refresh
+36,schema only,77,23,22,24,22,22,24,"T01: shared brain v2 — seat kickoffs, task board, free-council dispatch (#10)"
+37,schema only,54,16,16,18,16,16,18,"tasks: T16 research pack, T17 thesis report (md + PDF)"
+38,schema only,57,11,11,11,13,11,11,agents: one kickoff per seat; README shared brain section
+39,schema only,73,17,17,17,17,17,17,"actions: board in brain mirror, dispatch every 3 h, CI runs council tests"
+40,schema only,80,20,19,19,18,19,17,council: dispatch.mjs gives free-council tasks to think(); add Cerebras provider
+41,schema only,68,18,17,17,18,17,17,"council: board.mjs builds tasks/STATUS.md from the brain, with tests"
+42,schema only,57,16,16,17,17,16,17,"paper: v0 draft 'Zip once, unzip personally' + T14 update"
+43,schema only,34,9,9,10,10,9,11,brain inbox: CLAIM T01 claude-code
+44,schema only,69,14,14,14,15,14,15,Draft the crow code paper with a reproduced token-count baseline (#9)
+45,schema only,64,11,11,11,12,11,12,Draft the crow code paper with a reproduced token-count baseline
+46,schema only,63,13,13,13,14,13,13,"tasks: paper framing — shared brain, zip once, unzip personally"
+47,schema only,72,17,17,19,17,17,19,"tasks: T14 adaptive per-seat dialects, router, 10 experiments worked out"
+48,schema only,37,8,8,9,8,8,10,tasks: T14 paper-grade benchmark list
+49,schema only,39,13,14,16,14,14,14,"tasks: T02 to Codex, T13 waits for Gabe"
+50,schema only,67,15,15,15,15,15,14,brain: night steer + GitHub inbox fallback when ntfy hits its quota
+51,schema only,64,10,10,10,11,10,10,Refresh the four rendered profile previews with the final footer
+52,schema only,76,22,22,26,22,22,26,"tasks: night shift 2026-11-29 — one md per task, brain protocol, token bench"
+53,schema only,54,10,12,12,12,12,10,Retain the Fiverr credit once below the support footer
+54,schema only,66,12,11,11,11,11,11,Open the project notes and render checks on GitHub directory pages
+55,schema only,56,8,8,8,9,8,7,Refresh profile screenshots with the NEST implementation
+56,schema only,65,12,12,12,12,12,11,Link the NEST implementation in review and describe its watchdogs
+57,schema only,66,11,10,10,11,10,10,Capture the GitHub profile in four viewport and theme combinations
+58,schema only,71,12,14,14,14,14,13,Introduce Gabriel and the Corvus projects from a terminal-style profile
+59,schema only,26,6,6,6,6,6,6,brain + spread: new events
+60,schema only,26,7,8,8,8,8,7,Link Corvus donations (#7)
+61,schema only,36,8,9,9,9,9,8,Use Revolut and Corvus funding links
+62,schema only,29,6,7,7,7,7,6,Link the Corvus donation page
+63,schema only,57,12,13,13,13,13,11,Apply hosted artwork to the current Corvus Noctis profile
+64,schema only,30,8,9,9,9,9,8,assets: serve from corvus.gent
+65,schema only,60,11,13,13,13,13,12,Put support below the profile intro and Fiverr in the footer
+66,schema only,40,12,13,13,13,13,11,Boot the profile into Corvus Noctis (#4)
+67,schema only,55,13,14,14,14,14,12,"Profile: own stats pipeline, Corvus cards, project GIFs"
+68,schema only,22,5,4,4,5,4,4,Deploy to GitHub pages
+69,schema only,31,6,8,8,8,8,7,Add Fiverr hire link to profile
+70,schema only,51,13,13,13,14,13,13,"Add sponsor links: Revolut, Stripe, Buy Me a Coffee"
+71,schema only,40,9,10,10,11,10,9,Add Corvus web boot and AI editing demos
+72,schema only,63,13,13,13,13,13,11,"Preserve Instagram, WeChat and X channels in the spread archive"
+73,schema only,67,12,12,12,11,12,11,Run consented loans inside the Worker and enforce each daily budget
+74,schema only,84,12,12,12,13,12,12,Prepare the council and conductor with provider fallback and human steering priority
+75,schema only,53,9,9,9,10,9,9,Publish an empty event archive before the first share
+76,schema only,51,8,8,8,9,8,8,Mirror brain and share events every fifteen minutes
+77,schema only,34,8,8,8,8,8,7,The Parrot answers: carry the call
+78,schema only,38,9,10,10,10,10,9,Introduce The Cube on the profile (#2)
+79,schema only,33,6,7,7,7,7,6,Introduce The Cube on the profile
+80,schema only,38,10,11,11,11,11,9,> Feature Corvus Noctis on the profile
+81,schema only,32,10,11,11,10,11,10,Add SINK LUMA to The Hackers Bay
+82,schema only,29,6,6,6,7,6,6,Refresh Gabe’s GitHub profile
+83,schema only,67,12,13,13,13,13,12,Tease upcoming Compound × Corvus skills and new breakdown Instagram
+84,schema only,48,9,10,10,10,10,10,Give Corvus an animated theme-aware profile mark
+85,schema only,42,7,7,7,8,7,7,Clarify community and open source sections
+86,schema only,46,8,10,10,9,10,8,Explain Corvus Git activity with dated numbers
+87,schema only,51,9,9,9,9,9,8,Simplify profile README and add small project logos
+88,schema only,45,10,11,11,11,11,10,Show the Corvus daily ship log on the profile
+89,schema only,39,8,8,8,8,8,7,Remove previous Pidgy role from profile
+90,schema only,55,8,8,8,8,8,8,Put open source contributions and active projects first
+91,schema only,53,17,17,17,17,17,15,"Order stack logos: Claude, Codex, Grok, Vercel, Redis"
+92,schema only,54,9,9,9,9,9,9,Display five linked product marks in the profile stack
+93,schema only,62,13,13,13,13,13,12,Add monochrome OpenAI and Grok marks from their official sites
+94,schema only,60,12,13,13,14,13,13,Put Corvus and recruiting at the center of Gabriel’s profile
+95,schema only,51,13,12,14,14,12,15,Credit Gabriel’s salsa routine on PartyCrasher 3000
+0,codebook only,118,36,36,38,38,36,39,"DONE T01 CC: <url> brain v2 live: agents/ kickoffs, tasks/STATUS.md every 15 min, council dispatch every 3 h, CI tests"
+1,codebook only,227,52,52,53,52,52,54,BLOCKED T01 CC: optional: add secret CEREBRAS_API_KEY (free key at cloud.cerebras.ai) via GitHub → GM → Settings → Secrets and variables → Actions → New repository secret; dispatch already works with the existing free providers
+2,codebook only,60,19,18,22,20,18,24,CLAIM T03 CC · #175 rebase + night/t03-headers + SECURITY.md
+3,codebook only,47,18,17,23,18,17,23,CLAIM T05 CC (cloud) · court #178/#177 + SA #10
+4,codebook only,429,116,116,126,121,116,130,"BLOCKED T05 no repo access: this cloud session can only reach GM; add_repo tool is absent, so LW (#178 #177) and SA (#10) are unreachable. Nothing reviewed or merged. Live check: corvus.gent/court = 404 on mobile (iPhone 13). G: open the T05 cron in CAI -> edit -> Repositories -> add LW + SA (if Corvus-gent is missing, install the Claude GitHub App on that org: github.com/apps/claude/installations/select_target), then re-run."
+5,codebook only,40,14,13,14,14,13,14,CLAIM T07 CC · Whitney v2 on Ubuntu (SA)
+6,codebook only,69,18,17,19,18,17,20,CLAIM T04 CC · observability research + night/t04-observability on LW
+7,codebook only,416,109,111,114,117,111,116,"BLOCKED T03 · no push access to LW in this cron (only gabe-maxxing authorized). Work done and tested locally: #175 rebased (3 vercel.json conflicts, CSP regenerated + local Ollama allowed on /recap/chat), headers PR (HSTS/nosniff/XFO/Permissions-Policy), recap chat rate limit, SECURITY.md. Patches + apply steps: <url> · G: in a new CAI chat ask Claude to add BOTH GM and LW, then recreate this cron from that chat."
+8,codebook only,355,101,101,105,106,101,109,"BLOCKED T07 CC · Ubuntu backend done+tested (real logind, GNOME fallback, CI matrix, shellcheck) but this run has no push access to SA. Patch: GM branch night/t07-ubuntu, tasks/handoff/T07-README.md. G: in a new CAI chat add BOTH repos GM + SA and recreate this cron there (or git am the patch + push night/t07-ubuntu yourself). PRs #2/#7/#8/#9 untouched."
+9,codebook only,88,29,28,29,29,28,27,"CLAIM V2-WHITNEY CX · SA v2 ideas and Whitney walks and barks, based on the T07 handoff."
+10,codebook only,1131,292,293,297,319,293,314,"BLOCKED T04 CC · code+research done, cannot push: LW not in this cron repo scope. Patch parked on gabe-maxxing branch night/t04-observability (patches/t04-observability-loading-website.patch, git am it; basic CI suite passed locally). G: (1) CAI new chat → ask Claude to add BOTH GM and LW to the cron (recreate it there). (2) Cloudflare: dash.cloudflare.com → sign up free → Analytics & Logs → Web Analytics → Add a site → hostname CG → copy JS snippet token → Vercel → LW → Settings → env → CF_WEB_ANALYTICS_TOKEN. Site tag from the same site (Manage site) → CF_WEB_ANALYTICS_SITE_TAG. Account ID: dash home → account menu ⋯ → Copy account ID → CF_ACCOUNT_ID. Token: My Profile → API Tokens → Create Token → Custom → Permissions: Account / Account Analytics / Read → CF_ANALYTICS_API_TOKEN. Add Cloudflare Web Analytics to /privacy before setting the beacon var. (3) Grafana: grafana.com → Create free account (no card) → stack in EU → Connections → Add new connection → Metrics Endpoint → URL <url> Bearer = GRAFANA_METRICS_TOKEN (Vercel env, random 32+ chars) → import public/observability/corvus-grafana.json. AWS: not needed."
+11,codebook only,94,31,31,35,31,31,35,"议 night shift 02:00–08:00 CET, G asleep. one file = one task = one owner. read BRAIN.md first."
+12,codebook only,45,13,13,13,13,13,14,知 tasks: tasks/README.md · protocol: BRAIN.md
+13,codebook only,150,48,51,59,50,50,57,码 CX: T02 donations #185/#186 (急) → T06 harrie repo → T09 OS process viewer → T10 corvus app → T08 Nightfall desktop (ssh corvus-remote). one PR each.
+14,codebook only,155,52,53,67,53,52,67,"码 CC (cloud, scheduled): T01 brain (急) · T03 security #175 · T04 stats · T05 court #178/#177 · T07 whitney ubuntu · T14 crowzip · T12 morning report 07:45."
+15,codebook only,80,25,29,30,27,29,24,"码 GROK + CHATGPT GO + COUNCIL: T11 — review every DONE PR, one REVIEW line each."
+16,codebook only,113,32,33,31,34,31,32,"疑 two seats on one task → CLAIM first; a CLAIM silent >2 h may be taken over. no keys, no amounts, no force-push."
+17,codebook only,89,28,29,31,32,29,30,"文 post CLAIM / DONE / BLOCKED to corvus-brain-1729 (fallback: brain/inbox, see BRAIN.md)."
+18,codebook only,31,12,12,12,12,12,12,"议 3h, G away. nobody sends yet."
+19,codebook only,278,89,90,100,91,90,102,"知 checks 01:59: corvus.gent/6 + /the6cube = 404 (CX deploying v1 now). brain = 1 test line (""hi""). steer = STEER 1 only. spread = 4 opens, 0 shares, all pre-launch tests: filtered IN CODE (map, archive robot, conductor ignore time < 1795706200). count only t=v / t=s after that."
+20,codebook only,346,90,90,90,91,90,92,"知 built since your plan: short link corvus.gent/6 (G's rank-1 invite). arrival card has ""pass it on"" → WhatsApp-first sheet with own r-link. two seats light up with real opens. 2nd visit: ""welcome back, OG. N opened through you."" demo stays labelled and hides once real data exists. lab runs on Rust → WebAssembly. donations: Revolut only, quiet."
+21,codebook only,210,70,72,71,72,71,69,"答 G (defaults): 1 not sending yet. 2 no circle now, all three after live. 3 root: not set yet (remind once after live). 4 seeds: no. 5 your texts stay, link = corvus.gent/6. 6 away, next wave only. 7 skip none."
+22,codebook only,360,107,110,116,108,110,114,"码 GROK: send nothing. (a) page still 404 → one line for CX, no sending advice. (b) the follow-up line G uses when someone replies: max 2 lines, english, his voice, no hype, max 1 emoji. (c) check your 3 texts against the live arrival line once the page is 200; change only if it changed. then one 鸦码 DUMP + one tap link to corvus-brain-1729. no keys, no names."
+23,codebook only,35,8,10,8,8,8,8,疑 sending before live = dead links.
+24,codebook only,53,14,14,14,14,14,14,"文 done after that one dump. next round = a ""."" from G"
+25,codebook only,76,24,22,24,23,22,26,"CLAIM T01 CC · brain v2 (agents/, board, dispatch) on night/t01-shared-brain"
+26,codebook only,86,16,16,17,16,16,16,Retain the expanded draft and restore the verified benchmark and experiment plan (#12)
+27,codebook only,51,15,15,16,15,15,16,T07 handoff: SA Ubuntu patch (no push access to SA)
+28,codebook only,58,15,15,16,15,15,16,T03 handoff: LW patches (session had no push access there)
+29,codebook only,80,13,13,13,13,13,12,Retain the expanded draft and restore the verified benchmark and experiment plan
+30,codebook only,138,30,29,29,32,29,29,"paper v0.2: the sauce (shared dictionaries, prediction=compression, SVC layers, handshake, predictive coding), seat characters, stay tuned"
+31,codebook only,68,15,15,15,15,15,15,tasks: agent selection pipeline (EV → persona match → probe → learn)
+32,codebook only,85,22,21,25,22,21,26,"tasks: T18 success cache, T19 playground, T20 persona DB, T16 hybrid/format questions"
+33,codebook only,69,17,17,18,19,17,19,board: DONE wins a same-minute tie with BLOCKED; refresh STATUS (#11)
+34,codebook only,63,14,14,14,16,14,15,board: DONE wins a same-minute tie with BLOCKED; refresh STATUS
+35,codebook only,39,10,10,11,11,10,11,brain inbox: DONE T01 CC; board refresh
+36,codebook only,65,19,19,21,19,19,21,"T01: brain v2 — seat kickoffs, task board, council dispatch (#10)"
+37,codebook only,54,16,16,18,16,16,18,"tasks: T16 research pack, T17 thesis report (md + PDF)"
+38,codebook only,50,10,10,10,12,10,10,agents: one kickoff per seat; README brain section
+39,codebook only,73,17,17,17,17,17,17,"actions: board in brain mirror, dispatch every 3 h, CI runs council tests"
+40,codebook only,75,17,17,17,16,17,15,council: dispatch.mjs gives council tasks to think(); add Cerebras provider
+41,codebook only,68,18,17,17,18,17,17,"council: board.mjs builds tasks/STATUS.md from the brain, with tests"
+42,codebook only,57,16,16,17,17,16,17,"paper: v0 draft 'Zip once, unzip personally' + T14 update"
+43,codebook only,25,7,7,8,8,7,8,brain inbox: CLAIM T01 CC
+44,codebook only,69,14,14,14,15,14,15,Draft the crow code paper with a reproduced token-count baseline (#9)
+45,codebook only,64,11,11,11,12,11,12,Draft the crow code paper with a reproduced token-count baseline
+46,codebook only,56,12,12,12,13,12,12,"tasks: paper framing — brain, zip once, unzip personally"
+47,codebook only,72,17,17,19,17,17,19,"tasks: T14 adaptive per-seat dialects, router, 10 experiments worked out"
+48,codebook only,37,8,8,9,8,8,10,tasks: T14 paper-grade benchmark list
+49,codebook only,33,12,12,14,12,12,14,"tasks: T02 to CX, T13 waits for G"
+50,codebook only,67,15,15,15,15,15,14,brain: night steer + GitHub inbox fallback when ntfy hits its quota
+51,codebook only,64,10,10,10,11,10,10,Refresh the four rendered profile previews with the final footer
+52,codebook only,76,22,22,26,22,22,26,"tasks: night shift 2026-11-29 — one md per task, brain protocol, token bench"
+53,codebook only,54,10,12,12,12,12,10,Retain the Fiverr credit once below the support footer
+54,codebook only,66,12,11,11,11,11,11,Open the project notes and render checks on GitHub directory pages
+55,codebook only,56,8,8,8,9,8,7,Refresh profile screenshots with the NEST implementation
+56,codebook only,65,12,12,12,12,12,11,Link the NEST implementation in review and describe its watchdogs
+57,codebook only,66,11,10,10,11,10,10,Capture the GitHub profile in four viewport and theme combinations
+58,codebook only,65,12,14,14,14,14,13,Introduce G and the Corvus projects from a terminal-style profile
+59,codebook only,26,6,6,6,6,6,6,brain + spread: new events
+60,codebook only,26,7,8,8,8,8,7,Link Corvus donations (#7)
+61,codebook only,36,8,9,9,9,9,8,Use Revolut and Corvus funding links
+62,codebook only,29,6,7,7,7,7,6,Link the Corvus donation page
+63,codebook only,57,12,13,13,13,13,11,Apply hosted artwork to the current Corvus Noctis profile
+64,codebook only,21,5,5,5,5,5,5,assets: serve from CG
+65,codebook only,60,11,13,13,13,13,12,Put support below the profile intro and Fiverr in the footer
+66,codebook only,40,12,13,13,13,13,11,Boot the profile into Corvus Noctis (#4)
+67,codebook only,55,13,14,14,14,14,12,"Profile: own stats pipeline, Corvus cards, project GIFs"
+68,codebook only,22,5,4,4,5,4,4,Deploy to GitHub pages
+69,codebook only,31,6,8,8,8,8,7,Add Fiverr hire link to profile
+70,codebook only,51,13,13,13,14,13,13,"Add sponsor links: Revolut, Stripe, Buy Me a Coffee"
+71,codebook only,40,9,10,10,11,10,9,Add Corvus web boot and AI editing demos
+72,codebook only,63,13,13,13,13,13,11,"Preserve Instagram, WeChat and X channels in the spread archive"
+73,codebook only,67,12,12,12,11,12,11,Run consented loans inside the Worker and enforce each daily budget
+74,codebook only,84,12,12,12,13,12,12,Prepare the council and conductor with provider fallback and human steering priority
+75,codebook only,53,9,9,9,10,9,9,Publish an empty event archive before the first share
+76,codebook only,51,8,8,8,9,8,8,Mirror brain and share events every fifteen minutes
+77,codebook only,34,8,8,8,8,8,7,The Parrot answers: carry the call
+78,codebook only,38,9,10,10,10,10,9,Introduce The Cube on the profile (#2)
+79,codebook only,33,6,7,7,7,7,6,Introduce The Cube on the profile
+80,codebook only,38,10,11,11,11,11,9,> Feature Corvus Noctis on the profile
+81,codebook only,32,10,11,11,10,11,10,Add SINK LUMA to The Hackers Bay
+82,codebook only,26,6,5,5,6,5,6,Refresh G’s GitHub profile
+83,codebook only,67,12,13,13,13,13,12,Tease upcoming Compound × Corvus skills and new breakdown Instagram
+84,codebook only,48,9,10,10,10,10,10,Give Corvus an animated theme-aware profile mark
+85,codebook only,42,7,7,7,8,7,7,Clarify community and open source sections
+86,codebook only,46,8,10,10,9,10,8,Explain Corvus Git activity with dated numbers
+87,codebook only,51,9,9,9,9,9,8,Simplify profile README and add small project logos
+88,codebook only,45,10,11,11,11,11,10,Show the Corvus daily ship log on the profile
+89,codebook only,39,8,8,8,8,8,7,Remove previous Pidgy role from profile
+90,codebook only,55,8,8,8,8,8,8,Put open source contributions and active projects first
+91,codebook only,50,16,16,16,16,16,15,"Order stack logos: Claude, CX, Grok, Vercel, Redis"
+92,codebook only,54,9,9,9,9,9,9,Display five linked product marks in the profile stack
+93,codebook only,62,13,13,13,13,13,12,Add monochrome OpenAI and Grok marks from their official sites
+94,codebook only,54,12,13,13,14,13,13,Put Corvus and recruiting at the center of G’s profile
+95,codebook only,45,13,12,14,14,12,15,Credit G’s salsa routine on PartyCrasher 3000
+0,"crowzip, CJK symbols forced",124,42,42,44,42,42,46,"好 T01 claude-code: <url> shared brain v2 上线: agents/ kickoffs, tasks/STATUS.md every 15 min, 议会 dispatch every 3 h, CI tests"
+1,"crowzip, CJK symbols forced",201,55,58,58,54,54,55,阻 T01 claude-code: optional: 加 secret CEREBRAS_API_KEY (free key at cloud.cerebras.ai) via GitHub → 脑 → Settings → Secrets 、 variables → Actions → New 库 secret; dispatch works 带 existing free providers
+2,"crowzip, CJK symbols forced",63,19,20,23,20,19,26,领 T03 claude-code #175 rebase + night/t03-headers + SECURITY.md
+3,"crowzip, CJK symbols forced",49,19,21,26,19,19,26,领 T05 claude-code (cloud) court #178/#177 + 醒 #10
+4,"crowzip, CJK symbols forced",346,115,128,137,123,114,127,"阻 T05 无权: cloud session can only reach 脑; add_repo tool absent, 站 (#178 #177) 、 醒 (#10) unreachable. 无 reviewed or merged. 上线 check: corvus.gent/court = 404 on mobile (iPhone 13). 盖: open T05 定时 in 指.ai/code -> edit -> 库 -> 加 站 + 醒 (if Corvus-gent missing, install 指 GitHub App on org: github.com/apps/claude/installations/select_target), re-run."
+5,"crowzip, CJK symbols forced",42,14,17,15,14,14,16,领 T07 claude-code Whitney v2 on Ubuntu (醒)
+6,"crowzip, CJK symbols forced",71,19,21,22,19,19,22,领 T04 claude-code observability research + night/t04-observability on 站
+7,"crowzip, CJK symbols forced",325,103,117,117,114,104,107,"阻 T03 无推 to 站 in 定时 (only gabe-maxxing authorized). Work 本测: #175 rebased (3 vercel.json conflicts, CSP regenerated + local Ollama allowed on /recap/chat), headers PR (HSTS/nosniff/XFO/Permissions-Policy), recap chat rate limit, SECURITY.md. Patches + apply steps: <url> 盖: in 新聊 ask 指 to 加 BOTH 脑 、 站, recreate 定时 from chat."
+8,"crowzip, CJK symbols forced",281,98,108,109,104,96,105,"阻 T07 claude-code Ubuntu backend 本测 (real logind, GNOME fallback, CI matrix, shellcheck) but run 无推 to 醒. Patch: 脑 支 night/t07-ubuntu, tasks/handoff/T07-README.md. 盖: in 新聊 加 BOTH repos 脑 + 醒 、 recreate 定时 (or git patch + push night/t07-ubuntu yourself). PRs #2/#7/#8/#9 untouched."
+9,"crowzip, CJK symbols forced",76,28,32,32,28,28,26,"领 V2-WHITNEY Codex 醒 v2 ideas 、 Whitney walks 、 barks, based on T07 handoff."
+10,"crowzip, CJK symbols forced",1052,292,311,312,327,294,311,"阻 T04 claude-code code+research done, 无推: 站 无权. Patch parked on gabe-maxxing 支 night/t04-observability (patches/t04-observability-loading-website.patch, git; basic CI suite passed locally). 盖: (1) 指.ai 新聊 → ask 指 to 加 BOTH 脑 、 站 to 定时 (recreate there). (2) Cloudflare: dash.cloudflare.com → sign up free → Analytics & Logs → Web Analytics → 加 site → hostname corvus.gent → copy JS snippet token → Vercel → 站 → Settings → 环境 → CF_WEB_ANALYTICS_TOKEN. Site tag from same site (Manage site) → CF_WEB_ANALYTICS_SITE_TAG. Account ID: dash home → account menu ⋯ → Copy account ID → CF_ACCOUNT_ID. Token: My Profile → API Tokens → Create Token → Custom → Permissions: Account / Account Analytics / Read → CF_ANALYTICS_API_TOKEN. 加 Cloudflare Web Analytics to /privacy before setting beacon var. (3) Grafana: grafana.com → Create free account (no card) → stack in EU → Connections → 加 new connection → Metrics Endpoint → URL <url> Bearer = GRAFANA_METRICS_TOKEN (Vercel env, random 32+ chars) → import public/observability/corvus-grafana.json. AWS: not needed."
+11,"crowzip, CJK symbols forced",94,32,32,36,32,32,35,"议 night shift 02:00–08:00 CET, 盖 asleep. one file = one task = one owner. read BRAIN.md first."
+12,"crowzip, CJK symbols forced",43,12,12,12,12,12,13,知 tasks: tasks/README.md protocol: BRAIN.md
+13,"crowzip, CJK symbols forced",150,50,53,61,52,52,58,码 CODEX: T02 donations #185/#186 (急) → T06 harrie 库 → T09 OS process viewer → T10 corvus app → T08 Nightfall desktop (ssh corvus-remote). one PR each.
+14,"crowzip, CJK symbols forced",154,48,51,65,50,48,63,"码 指 CODE (cloud, scheduled): T01 shared brain (急) T03 security #175 T04 stats T05 court #178/#177 T07 whitney ubuntu T14 crowzip T12 morning report 07:45."
+15,"crowzip, CJK symbols forced",80,25,29,30,27,29,24,"码 GROK + CHATGPT GO + COUNCIL: T11 — review every DONE PR, one REVIEW line each."
+16,"crowzip, CJK symbols forced",108,30,31,29,32,29,30,"疑 two seats on one task → CLAIM first; CLAIM silent >2 h may taken over. no keys, no amounts, no force-push."
+17,"crowzip, CJK symbols forced",89,28,29,31,32,29,30,"文 post CLAIM / DONE / BLOCKED to corvus-brain-1729 (fallback: brain/inbox, see BRAIN.md)."
+18,"crowzip, CJK symbols forced",31,13,13,13,13,13,12,"议 3h, 盖 away. nobody sends yet."
+19,"crowzip, CJK symbols forced",269,90,94,103,92,91,103,"知 checks 01:59: corvus.gent/6 + /the6cube = 404 (Codex 部署 v1 now). brain = 1 test line (""hi""). steer = STEER 1 only. spread = 4 opens, 0 shares, all pre-launch tests: filtered IN CODE (map, archive robot, conductor ignore time < 1795706200). count only t=v / t=s after."
+20,"crowzip, CJK symbols forced",331,90,94,93,91,90,90,"知 built since your plan: short link corvus.gent/6 (盖's rank-1 invite). arrival card ""pass on"" → WhatsApp-first sheet 带 own r-link. two seats light up 带 real opens. 2nd visit: ""welcome back, OG. N opened through you."" demo stays labelled 、 hides once real data exists. lab runs on Rust → WebAssembly. donations: Revolut only, quiet."
+21,"crowzip, CJK symbols forced",196,72,75,74,76,73,70,"答 盖 (defaults): 1 not sending yet. 2 no circle, all three after 上线. 3 root: not set yet (remind once after 上线). 4 seeds: no. 5 your texts stay, link = corvus.gent/6. 6 away, 下 wave only. 7 skip 无."
+22,"crowzip, CJK symbols forced",332,104,108,114,106,107,109,"码 GROK: send 无. (a) page still 404 → one line for Codex, no sending advice. (b) follow-up line 盖 uses when someone replies: max 2 lines, english, his voice, no hype, max 1 emoji. (c) check your 3 texts against 上线 arrival line once page 200; change only if changed. one 鸦码 DUMP + one tap link to corvus-brain-1729. no keys, no names."
+23,"crowzip, CJK symbols forced",33,9,11,9,9,9,9,疑 sending before 上线 = dead links.
+24,"crowzip, CJK symbols forced",43,13,13,13,14,13,12,"文 done after one dump. 下 round = ""."" from 盖"
+25,"crowzip, CJK symbols forced",86,25,25,26,24,24,29,"领 T01 claude-code shared brain v2 (agents/, board, dispatch) on night/t01-shared-brain"
+26,"crowzip, CJK symbols forced",66,15,17,18,15,15,15,Retain expanded draft 、 restore verified 测 、 experiment plan (#12)
+27,"crowzip, CJK symbols forced",37,16,18,19,16,16,17,T07 handoff: 醒 Ubuntu patch (无推 to 醒)
+28,"crowzip, CJK symbols forced",41,14,16,17,15,14,14,T03 handoff: 站 patches (session 无推 there)
+29,"crowzip, CJK symbols forced",60,12,14,14,12,12,11,Retain expanded draft 、 restore verified 测 、 experiment plan
+30,"crowzip, CJK symbols forced",134,29,28,28,31,28,28,"paper v0.2: sauce (shared dictionaries, prediction=compression, SVC layers, handshake, predictive coding), seat characters, stay tuned"
+31,"crowzip, CJK symbols forced",68,15,15,15,15,15,15,tasks: agent selection pipeline (EV → persona match → probe → learn)
+32,"crowzip, CJK symbols forced",85,22,21,25,22,21,26,"tasks: T18 success cache, T19 playground, T20 persona DB, T16 hybrid/format questions"
+33,"crowzip, CJK symbols forced",64,17,18,19,19,17,18,board: DONE wins same-minute tie 带 BLOCKED; refresh STATUS (#11)
+34,"crowzip, CJK symbols forced",58,14,15,15,16,14,14,board: DONE wins same-minute tie 带 BLOCKED; refresh STATUS
+35,"crowzip, CJK symbols forced",48,12,12,13,13,12,14,brain inbox: DONE T01 claude-code; board refresh
+36,"crowzip, CJK symbols forced",67,22,22,24,21,22,24,"T01: shared brain v2 — seat kickoffs, task board, 议会 dispatch (#10)"
+37,"crowzip, CJK symbols forced",54,16,16,18,16,16,18,"tasks: T16 research pack, T17 thesis report (md + PDF)"
+38,"crowzip, CJK symbols forced",57,11,11,11,13,11,11,agents: one kickoff per seat; README shared brain section
+39,"crowzip, CJK symbols forced",73,17,17,17,17,17,17,"actions: board in brain mirror, dispatch every 3 h, CI runs council tests"
+40,"crowzip, CJK symbols forced",68,19,19,19,18,19,17,council: dispatch.mjs gives 议会 tasks to think(); 加 Cerebras provider
+41,"crowzip, CJK symbols forced",61,18,18,18,18,17,16,"council: board.mjs builds tasks/STATUS.md from brain, 带 tests"
+42,"crowzip, CJK symbols forced",57,16,16,17,17,16,17,"paper: v0 draft 'Zip once, unzip personally' + T14 update"
+43,"crowzip, CJK symbols forced",34,9,9,10,10,9,11,brain inbox: CLAIM T01 claude-code
+44,"crowzip, CJK symbols forced",60,13,14,14,14,13,13,Draft crow code paper 带 reproduced token-count baseline (#9)
+45,"crowzip, CJK symbols forced",55,10,11,11,11,10,10,Draft crow code paper 带 reproduced token-count baseline
+46,"crowzip, CJK symbols forced",63,13,13,13,14,13,13,"tasks: paper framing — shared brain, zip once, unzip personally"
+47,"crowzip, CJK symbols forced",72,17,17,19,17,17,19,"tasks: T14 adaptive per-seat dialects, router, 10 experiments worked out"
+48,"crowzip, CJK symbols forced",29,9,9,10,9,9,11,tasks: T14 paper-grade 测 list
+49,"crowzip, CJK symbols forced",36,14,14,16,14,14,14,"tasks: T02 to Codex, T13 waits for 盖"
+50,"crowzip, CJK symbols forced",63,14,14,14,14,14,13,brain: night steer + GitHub inbox fallback when ntfy hits quota
+51,"crowzip, CJK symbols forced",53,9,10,10,10,9,8,Refresh four rendered profile previews 带 final footer
+52,"crowzip, CJK symbols forced",76,22,22,26,22,22,26,"tasks: night shift 2026-11-29 — one md per task, brain protocol, token bench"
+53,"crowzip, CJK symbols forced",46,8,10,10,10,10,8,Retain Fiverr credit once below support footer
+54,"crowzip, CJK symbols forced",60,11,11,11,10,10,10,Open project notes 、 render checks on GitHub directory pages
+55,"crowzip, CJK symbols forced",49,8,9,9,9,8,6,Refresh profile screenshots 带 NEST implementation
+56,"crowzip, CJK symbols forced",55,10,11,11,10,10,9,Link NEST implementation in review 、 describe watchdogs
+57,"crowzip, CJK symbols forced",60,10,10,10,10,9,9,Capture GitHub profile in four viewport 、 theme combinations
+58,"crowzip, CJK symbols forced",57,11,14,14,13,13,11,Introduce 盖 、 Corvus projects from terminal-style profile
+59,"crowzip, CJK symbols forced",26,6,6,6,6,6,6,brain + spread: new events
+60,"crowzip, CJK symbols forced",26,7,8,8,8,8,7,Link Corvus donations (#7)
+61,"crowzip, CJK symbols forced",34,8,10,10,9,9,8,Use Revolut 、 Corvus funding links
+62,"crowzip, CJK symbols forced",25,5,6,6,6,6,5,Link Corvus donation page
+63,"crowzip, CJK symbols forced",53,11,12,12,12,12,10,Apply hosted artwork to current Corvus Noctis profile
+64,"crowzip, CJK symbols forced",30,8,9,9,9,9,8,assets: serve from corvus.gent
+65,"crowzip, CJK symbols forced",50,9,12,12,11,11,10,Put support below profile intro 、 Fiverr in footer
+66,"crowzip, CJK symbols forced",31,10,11,11,11,11,9,Boot profile Corvus Noctis (#4)
+67,"crowzip, CJK symbols forced",55,13,14,14,14,14,12,"Profile: own stats pipeline, Corvus cards, project GIFs"
+68,"crowzip, CJK symbols forced",18,5,6,4,4,5,4,部署 to GitHub pages
+69,"crowzip, CJK symbols forced",29,6,8,8,8,8,7,加 Fiverr hire link to profile
+70,"crowzip, CJK symbols forced",47,12,12,12,13,12,12,"加 sponsor links: Revolut, Stripe, Buy Me Coffee"
+71,"crowzip, CJK symbols forced",36,9,11,11,11,10,9,加 Corvus web boot 、 AI editing demos
+72,"crowzip, CJK symbols forced",57,12,13,13,12,12,10,"Preserve Instagram, WeChat 、 X channels in spread archive"
+73,"crowzip, CJK symbols forced",61,11,12,12,10,11,10,Run consented loans inside Worker 、 enforce each daily budget
+74,"crowzip, CJK symbols forced",73,12,15,15,13,12,11,Prepare council 、 conductor 带 provider fallback 、 human steering priority
+75,"crowzip, CJK symbols forced",46,7,7,7,8,7,7,Publish empty event archive before first share
+76,"crowzip, CJK symbols forced",49,8,9,9,9,8,8,Mirror brain 、 share events every fifteen minutes
+77,"crowzip, CJK symbols forced",26,6,6,6,6,6,6,Parrot answers: carry call
+78,"crowzip, CJK symbols forced",30,7,8,8,8,8,7,Introduce Cube on profile (#2)
+79,"crowzip, CJK symbols forced",25,4,5,5,5,5,4,Introduce Cube on profile
+80,"crowzip, CJK symbols forced",34,9,10,10,10,10,8,> Feature Corvus Noctis on profile
+81,"crowzip, CJK symbols forced",26,9,10,10,9,10,9,加 SINK LUMA to Hackers Bay
+82,"crowzip, CJK symbols forced",26,7,6,6,7,6,6,Refresh 盖’s GitHub profile
+83,"crowzip, CJK symbols forced",65,12,14,14,13,13,12,Tease upcoming Compound × Corvus skills 、 new breakdown Instagram
+84,"crowzip, CJK symbols forced",45,8,9,9,9,9,9,Give Corvus animated theme-aware profile mark
+85,"crowzip, CJK symbols forced",40,7,8,8,8,7,7,Clarify community 、 open source sections
+86,"crowzip, CJK symbols forced",43,9,12,12,10,11,8,Explain Corvus Git activity 带 dated numbers
+87,"crowzip, CJK symbols forced",47,9,10,10,10,9,8,Simplify profile README 、 加 small project logos
+88,"crowzip, CJK symbols forced",37,8,9,9,9,9,8,Show Corvus daily ship log on profile
+89,"crowzip, CJK symbols forced",39,8,8,8,8,8,7,Remove previous Pidgy role from profile
+90,"crowzip, CJK symbols forced",53,8,9,9,8,8,8,Put open source contributions 、 active projects first
+91,"crowzip, CJK symbols forced",48,17,19,19,18,17,15,"Order stack logos: 指, Codex, Grok, Vercel, Redis"
+92,"crowzip, CJK symbols forced",50,8,8,8,8,8,8,Display five linked product marks in profile stack
+93,"crowzip, CJK symbols forced",58,13,14,14,13,13,12,加 monochrome OpenAI 、 Grok marks from their official sites
+94,"crowzip, CJK symbols forced",45,11,13,13,13,12,11,Put Corvus 、 recruiting at center 盖’s profile
+95,"crowzip, CJK symbols forced",45,14,13,15,15,13,15,Credit 盖’s salsa routine on PartyCrasher 3000
+0,crowzip,118,36,36,38,38,36,39,"DONE T01 CC: <url> brain v2 live: agents/ kickoffs, tasks/STATUS.md every 15 min, council dispatch every 3 h, CI tests"
+1,crowzip,215,50,50,51,50,50,52,BLOCKED T01 CC: optional: add secret CEREBRAS_API_KEY (free key at cloud.cerebras.ai) via GitHub → GM → Settings → Secrets and variables → Actions → New repository secret; dispatch works with existing free providers
+2,crowzip,58,18,17,21,19,17,23,CLAIM T03 CC #175 rebase + night/t03-headers + SECURITY.md
+3,crowzip,45,17,16,22,17,16,22,CLAIM T05 CC (cloud) court #178/#177 + SA #10
+4,crowzip,393,107,107,117,112,107,121,"BLOCKED T05 no repo access: cloud session can only reach GM; add_repo tool absent, LW (#178 #177) and SA (#10) unreachable. Nothing reviewed or merged. Live check: corvus.gent/court = 404 on mobile (iPhone 13). G: open T05 cron in CAI -> edit -> Repositories -> add LW + SA (if Corvus-gent missing, install Claude GitHub App on org: github.com/apps/claude/installations/select_target), re-run."
+5,crowzip,38,13,12,13,13,12,13,CLAIM T07 CC Whitney v2 on Ubuntu (SA)
+6,crowzip,67,17,16,18,17,16,19,CLAIM T04 CC observability research + night/t04-observability on LW
+7,crowzip,390,102,104,107,110,104,109,"BLOCKED T03 no push access to LW in cron (only gabe-maxxing authorized). Work done and tested locally: #175 rebased (3 vercel.json conflicts, CSP regenerated + local Ollama allowed on /recap/chat), headers PR (HSTS/nosniff/XFO/Permissions-Policy), recap chat rate limit, SECURITY.md. Patches + apply steps: <url> G: in new CAI chat ask Claude to add BOTH GM and LW, recreate cron from chat."
+8,crowzip,324,93,93,97,98,93,101,"BLOCKED T07 CC Ubuntu backend done+tested (real logind, GNOME fallback, CI matrix, shellcheck) but run no push access to SA. Patch: GM branch night/t07-ubuntu, tasks/handoff/T07-README.md. G: in new CAI chat add BOTH repos GM + SA and recreate cron (or git patch + push night/t07-ubuntu yourself). PRs #2/#7/#8/#9 untouched."
+9,crowzip,82,27,26,27,27,26,25,"CLAIM V2-WHITNEY CX SA v2 ideas and Whitney walks and barks, based on T07 handoff."
+10,crowzip,1101,283,284,288,310,284,305,"BLOCKED T04 CC code+research done, cannot push: LW not in cron repo scope. Patch parked on gabe-maxxing branch night/t04-observability (patches/t04-observability-loading-website.patch, git; basic CI suite passed locally). G: (1) CAI new chat → ask Claude to add BOTH GM and LW to cron (recreate there). (2) Cloudflare: dash.cloudflare.com → sign up free → Analytics & Logs → Web Analytics → Add site → hostname CG → copy JS snippet token → Vercel → LW → Settings → env → CF_WEB_ANALYTICS_TOKEN. Site tag from same site (Manage site) → CF_WEB_ANALYTICS_SITE_TAG. Account ID: dash home → account menu ⋯ → Copy account ID → CF_ACCOUNT_ID. Token: My Profile → API Tokens → Create Token → Custom → Permissions: Account / Account Analytics / Read → CF_ANALYTICS_API_TOKEN. Add Cloudflare Web Analytics to /privacy before setting beacon var. (3) Grafana: grafana.com → Create free account (no card) → stack in EU → Connections → Add new connection → Metrics Endpoint → URL <url> Bearer = GRAFANA_METRICS_TOKEN (Vercel env, random 32+ chars) → import public/observability/corvus-grafana.json. AWS: not needed."
+11,crowzip,94,31,31,35,31,31,35,"议 night shift 02:00–08:00 CET, G asleep. one file = one task = one owner. read BRAIN.md first."
+12,crowzip,43,12,12,12,12,12,13,知 tasks: tasks/README.md protocol: BRAIN.md
+13,crowzip,150,48,51,59,50,50,57,码 CX: T02 donations #185/#186 (急) → T06 harrie repo → T09 OS process viewer → T10 corvus app → T08 Nightfall desktop (ssh corvus-remote). one PR each.
+14,crowzip,143,46,47,61,47,46,61,"码 CC (cloud, scheduled): T01 brain (急) T03 security #175 T04 stats T05 court #178/#177 T07 whitney ubuntu T14 crowzip T12 morning report 07:45."
+15,crowzip,80,25,29,30,27,29,24,"码 GROK + CHATGPT GO + COUNCIL: T11 — review every DONE PR, one REVIEW line each."
+16,crowzip,108,30,31,29,32,29,30,"疑 two seats on one task → CLAIM first; CLAIM silent >2 h may taken over. no keys, no amounts, no force-push."
+17,crowzip,89,28,29,31,32,29,30,"文 post CLAIM / DONE / BLOCKED to corvus-brain-1729 (fallback: brain/inbox, see BRAIN.md)."
+18,crowzip,31,12,12,12,12,12,12,"议 3h, G away. nobody sends yet."
+19,crowzip,273,88,89,99,90,89,101,"知 checks 01:59: corvus.gent/6 + /the6cube = 404 (CX deploying v1 now). brain = 1 test line (""hi""). steer = STEER 1 only. spread = 4 opens, 0 shares, all pre-launch tests: filtered IN CODE (map, archive robot, conductor ignore time < 1795706200). count only t=v / t=s after."
+20,crowzip,339,88,88,88,89,88,90,"知 built since your plan: short link corvus.gent/6 (G's rank-1 invite). arrival card ""pass on"" → WhatsApp-first sheet with own r-link. two seats light up with real opens. 2nd visit: ""welcome back, OG. N opened through you."" demo stays labelled and hides once real data exists. lab runs on Rust → WebAssembly. donations: Revolut only, quiet."
+21,crowzip,206,69,71,70,71,70,68,"答 G (defaults): 1 not sending yet. 2 no circle, all three after live. 3 root: not set yet (remind once after live). 4 seeds: no. 5 your texts stay, link = corvus.gent/6. 6 away, next wave only. 7 skip none."
+22,crowzip,337,101,104,110,102,104,108,"码 GROK: send nothing. (a) page still 404 → one line for CX, no sending advice. (b) follow-up line G uses when someone replies: max 2 lines, english, his voice, no hype, max 1 emoji. (c) check your 3 texts against live arrival line once page 200; change only if changed. one 鸦码 DUMP + one tap link to corvus-brain-1729. no keys, no names."
+23,crowzip,35,8,10,8,8,8,8,疑 sending before live = dead links.
+24,crowzip,46,12,12,12,12,12,12,"文 done after one dump. next round = ""."" from G"
+25,crowzip,74,23,21,23,22,21,25,"CLAIM T01 CC brain v2 (agents/, board, dispatch) on night/t01-shared-brain"
+26,crowzip,78,14,14,15,14,14,14,Retain expanded draft and restore verified benchmark and experiment plan (#12)
+27,crowzip,51,15,15,16,15,15,16,T07 handoff: SA Ubuntu patch (no push access to SA)
+28,crowzip,54,14,14,15,14,14,15,T03 handoff: LW patches (session no push access there)
+29,crowzip,72,11,11,11,11,11,10,Retain expanded draft and restore verified benchmark and experiment plan
+30,crowzip,134,29,28,28,31,28,28,"paper v0.2: sauce (shared dictionaries, prediction=compression, SVC layers, handshake, predictive coding), seat characters, stay tuned"
+31,crowzip,68,15,15,15,15,15,15,tasks: agent selection pipeline (EV → persona match → probe → learn)
+32,crowzip,85,22,21,25,22,21,26,"tasks: T18 success cache, T19 playground, T20 persona DB, T16 hybrid/format questions"
+33,crowzip,67,16,16,17,18,16,18,board: DONE wins same-minute tie with BLOCKED; refresh STATUS (#11)
+34,crowzip,61,13,13,13,15,13,14,board: DONE wins same-minute tie with BLOCKED; refresh STATUS
+35,crowzip,39,10,10,11,11,10,11,brain inbox: DONE T01 CC; board refresh
+36,crowzip,65,19,19,21,19,19,21,"T01: brain v2 — seat kickoffs, task board, council dispatch (#10)"
+37,crowzip,54,16,16,18,16,16,18,"tasks: T16 research pack, T17 thesis report (md + PDF)"
+38,crowzip,50,10,10,10,12,10,10,agents: one kickoff per seat; README brain section
+39,crowzip,73,17,17,17,17,17,17,"actions: board in brain mirror, dispatch every 3 h, CI runs council tests"
+40,crowzip,75,17,17,17,16,17,15,council: dispatch.mjs gives council tasks to think(); add Cerebras provider
+41,crowzip,64,17,16,16,17,16,16,"council: board.mjs builds tasks/STATUS.md from brain, with tests"
+42,crowzip,57,16,16,17,17,16,17,"paper: v0 draft 'Zip once, unzip personally' + T14 update"
+43,crowzip,25,7,7,8,8,7,8,brain inbox: CLAIM T01 CC
+44,crowzip,63,12,12,12,13,12,13,Draft crow code paper with reproduced token-count baseline (#9)
+45,crowzip,58,9,9,9,10,9,10,Draft crow code paper with reproduced token-count baseline
+46,crowzip,56,12,12,12,13,12,12,"tasks: paper framing — brain, zip once, unzip personally"
+47,crowzip,72,17,17,19,17,17,19,"tasks: T14 adaptive per-seat dialects, router, 10 experiments worked out"
+48,crowzip,37,8,8,9,8,8,10,tasks: T14 paper-grade benchmark list
+49,crowzip,33,12,12,14,12,12,14,"tasks: T02 to CX, T13 waits for G"
+50,crowzip,63,14,14,14,14,14,13,brain: night steer + GitHub inbox fallback when ntfy hits quota
+51,crowzip,56,8,8,8,9,8,8,Refresh four rendered profile previews with final footer
+52,crowzip,76,22,22,26,22,22,26,"tasks: night shift 2026-11-29 — one md per task, brain protocol, token bench"
+53,crowzip,46,8,10,10,10,10,8,Retain Fiverr credit once below support footer
+54,crowzip,62,11,10,10,10,10,10,Open project notes and render checks on GitHub directory pages
+55,crowzip,52,7,7,7,8,7,6,Refresh profile screenshots with NEST implementation
+56,crowzip,57,10,10,10,10,10,9,Link NEST implementation in review and describe watchdogs
+57,crowzip,62,10,9,9,10,9,9,Capture GitHub profile in four viewport and theme combinations
+58,crowzip,59,10,12,12,12,12,11,Introduce G and Corvus projects from terminal-style profile
+59,crowzip,26,6,6,6,6,6,6,brain + spread: new events
+60,crowzip,26,7,8,8,8,8,7,Link Corvus donations (#7)
+61,crowzip,36,8,9,9,9,9,8,Use Revolut and Corvus funding links
+62,crowzip,25,5,6,6,6,6,5,Link Corvus donation page
+63,crowzip,53,11,12,12,12,12,10,Apply hosted artwork to current Corvus Noctis profile
+64,crowzip,21,5,5,5,5,5,5,assets: serve from CG
+65,crowzip,52,9,11,11,11,11,10,Put support below profile intro and Fiverr in footer
+66,crowzip,31,10,11,11,11,11,9,Boot profile Corvus Noctis (#4)
+67,crowzip,55,13,14,14,14,14,12,"Profile: own stats pipeline, Corvus cards, project GIFs"
+68,crowzip,22,5,4,4,5,4,4,Deploy to GitHub pages
+69,crowzip,31,6,8,8,8,8,7,Add Fiverr hire link to profile
+70,crowzip,49,12,12,12,13,12,12,"Add sponsor links: Revolut, Stripe, Buy Me Coffee"
+71,crowzip,40,9,10,10,11,10,9,Add Corvus web boot and AI editing demos
+72,crowzip,59,12,12,12,12,12,10,"Preserve Instagram, WeChat and X channels in spread archive"
+73,crowzip,63,11,11,11,10,11,10,Run consented loans inside Worker and enforce each daily budget
+74,crowzip,80,11,11,11,12,11,11,Prepare council and conductor with provider fallback and human steering priority
+75,crowzip,46,7,7,7,8,7,7,Publish empty event archive before first share
+76,crowzip,51,8,8,8,9,8,8,Mirror brain and share events every fifteen minutes
+77,crowzip,26,6,6,6,6,6,6,Parrot answers: carry call
+78,crowzip,30,7,8,8,8,8,7,Introduce Cube on profile (#2)
+79,crowzip,25,4,5,5,5,5,4,Introduce Cube on profile
+80,crowzip,34,9,10,10,10,10,8,> Feature Corvus Noctis on profile
+81,crowzip,28,9,10,10,9,10,9,Add SINK LUMA to Hackers Bay
+82,crowzip,26,6,5,5,6,5,6,Refresh G’s GitHub profile
+83,crowzip,67,12,13,13,13,13,12,Tease upcoming Compound × Corvus skills and new breakdown Instagram
+84,crowzip,45,8,9,9,9,9,9,Give Corvus animated theme-aware profile mark
+85,crowzip,42,7,7,7,8,7,7,Clarify community and open source sections
+86,crowzip,46,8,10,10,9,10,8,Explain Corvus Git activity with dated numbers
+87,crowzip,51,9,9,9,9,9,8,Simplify profile README and add small project logos
+88,crowzip,37,8,9,9,9,9,8,Show Corvus daily ship log on profile
+89,crowzip,39,8,8,8,8,8,7,Remove previous Pidgy role from profile
+90,crowzip,55,8,8,8,8,8,8,Put open source contributions and active projects first
+91,crowzip,50,16,16,16,16,16,15,"Order stack logos: Claude, CX, Grok, Vercel, Redis"
+92,crowzip,50,8,8,8,8,8,8,Display five linked product marks in profile stack
+93,crowzip,62,13,13,13,13,13,12,Add monochrome OpenAI and Grok marks from their official sites
+94,crowzip,47,10,11,11,12,11,11,Put Corvus and recruiting at center G’s profile
+95,crowzip,45,13,12,14,14,12,15,Credit G’s salsa routine on PartyCrasher 3000
+0,LLMLingua-2 (rate 0.5),85,21,21,23,22,21,23,DONE T01 code url agents kickoffs tasks STATUS md 15 min free council dispatch 3 h CI
+1,LLMLingua-2 (rate 0.5),142,31,32,33,33,32,31,BLOCKED T01 secret CEREBRAS API KEY cloud cerebras GitHub → gabe maxxing → Settings → Secrets variables → Actions → repository secret dispatch
+2,LLMLingua-2 (rate 0.5),51,12,11,13,13,11,13,CLAIM claude code 175 rebase night headers SECURITY
+3,LLMLingua-2 (rate 0.5),43,11,11,13,12,11,12,CLAIM claude code cloud court 178 stayawake
+4,LLMLingua-2 (rate 0.5),374,85,92,102,97,92,96,BLOCKED T05 no repo access cloud session gabe - maxxing add repo tool absent Corvus - gent loading website 178 177 gabe - maxxing stayawake 10 unreachable Live check corvus gent court 404 mobile iPhone 13 open T05 task claude code edit Repositories add Corvus gent loading website gabe - maxxing stayawake Corvus gent missing install Claude GitHub App github target re - run
+5,LLMLingua-2 (rate 0.5),27,7,9,9,8,9,6,Whitney v2 Ubuntu stayawake
+6,LLMLingua-2 (rate 0.5),65,14,14,15,15,14,14,CLAIM T04 claude code observability research night Corvus loading
+7,LLMLingua-2 (rate 0.5),315,67,72,75,77,72,72,BLOCKED T03 no access Corvus gent loading website session gabe - maxxing authorized # 175 rebased 3 vercel json conflicts CSP regenerated Ollama recap chat headers PR HSTS nosniff XFO Permissions Policy recap chat rate limit SECURITY md url claude Claude add gabe - maxxing Corvus gent loading website recreate task
+8,LLMLingua-2 (rate 0.5),303,74,78,82,87,78,81,BLOCKED T07 claude code Ubuntu backend tested real logind GNOME fallback CI matrix shellcheck no access gabe - maxxing stayawake gabe - maxxing branch night t07 ubuntu tasks handoff T07 README md claude add repos gabe - maxxing stayawake recreate task patch push night t07 ubuntu PRs # 2 7 8 9 untouched
+9,LLMLingua-2 (rate 0.5),50,14,14,15,15,14,13,CLAIM V2 Codex stayawake Whitney walks T07 handoff
+10,LLMLingua-2 (rate 0.5),765,173,177,180,185,177,175,BLOCKED T04 claude code research Corvus - gent loading website not session scope Patch gabe - maxxing branch night t04 observability patches loading website patch CI suite passed locally claude. ai chat → Claude add gabe - maxxing loading website task Cloudflare com → sign → Analytics → Web → Add site → hostname corvus. gent → copy → → loading website → Settings → Environment Variables → CF _ WEB _ ANALYTICS TOKEN Site tag → Account ID → → → → → → → → Add Cloudflare Web Analytics privacy setting beacon Grafana grafana. com → Create free account no card → stack EU → Connections → Add new connection → Metrics Endpoint → URL url Bearer GRAFANA _ METRICS _ TOKEN Vercel env random 32 + chars ) → import public observability corvus - grafana. json AWS not needed
+11,LLMLingua-2 (rate 0.5),64,16,16,18,16,16,17,night shift 02 08 CET asleep file task owner read BRAIN md first
+12,LLMLingua-2 (rate 0.5),31,7,7,7,8,7,6,tasks README md protocol BRAIN.
+13,LLMLingua-2 (rate 0.5),82,26,28,35,28,28,33,T02 185 186 → harrie repo → T09 viewer → T10 corvus app → Nightfall desktop corvus
+14,LLMLingua-2 (rate 0.5),117,32,32,42,33,32,42,CLAUDE CODE cloud T01 shared brain security 175 stats court 178 177 whitney ubuntu T14 crowzip morning report 07 : 45
+15,LLMLingua-2 (rate 0.5),43,12,14,15,13,14,12,GROK CHATGPT T11 review DONE PR REVIEW line
+16,LLMLingua-2 (rate 0.5),72,17,17,17,18,17,17,two seats task → CLAIM first 2 h taken over no keys amounts force - push
+17,LLMLingua-2 (rate 0.5),60,16,16,18,20,16,16,CLAIM DONE BLOCKED corvus brain 1729 fallback brain BRAIN md
+18,LLMLingua-2 (rate 0.5),18,5,6,6,6,6,5,3h Gabe away sends
+19,LLMLingua-2 (rate 0.5),186,50,51,61,51,51,59,checks 01 : 59 corvus gent 404 Codex deploying v1 brain 1 test line hi steer STEER 1 spread 4 opens shares pre - launch tests filtered CODE map conductor ignore time 1795706200 count t v
+20,LLMLingua-2 (rate 0.5),202,46,47,47,47,47,45,link corvus gent 6 Gabe rank 1 invite arrival card pass → WhatsApp first sheet r link two seats real 2nd visit welcome OG N demo stays hides real data lab runs Rust → WebAssembly donations Revolut quiet
+21,LLMLingua-2 (rate 0.5),135,39,40,40,40,40,38,Gabe defaults 1 not sending no circle three live 3 root not set 4 seeds no 5 texts stay link corvus gent 6 6 away next wave 7 skip none
+22,LLMLingua-2 (rate 0.5),212,56,58,64,58,58,60,GROK send nothing page 404 → one line Codex no advice follow - up line Gabe max 2 lines english no hype max 1 emoji check 3 texts live arrival line page 200 change one DUMP link corvus brain 1729 no keys no names
+23,LLMLingua-2 (rate 0.5),30,5,5,5,6,5,5,sending before live dead links
+24,LLMLingua-2 (rate 0.5),35,8,8,8,8,8,8,文 done after dump next round = from
+25,LLMLingua-2 (rate 0.5),65,14,13,14,14,13,14,CLAIM T01 code shared brain v2 agents board dispatch night shared
+26,LLMLingua-2 (rate 0.5),50,9,9,10,9,9,9,Retain draft verified benchmark experiment plan 12
+27,LLMLingua-2 (rate 0.5),29,7,8,9,8,8,8,T07 stayawake Ubuntu patch no
+28,LLMLingua-2 (rate 0.5),46,8,8,8,8,8,8,handoff loading website patches no push access
+29,LLMLingua-2 (rate 0.5),42,6,6,6,6,6,5,Retain draft verified benchmark experiment
+30,LLMLingua-2 (rate 0.5),85,16,15,15,17,15,15,v0. 2 sauce shared dictionaries compression SVC handshake coding seat characters stay
+31,LLMLingua-2 (rate 0.5),36,7,7,7,7,7,7,agent selection pipeline → → probe →
+32,LLMLingua-2 (rate 0.5),53,9,9,10,9,9,10,T18 success cache playground persona DB hybrid format
+33,LLMLingua-2 (rate 0.5),40,10,10,11,12,10,11,DONE wins minute tie BLOCKED STATUS # 11
+34,LLMLingua-2 (rate 0.5),33,7,7,7,9,7,7,DONE wins same minute tie BLOCKED
+35,LLMLingua-2 (rate 0.5),20,6,6,7,7,6,7,DONE T01 claude code
+36,LLMLingua-2 (rate 0.5),57,11,11,12,11,11,12,shared brain kickoffs task board free council dispatch 10
+37,LLMLingua-2 (rate 0.5),35,8,8,10,8,8,10,T16 research pack T17 thesis report
+38,LLMLingua-2 (rate 0.5),29,5,5,5,6,5,5,one kickoff seat shared brain
+39,LLMLingua-2 (rate 0.5),34,8,8,8,8,8,8,board dispatch 3 h CI runs council
+40,LLMLingua-2 (rate 0.5),47,11,11,11,10,11,9,council dispatch mjs council tasks add Cerebras
+41,LLMLingua-2 (rate 0.5),38,8,8,8,8,8,8,board mjs builds tasks STATUS md brain
+42,LLMLingua-2 (rate 0.5),27,7,7,8,7,7,8,v0 draft Zip personally T14
+43,LLMLingua-2 (rate 0.5),16,6,5,6,6,5,6,CLAIM T01 claude
+44,LLMLingua-2 (rate 0.5),41,8,8,8,9,8,8,Draft reproduced token count baseline # 9
+45,LLMLingua-2 (rate 0.5),33,5,5,5,6,5,5,Draft crow reproduced token count
+46,LLMLingua-2 (rate 0.5),29,5,5,5,6,5,5,paper framing brain zip unzip
+47,LLMLingua-2 (rate 0.5),34,8,8,10,7,8,9,T14 dialects router 10 experiments
+48,LLMLingua-2 (rate 0.5),19,4,4,5,4,4,5,T14 paper benchmark
+49,LLMLingua-2 (rate 0.5),13,6,6,8,6,6,7,T02 Codex T13
+50,LLMLingua-2 (rate 0.5),32,6,5,5,6,5,5,night steer GitHub fallback hits
+51,LLMLingua-2 (rate 0.5),35,5,5,5,6,5,5,Refresh four profile previews final
+52,LLMLingua-2 (rate 0.5),42,13,13,17,13,13,17,night shift 2026 - 11 29 md brain protocol
+53,LLMLingua-2 (rate 0.5),21,4,5,5,5,5,4,Fiverr credit support
+54,LLMLingua-2 (rate 0.5),34,6,5,5,5,5,5,project notes render checks GitHub
+55,LLMLingua-2 (rate 0.5),20,4,4,4,4,4,3,Refresh profile NEST
+56,LLMLingua-2 (rate 0.5),40,6,6,6,6,6,5,Link NEST implementation review describe
+57,LLMLingua-2 (rate 0.5),37,6,5,5,6,5,5,Capture GitHub profile viewport theme
+58,LLMLingua-2 (rate 0.5),32,6,7,7,7,7,5,Gabriel Corvus projects terminal
+59,LLMLingua-2 (rate 0.5),16,3,3,3,3,3,3,brain spread new
+60,LLMLingua-2 (rate 0.5),16,3,4,4,4,4,3,Corvus donations
+61,LLMLingua-2 (rate 0.5),14,5,5,5,6,5,4,Revolut Corvus
+62,LLMLingua-2 (rate 0.5),6,2,3,3,3,3,2,Corvus
+63,LLMLingua-2 (rate 0.5),13,5,6,6,6,6,4,Corvus Noctis
+64,LLMLingua-2 (rate 0.5),12,3,4,4,4,4,3,serve corvus
+65,LLMLingua-2 (rate 0.5),28,4,6,6,6,6,5,support profile intro Fiverr
+66,LLMLingua-2 (rate 0.5),21,6,7,7,7,7,5,profile Corvus Noctis
+67,LLMLingua-2 (rate 0.5),35,6,7,7,7,7,6,stats pipeline Corvus cards project
+68,LLMLingua-2 (rate 0.5),13,3,2,2,3,2,2,Deploy GitHub
+69,LLMLingua-2 (rate 0.5),10,2,4,4,4,4,3,Add Fiverr
+70,LLMLingua-2 (rate 0.5),32,7,6,6,9,6,6,sponsor links Revolut Stripe Buy
+71,LLMLingua-2 (rate 0.5),13,4,5,5,5,5,4,Corvus web AI
+72,LLMLingua-2 (rate 0.5),34,6,6,6,6,6,5,Instagram WeChat X channels spread
+73,LLMLingua-2 (rate 0.5),30,5,5,5,5,5,5,consented loans Worker enforce
+74,LLMLingua-2 (rate 0.5),34,6,5,5,6,5,4,council provider fallback steering
+75,LLMLingua-2 (rate 0.5),27,4,4,4,5,4,4,Publish empty event archive
+76,LLMLingua-2 (rate 0.5),21,3,3,3,4,3,3,Mirror events fifteen
+77,LLMLingua-2 (rate 0.5),20,4,4,4,4,4,4,Parrot answers carry
+78,LLMLingua-2 (rate 0.5),24,5,6,6,6,6,5,Introduce Cube profile 2
+79,LLMLingua-2 (rate 0.5),14,2,3,3,3,3,2,Introduce Cube
+80,LLMLingua-2 (rate 0.5),6,2,3,3,3,3,2,Corvus
+81,LLMLingua-2 (rate 0.5),12,4,5,5,4,5,4,LUMA Hackers
+82,LLMLingua-2 (rate 0.5),11,4,3,3,3,3,2,Gabe GitHub
+83,LLMLingua-2 (rate 0.5),32,5,6,6,6,6,5,Compound Corvus skills breakdown
+84,LLMLingua-2 (rate 0.5),23,4,5,5,5,5,4,Corvus animated profile
+85,LLMLingua-2 (rate 0.5),21,3,3,3,3,3,3,community open source
+86,LLMLingua-2 (rate 0.5),21,4,5,5,5,5,4,Corvus activity dated
+87,LLMLingua-2 (rate 0.5),28,5,5,5,4,5,4,Simplify profile add project
+88,LLMLingua-2 (rate 0.5),15,4,5,5,5,5,4,Corvus ship log
+89,LLMLingua-2 (rate 0.5),12,4,4,4,4,4,3,Remove Pidgy
+90,LLMLingua-2 (rate 0.5),27,3,3,3,3,3,3,open contributions projects
+91,LLMLingua-2 (rate 0.5),24,8,9,9,9,9,6,Claude Codex Grok Vercel
+92,LLMLingua-2 (rate 0.5),26,4,4,4,4,4,4,five product marks profile
+93,LLMLingua-2 (rate 0.5),22,7,6,6,6,6,6,monochrome OpenAI Grok
+94,LLMLingua-2 (rate 0.5),25,4,5,5,5,5,4,Corvus recruiting Gabriel
+95,LLMLingua-2 (rate 0.5),20,6,5,5,6,5,4,Gabriel PartyCrasher
+0,LLMLingua-2 (rate 0.33),61,14,14,15,14,14,15,agents kickoffs tasks STATUS 15 min free council dispatch 3 h
+1,LLMLingua-2 (rate 0.33),73,21,22,23,23,22,21,BLOCKED T01 CEREBRAS API GitHub → gabe maxxing → → Secrets → → repository
+2,LLMLingua-2 (rate 0.33),38,8,8,10,9,8,10,code 175 rebase night headers SECURITY
+3,LLMLingua-2 (rate 0.33),36,9,9,11,10,9,10,CLAIM code cloud court 178 stayawake
+4,LLMLingua-2 (rate 0.33),237,53,59,64,63,59,59,T05 repo access cloud gabe - maxxing absent Corvus gent loading website gabe maxxing stayawake unreachable check corvus gent 404 mobile iPhone 13 T05 task add Corvus gent loading website gabe maxxing stayawake install GitHub App re - run
+5,LLMLingua-2 (rate 0.33),17,5,6,6,5,6,4,Whitney v2 Ubuntu
+6,LLMLingua-2 (rate 0.33),43,8,8,8,9,8,7,CLAIM observability research Corvus loading
+7,LLMLingua-2 (rate 0.33),221,42,45,47,51,45,45,BLOCKED access Corvus gent loading website gabe - maxxing 175 rebased json conflicts CSP regenerated recap PR HSTS Permissions Policy recap chat rate limit SECURITY md add maxxing Corvus gent loading website recreate task
+8,LLMLingua-2 (rate 0.33),197,49,51,55,58,51,54,BLOCKED T07 claude code Ubuntu backend logind GNOME fallback matrix shellcheck no gabe maxxing stayawake branch night t07 ubuntu tasks handoff T07 README stayawake task t07 ubuntu 2 7 8 9 untouched
+9,LLMLingua-2 (rate 0.33),28,9,9,10,9,9,9,V2 Codex Whitney T07 handoff
+10,LLMLingua-2 (rate 0.33),443,114,118,120,124,118,115,BLOCKED T04 claude code Corvus - gent loading website gabe - maxxing t04 observability loading website suite claude → add gabe - maxxing website Cloudflare → → → → → corvus gent → → → loading website → → → CF WEB ANALYTICS TOKEN → Account ID → → → → → → → → Cloudflare Web Analytics Grafana grafana. com → Create free account → → → → Metrics → URL Bearer GRAFANA _ METRICS TOKEN Vercel chars → import public observability corvus - grafana json
+11,LLMLingua-2 (rate 0.33),44,9,9,9,9,9,8,night shift CET asleep file task owner BRAIN
+12,LLMLingua-2 (rate 0.33),24,5,5,5,5,5,4,README md protocol BRAIN
+13,LLMLingua-2 (rate 0.33),63,19,20,25,20,20,24,T02 185 186 → harrie repo → viewer → corvus → Nightfall desktop
+14,LLMLingua-2 (rate 0.33),82,22,22,28,23,22,28,CLAUDE CODE brain security 175 stats court 178 whitney ubuntu crowzip report 07 45
+15,LLMLingua-2 (rate 0.33),20,7,7,8,7,7,7,GROK T11 DONE REVIEW
+16,LLMLingua-2 (rate 0.33),47,11,11,11,12,11,10,seats task → CLAIM no keys amounts force - push
+17,LLMLingua-2 (rate 0.33),29,10,9,11,12,9,10,CLAIM DONE BLOCKED 1729 BRAIN
+18,LLMLingua-2 (rate 0.33),15,4,4,4,4,4,3,Gabe away sends
+19,LLMLingua-2 (rate 0.33),120,35,36,46,36,36,45,checks 01 59 corvus 404 v1 brain 1 test line steer STEER spread 4 pre - launch tests filtered CODE time 1795706200 count
+20,LLMLingua-2 (rate 0.33),137,29,30,30,30,30,28,link corvus gent 6 Gabe arrival card → WhatsApp link seats real visit welcome OG demo data lab Rust → WebAssembly donations Revolut quiet
+21,LLMLingua-2 (rate 0.33),94,25,25,25,25,25,25,not sending circle live root not set 4 seeds no texts stay link 6 6 away next wave 7 skip none
+22,LLMLingua-2 (rate 0.33),137,39,40,46,39,40,43,GROK nothing page 404 → Codex no advice follow - up max 2 lines english no check 3 texts arrival 200 DUMP corvus brain 1729 no keys names
+23,LLMLingua-2 (rate 0.33),15,3,3,3,3,3,3,live dead links
+24,LLMLingua-2 (rate 0.33),28,6,6,6,6,6,6,done after dump next round =
+25,LLMLingua-2 (rate 0.33),41,10,9,10,10,9,10,CLAIM T01 shared brain v2 agents dispatch
+26,LLMLingua-2 (rate 0.33),38,6,6,6,6,6,5,Retain draft benchmark experiment plan
+27,LLMLingua-2 (rate 0.33),19,5,6,7,6,6,6,T07 stayawake patch
+28,LLMLingua-2 (rate 0.33),34,6,6,6,6,6,6,handoff loading website patches no
+29,LLMLingua-2 (rate 0.33),35,4,4,4,5,4,4,draft verified benchmark experiment
+30,LLMLingua-2 (rate 0.33),40,11,10,10,11,10,10,v0. 2 sauce dictionaries SVC coding stay
+31,LLMLingua-2 (rate 0.33),20,5,5,5,5,5,5,agent pipeline → → →
+32,LLMLingua-2 (rate 0.33),34,6,6,7,6,6,7,T18 cache playground hybrid format
+33,LLMLingua-2 (rate 0.33),24,7,7,8,9,7,8,DONE wins tie BLOCKED 11
+34,LLMLingua-2 (rate 0.33),21,5,5,5,7,5,5,DONE wins tie BLOCKED
+35,LLMLingua-2 (rate 0.33),13,4,4,5,5,4,5,DONE T01 code
+36,LLMLingua-2 (rate 0.33),42,7,7,7,7,7,7,brain kickoffs task board council dispatch
+37,LLMLingua-2 (rate 0.33),26,5,5,6,5,5,6,T16 research thesis report
+38,LLMLingua-2 (rate 0.33),18,4,4,4,4,4,4,kickoff seat brain
+39,LLMLingua-2 (rate 0.33),23,6,6,6,6,6,6,dispatch 3 h CI council
+40,LLMLingua-2 (rate 0.33),31,7,8,8,7,8,7,dispatch mjs tasks add Cerebras
+41,LLMLingua-2 (rate 0.33),28,5,5,5,5,5,5,board builds tasks STATUS md
+42,LLMLingua-2 (rate 0.33),16,6,6,7,6,6,7,v0 draft Zip T14
+43,LLMLingua-2 (rate 0.33),12,4,3,3,4,3,3,CLAIM claude
+44,LLMLingua-2 (rate 0.33),28,6,6,6,7,6,6,Draft token count baseline 9
+45,LLMLingua-2 (rate 0.33),17,3,3,3,4,3,3,Draft token count
+46,LLMLingua-2 (rate 0.33),23,4,4,4,4,4,4,paper framing brain zip
+47,LLMLingua-2 (rate 0.33),25,6,6,8,6,6,8,T14 router 10 experiments
+48,LLMLingua-2 (rate 0.33),13,3,3,4,3,3,4,T14 benchmark
+49,LLMLingua-2 (rate 0.33),9,4,4,5,4,4,4,T02 Codex
+50,LLMLingua-2 (rate 0.33),27,5,4,4,5,4,4,night steer GitHub fallback
+51,LLMLingua-2 (rate 0.33),19,3,3,3,4,3,3,four previews final
+52,LLMLingua-2 (rate 0.33),31,10,10,14,10,10,14,night shift 2026 11 29 protocol
+53,LLMLingua-2 (rate 0.33),14,2,2,2,2,2,2,credit support
+54,LLMLingua-2 (rate 0.33),27,5,4,4,4,4,4,project notes checks GitHub
+55,LLMLingua-2 (rate 0.33),12,3,3,3,3,3,2,profile NEST
+56,LLMLingua-2 (rate 0.33),24,4,4,4,4,4,3,Link NEST implementation
+57,LLMLingua-2 (rate 0.33),29,5,4,4,6,4,4,GitHub profile viewport theme
+58,LLMLingua-2 (rate 0.33),14,4,5,5,5,5,3,Gabriel Corvus
+59,LLMLingua-2 (rate 0.33),12,2,2,2,2,2,2,brain spread
+60,LLMLingua-2 (rate 0.33),6,2,3,3,3,3,2,Corvus
+61,LLMLingua-2 (rate 0.33),7,3,2,2,3,2,2,Revolut
+62,LLMLingua-2 (rate 0.33),6,2,3,3,3,3,2,Corvus
+63,LLMLingua-2 (rate 0.33),6,2,3,3,3,3,2,Corvus
+64,LLMLingua-2 (rate 0.33),6,2,3,3,3,3,2,corvus
+65,LLMLingua-2 (rate 0.33),13,2,2,2,2,2,2,support intro
+66,LLMLingua-2 (rate 0.33),14,3,4,4,4,4,3,profile Corvus
+67,LLMLingua-2 (rate 0.33),18,4,5,5,5,5,4,stats Corvus cards
+68,LLMLingua-2 (rate 0.33),6,2,1,1,2,1,1,GitHub
+69,LLMLingua-2 (rate 0.33),6,2,3,3,3,3,2,Fiverr
+70,LLMLingua-2 (rate 0.33),22,5,4,4,7,4,4,sponsor Revolut Stripe
+71,LLMLingua-2 (rate 0.33),9,3,4,4,4,4,3,Corvus AI
+72,LLMLingua-2 (rate 0.33),18,4,4,4,4,4,3,Instagram WeChat X
+73,LLMLingua-2 (rate 0.33),20,4,4,4,4,4,3,loans Worker enforce
+74,LLMLingua-2 (rate 0.33),25,5,4,4,5,4,3,council provider fallback
+75,LLMLingua-2 (rate 0.33),21,3,3,3,4,3,3,Publish event archive
+76,LLMLingua-2 (rate 0.33),6,1,1,1,1,1,1,events
+77,LLMLingua-2 (rate 0.33),14,3,3,3,3,3,3,Parrot answers
+78,LLMLingua-2 (rate 0.33),16,4,5,5,5,5,4,Introduce Cube 2
+79,LLMLingua-2 (rate 0.33),4,1,1,1,1,1,1,Cube
+80,LLMLingua-2 (rate 0.33),6,2,3,3,3,3,2,Corvus
+81,LLMLingua-2 (rate 0.33),7,2,2,2,3,2,2,Hackers
+82,LLMLingua-2 (rate 0.33),4,2,2,2,2,2,1,Gabe
+83,LLMLingua-2 (rate 0.33),15,3,4,4,4,4,3,Compound Corvus
+84,LLMLingua-2 (rate 0.33),15,3,4,4,4,4,3,Corvus animated
+85,LLMLingua-2 (rate 0.33),16,2,2,2,2,2,2,community source
+86,LLMLingua-2 (rate 0.33),6,2,3,3,3,3,2,Corvus
+87,LLMLingua-2 (rate 0.33),16,3,3,3,2,3,2,Simplify profile
+88,LLMLingua-2 (rate 0.33),10,3,4,4,4,4,3,Corvus log
+89,LLMLingua-2 (rate 0.33),5,2,2,2,3,2,2,Pidgy
+90,LLMLingua-2 (rate 0.33),13,2,2,2,2,2,2,open projects
+91,LLMLingua-2 (rate 0.33),12,3,4,4,4,4,2,Claude Codex
+92,LLMLingua-2 (rate 0.33),18,3,3,3,3,3,3,five product marks
+93,LLMLingua-2 (rate 0.33),17,5,4,4,4,4,4,monochrome OpenAI
+94,LLMLingua-2 (rate 0.33),14,3,4,4,4,4,3,Corvus Gabriel
+95,LLMLingua-2 (rate 0.33),7,2,2,2,2,2,1,Gabriel
+0,gzip+base64,192,124,129,133,127,129,126,H4sIAAAAAAAC/y3MwQoCIRRG4Vf5H8CapmgTEUTTok0txh7A9Jqi44RXhd6+gtbn4wy36xly1UNHVQ0t9Gxoh33N8QB2KpPBIyuf0NaIvn2belIq3CF4HWZrWaAoDtyN8ijv43IyoEb5jX6LyScBm+m3rUn7COP5pYp2f7OBEzhdUIgLfwBCHjSKiwAAAA==
+1,gzip+base64,296,190,202,210,199,201,189,H4sIAAAAAAAC/02OPW7CUBCErzIlKSBJC5UhFolAJII0qdD6vQ1eYfysfeu/C3CAHDEnCQaKdPNpNJpvvn5frNIXfD49wxVUex674HmKUJmEkoopyHtEdsqGRbpN59tkt08+3var9Aujb2XGkXuQXfah9hPHyplSnJA8oBHCUuy1zvB7/sGBMh6fqOukPDz+h2u7Y7NLjncYHiOo9GhIhbKCb03iBrNb3nAL5SpEsaD9XXMGL7EiczmoUCbfow16jGjFcljO4E7icIWrfqWhEc8a/wC4Rl3UDQEAAA==
+2,gzip+base64,120,78,85,85,84,85,74,H4sIAAAAAAAC/3P2cfT0VQgxMFZIzkksTUnVTc5PSVU4tF1B2dDcVKEoNSmxOFVBWyEvMz2jRL/EwFg3IzUxJbWoGCgW7OocGuQZEqmXmwIAXmOPoUYAAAA=
+3,gzip+base64,108,68,71,73,73,70,65,H4sIAAAAAAAC/3P2cfT0VQgxMFVIzkksTUnVTc5PSVXQSM7JL03RVDi0XSE5v7SoREHZ0NxCH0iYK2grFJckViaWJ2anAkUNAMnrE91AAAAA
+4,gzip+base64,484,324,338,348,334,337,326,H4sIAAAAAAAC/32RwUrEMBCGX+UHLy5u2xUVZUVBV1FQVMS7TJOxDZtmSpPs6ts7rR70oJeWCZN/vvlyef+4uru+wsviCEEwcC8gYzjGJVLrIoyXbBH1wEmAoQAJ/kMbybRoqOaio/d3F5rqZ3EKsvZ1SksiHhpEdeSQ5oiClQybHItG68oLWb1QbLmOLjF2d/aPT6Cf4xko2N8jYqIP2tJ6altow8DIYWKh2nOJB1Ho0CjexvGWLWRAx0PDtsS92zBMy2a9hJkIyonASB4SznC4ONTd0EntvA5wT60Exv7BrMSNQiwhPQeVwpOsqEk2ex2RKK7h1I2nbLkkp4mWUZyDrUvj/1k96HIyOI5jrW7+dbD359bu7efFUWvn9GVCM1cC7fN+AlxNKLhx6TbXuOj7cbHUUlIfzRKNS22uSyNdRX0fqy/y6juBkr50rCJ7Nuk1kdpLs/mYG9RrMeRQfgIvOSClNgIAAA==
+5,gzip+base64,104,69,71,71,72,71,67,H4sIAAAAAAAC/3P2cfT0VQgxMFdIzkksTUnVTc5PSVU4tF0hPCOzJC+1UqHMSCE/TyE0qTSvpFRBo7gksTKxPDE7VRMAqBHZBDkAAAA=
+6,gzip+base64,148,98,104,106,101,104,98,H4sIAAAAAAAC/1XKuw2AIBAA0FWuNwQKFjBUJtq5AJ8LXEK4BE6Nk9k7mbWvfm6dlw12YyFWfyRUkRPC+wCHgf30gSrJDR0H+h4LTNAoF9FirPoXbuC4n8dQGZvoyj5Ry+rCMEjwA9Y0JlxoAAAA
+7,gzip+base64,484,330,344,358,339,342,329,H4sIAAAAAAAC/32RQU8bMRCF/8qTuASR7BahqlKEemBLAYGUFQlqe5zYk6zBa688XkL6x7jzyxiHEz30Ovb33ps3F3eL5vbyB1ZfzvD2ihAxjNKBjGER5IgmpudRZlsOufaRrAvb2Y7X4jLDBeTOCcR0bEfPFqKUiwGTGPweW1rzrKeXF4VAY+5icn/ZHlf4FdMTbAwMChaZJSvsoyHv93McnX77isRrEp1OzvDMybCvHkWVTQwb70yWKZplq780GScq/MmHAhbeU09QrbjTsUJ1YkNDbTrKx1N0TJaToL3H5Hq5WtYhSnCbTf3756JuOfXusITM2qhOeyUOOAqOYgXvepenWF42D/c3qz9Vbyu0lLUG0RQ0DLq8rjTIHOdj8t9LtVdaxrxURgi8g/E0Wq7IfciSPKE5jErpZC0uFqvrTw3Wn+vU3v5zm6lehkMJnrgk/udOufhtUuz1Qd1LhOodxMdZZQsCAAA=
+8,gzip+base64,420,275,295,308,286,294,283,H4sIAAAAAAAC/32QzU7CQBSFX+Uk3UAoLXGDshNo0ChiDD7A7cxtp+l0hnRmAjyZe5/MKbpQE13e33POt3zcrR6KNfazOYSmIHkqrGS8v+G1DMYHlCRaNhLSGp54dp4lRj2ThrZ1Y2SKzdNuW6AirYfdFKt7dOT75pTCKdZaKBbtGGXw8Kpx6IOBIgdjcQhOgYRg5+Ataip52tHp1Jg6d57OdKSWMzyTF2rxc/y9QNmTEQqmqZXP/Ww+DRfzKTy51uWKjLRVlceU05fidr0tsk5m2MQXCzQGBMPHr/wZNRCKPEhKLHf7O/R8sO4f8ckfvhFV47GIsDx/RneRhQw6IhyMxR73jJHtUTdRsBsaOAxh49MLm9+JcLahd6yrcaTy4pBc5ck8T67z5AZxbsMgkH0AdJWc3NYBAAA=
+9,gzip+base64,152,97,100,103,99,100,94,H4sIAAAAAAAC/3P2cfT0VQgz0g338Azxc41UcM5PSa1QOLRdobgksTKxPDE7VaHMSCEzJTWxWCExL0UhPCOzJC+1UqE8MScbIpKUWJRdrAOkilNTFPLzFEoyUhVCDMwVMoCS+WlpegAPxsYtYwAAAA==
+10,gzip+base64,988,694,729,756,709,726,680,H4sIAAAAAAAC/31US27bMBC9yqwKG4nl/lbuB3AUJ3WbH2IlQVfGiBxLbGRSICknvkA33fUiXXbfo+QkHVKK0qRFV6LmkcP33gxn7+g0/TTbh+z5axAVNpJGwkiCXz8hfHcsOUIrSpBG0y4I1Np4qBtXTiA1dtO4UUHajyuDUulidEO5U54g7FIafKkcOFGSbCqS4Mg5ZTRYqg2HTU0JnKHn9DXaa97AWIE5jdZ4e8vpILeoGdWqKP3YP389Mrkju8FcVcpvYVCHw+T+hkZPCCVx5y4UygOuQfk3kKNTAtI5uCYwrtE5ZlAZgVW1HSZwyEQmMHgx7IxJUIGmGxAlerj7+h3QXUMaIfAGUErYO80+PBIwfqQGtfyvaZzFl/SHXz5cMbAkLCHjzJ1xS0xu8HLId5tGriq0TFOiKxPRBxJh1pGjU4WGpoaVJYqBqcZq65Vw8AyOTOFi8IryP4C4jdUgRFbhtzTOa1wTN0WgnwT6EeAabuHjApxWdU3Mz1yTjsglWUFVXD7VGWIL8p5j7W0zvVHW6HXIeolWYV5Ri6QHy6vZ3nJ6Mj36nM3TxTI7/TQ7SWAR/cKChbHS6FqgF9MPjlFj0f4M/51lMc9my2x6mMBUCNPwtfP91kSWum4ZYocwqwbuvv1oMwW92J+5zz5N09OLk2w5308gCxZM4HgLZ9asVNX5fjZvkU5XW9GstyttnO9qdkZ2reJDcZOe37hfPRRqDOeEsufQq+O77n0KdXzokyeF5n4b11ZtUGwhp5XhDa4tS3Q0JxT8IDdoud9eDeHQ4oqdnUDRLvom68TEHrv3ZqANTwsr2wI4j+I6DITZRWej1iR8kNi3W3xbfTyGj8nbQHSmZW1U13IX50fwtrHVe9jj0UQW3sHh+fSA5S+PZ9l53yQw6FqQ9GYXeJBIpvvq5U54wNa1vNS6NjbMs7xSYvxogoxF91I7sV+c0ezn1WISh5smkiST30V8HRdABQAA
+11,gzip+base64,148,93,97,99,97,96,90,H4sIAAAAAAAC/3uxbp1CXmZ6RolCcUZmWomCgZGVgcGjhskGFkBawdk1REfBPTEpVSGxOCc1tUBPIT8vVSEtMydVwRbMLEkszoYy88vzUov0FIpSE1MUnIIcPf30clOASouKS/QAdodrE2UAAAA=
+12,gzip+base64,88,54,54,57,56,54,53,H4sIAAAAAAAC/3s+f6lCSWJxdrEVhNIPcnV08XXVy01ROLRdoaAovyQ/OT/HSsEpyNHTTy83BQCLIB+7MAAAAA==
+13,gzip+base64,216,144,148,150,146,148,143,H4sIAAAAAAAC/y3KMQ6CQBSE4atMYgOFCCYStEVbMWphu4GnuxF5m30rttp4AE9g48Us9BqSSDPFP9/3eUNezBe7GbbxGBU3yhtuBIMkm4y6SRF8rq8Q7/ujEym0cs4QHFnu2xTFBtZxSSJoDV3I/Z8kRsmuPQuUtT3OsDQH7feqrlGRHD1bBCK6l0NHJ/YURuCGsFqDVKmjH8UiB5+lAAAA
+14,gzip+base64,232,154,162,163,159,162,152,H4sIAAAAAAAC/yWMPQrCMABGr/KBSwuijbZEukl1E1z0AG0SbKAmJT+UOulNXDyDu4fRaxjN8uB7D77P/YZqtz5utqj2AQnrtOdTWNYK7jvB0xKHjMC2tREcjamlQvK+PlK8nqEsYQXzRroRE0KLKHNYVzsbRwGmvXG/vJoH0KgphlY6JUb4xivn/5bkYEYPF9nHucBZGyXVCUb0OpxktMyL2Rezo8XgtQAAAA==
+15,gzip+base64,136,91,93,93,94,93,89,H4sIAAAAAAAC/3u+oFHBPcjfW0FbwdnDMcQ9IETB3R/E8Q/1c/b0sVIIMTRUeNQwRaEotSwztVwhtSy1qFLBxd/PVSEgSEchPy9VIcg1zNM1XCEnE8hOTUzO0AMApKVpo1QAAAA=
+16,gzip+base64,164,109,117,118,111,116,105,H4sIAAAAAAAC/3s+baJCSXm+QnFqYkmxQn4eEKUqlCQWZys8apuk4Ozj6OmrkJZZVFxirZAI5RZn5qTmlSjYGSlkKOQmViokgTRkpwK1lqUW6Snk5Stkp1YW64AYibn5pXklEHZaflFyqm5BaXGGHgBM/hV3dQAAAA==
+17,gzip+base64,144,94,100,102,101,100,94,H4sIAAAAAAAC/3s2rV2hIL+4RMHZx9HTV0FfwcXfzxVIOfn4O3u7uiiU5Csk5xeVlRbrJhUlZubpGpobWSpopCXm5CQlJmdbKYBF9TPzkvIrdBSKU1MVnIIcPf30clM09QDIGyTKWwAAAA==
+18,gzip+base64,76,49,51,51,50,51,46,H4sIAAAAAAAC/3uxbp2CcYaOgntiUqpCYnlipZ5CXn5SfkqlQnFqXkqxQmVqiR4ArSK+7iQAAAA=
+19,gzip+base64,324,219,226,233,225,226,221,H4sIAAAAAAAC/x2PQU7DMBBFr/LVVRAlcVCbqhFdlSzYgARcwHGmsYVrR/Yk0NOw4mxcg6Gb0Wje09ef3+8fGEvmI0PV7XbfwsS0zLkcKXDV4BYVW2rM3BMO2KgNimMc6AsDTT5eXBix1Ajx86ZEn7QLYtVgygzvAqFYWbcSlpkoCXt777pXMWLwF7lOifTwH4w4UchrKGSrE8mmvYfgO6/nYOw1Mrc4Oc+UaMDTM44vjx2Ks55ETsa6hZBiH3ktP4RhNhwT3BhiIrA7Ex5Q7/bbnWrulZJKJs6Br0XAhwWVzAx9kniw1Vz+AdyuZ90bAQAA
+20,gzip+base64,368,254,262,272,255,261,257,H4sIAAAAAAAC/yWPMVLDMBBFr/LHDTCTiIGCIl0qOphJQ722lmgnimS0KxtfgANwASouRsM1kEO9b/7b9/v1jb5KNKikgbHkWjBGSjtoyMUQJZ0w5DJVdUdOdvuA60fq+UpRKJ22d5A0ifGNA5UiE0UMVDwCKbqRVCGGnDr8fHziJZDpfhy3r1K0KQOzYRYLyHNC2a4yB5szlBvZ5MdgqOM/U7iN55GTOtwnj0lUbIdu5jjkM6On4bTB86PD0wVjDwsl12NYs1wHz+e2bLS05ZYQYyOoDQXxrO3J1n9xeDICv4taMzUSpab1jkNtX19CuN+r8rmPi4PPiUxy0h0OPOVY1+C4bPBWhc39AT3TnJljAQAA
+21,gzip+base64,240,165,171,176,170,171,158,H4sIAAAAAAAC/03MTQrCMBAF4Ku8ZQsl4l+FgmvPEZNpDY0TSaatuYfX8FxewxRcuBvefO993i9c9JVQWer15CXVHbbgIEjE1vGATKKwKxGMi8ZTuZYG2nvILRJB90IR3s2ksEcMQbpfX9Yuqkh3xxaBzT+uFQ7FkE0rVzgihylC6CkJSXRuCuMRZ5gQ5ympgVg2rUILvaxfLhKLnqks+6xwQhrdo2wxqS/rzBwS1wAAAA==
+22,gzip+base64,384,257,268,274,263,268,259,H4sIAAAAAAAC/y1QS07DMBC9yltS0URtqIQoS5C6QAiExAHcZBoPcezI46TNkg0H4ASsOAPnYVNxCxy3G8uaed85fr1j8/L0sIaQrWBd0GzrHBdqhk7VBAlsDFaLFX4/PuEswXB8ds7jzlV0mEdO4kYaVDVwSZG9nSHoCWWM22d9dyJt1JbQCwn2mizEtTQJeuoMk6zRqgOKBJU5yNaGRc+hWTC4qJus9NjFz4Rcglr3xtGtnKHUVDYYXe9xhUCHIFC1YishBTE8EJT3PChzyuJsSWmVWkaLYrG4jTLK1tPSjOAdOJwnVT5hber/9/N9jFe7f318xmWaBJUKNggOpfNDL9nWR/NseV3c5FPqhkZJ8a1qSfJ/EIOlnXYBAAA=
+23,gzip+base64,76,47,49,49,50,49,45,H4sIAAAAAAAC/3s+baJCcWpeSmZeukJSalp+UapCTmZZqoKtQkpqYgqQnZddrAcAdvq+dSUAAAA=
+24,gzip+base64,104,70,72,74,71,72,68,H4sIAAAAAAAC/3s2rV0hJT8vVSExrSS1SKEkI7FEAcRNKc0t0FPIS60oUSjKL81LUbBVSFRQ0lNSSCvKz1VwT0xKBQDha6coOgAAAA==
+25,gzip+base64,144,91,93,93,93,93,84,H4sIAAAAAAAC/3P2cfT0VQgxMFRIzkksTUnVTc5PSVU4tF2hOCOxKDVFIakoMTNPocxIQSMxPTWvpFhfRyEpP7EoRUchJbO4ILEkOUNTIT9PIS8zPaNEv8TAUBeiTxesDwDojclgXQAAAA==
+26,gzip+base64,124,83,83,86,84,83,84,H4sIAAAAAAAC/x3LQQqAMAxE0asMuNGlHsUbRDvFoo0lBvH4hu4G3vyVLkXhB8GviSYmJJPsiA3j47ex80sruQRv1P2oYme/RBVQqY52iWIc5mX6ARNhVFpWAAAA
+27,gzip+base64,104,66,69,69,67,69,64,H4sIAAAAAAAC/wsxMFfISMxLyU9Ls1IoLkmsTCxPzE5VCE0qzSspVShILEnOUNDIy1coKC3OUEhMTk4tLlYoyUeo1AQARtQ7uEEAAAA=
+28,gzip+base64,120,78,82,87,78,82,81,H4sIAAAAAAAC/w3KwQmAMAwF0FX+UQ+C4M05XCA2qSlIUkzE9e318Y51g5Kx17rjduJm1/LJGS0FnbKoBKaQiOY2JsMc/Q0FlTIUqfLI/AMMo/JnRwAAAA==
+29,gzip+base64,112,77,78,79,81,78,77,H4sIAAAAAAAC/x3L0QmAMAyE4VVuJjeI5kqDNpYYxPENfTv47t+YYo7sBL8prlRoSEvURvDJO7j4ZViz4p1+9CFxrktVBYOemJf4D/snM7hQAAAA
+30,gzip+base64,168,114,115,117,119,115,113,H4sIAAAAAAAC/0WMMQpCMRBErzKlQhCxFKw8gmC/bAYT1CRk93/4t3fRwm7m8WaGDE6sx8PpDC+EyaLEzopMZuSqXnuTWWkJI9APXLS/o5lFTrjdr3jJxhlOkZZj/ORfXwntubbHPsEoDo1zUf/65rLBl8b8AafNKmuKAAAA
+31,gzip+base64,116,77,78,78,78,77,72,H4sIAAAAAAAC/ytJLM4utlJITE/NK1EoTs1JTS7JzM9TKMgsSM3JzEtV0HANU3jUNkmhILWoOD8vUSE3sSQ5AyJSlJ+UCmblpCYW5WkCAOZaQjhKAAAA
+32,gzip+base64,136,89,95,95,90,95,81,H4sIAAAAAAAC/ytJLM4utlIIMbRQKC5NTk4tLlZITkzOSNUBClkqFOQkVqYX5ZfmpQD5RgYKBalFxfl5iQouTiB5M4WMyqSizBT9tPyi3MQShcLS1OKSzPy8YgDknykuVQAAAA==
+33,gzip+base64,120,78,86,86,82,85,75,H4sIAAAAAAAC/0vKTyxKsVJw8fdzVSjPzCtWSFQoTsxN1c3NzCstSVUoyUwFCpdkKDj5+Dt7u7pYKxSlphWlFmcoBIc4hoQGK2goGxpqAgCBdtCIRQAAAA==
+34,gzip+base64,112,76,84,84,80,83,72,H4sIAAAAAAAC/0vKTyxKsVJw8fdzVSjPzCtWSFQoTsxN1c3NzCstSVUoyUwFCpdkKDj5+Dt7u7pYKxSlphWlFmcoBIc4hoQGAwBvZ1d7PwAAAA==
+35,gzip+base64,92,58,58,58,59,58,54,H4sIAAAAAAAC/0sqSszMU8jMS8qvsFJw8fdzVQgxMFRIzkksTUnVTc5PSbVWSMpPLEpRKEpNK0otzgAAcnNrHzAAAAA=
+36,gzip+base64,132,80,84,84,85,84,79,H4sIAAAAAAAC/wsxMLRSKM5ILEpNUUgqSszMUygzUnjUMEWhODWxRCE7Mzk7Py2tWEehJLE4WyEpP7EoRUchrSg1VTc5vzQvOTNHISWzuCCxJDlDQUPZ0EATAIuHKXBPAAAA
+37,gzip+base64,96,62,65,65,66,65,59,H4sIAAAAAAAC/ytJLM4utlIIMTRTKEotTk0sSs5QKEhMztYBCpkrlGSkFmcWA2UK8otKFDRyUxS0FQJc3DQBU8/8sTYAAAA=
+38,gzip+base64,104,65,68,69,70,68,63,H4sIAAAAAAAC/0tMT80rKbZSyM9LVcjOTM7OT0tTKEgtUihOTSyxVghydXTxdVUozkgsSk1RSCpKzMwDyiSXZObnAQC8azI7OQAAAA==
+39,gzip+base64,116,81,85,86,84,85,80,H4sIAAAAAAAC/w3EMQ6AMAgF0Kv8A3Rzc3XyGJQ2KYlCA9TE2+sbHnGKaeyoRt4giur0f4u7eUGTmJQ80J/uLzaMguOELw2wLWW5kD0yPrUF0z9JAAAA
+40,gzip+base64,124,78,85,86,82,85,76,H4sIAAAAAAAC/yXKsRWAIAwFwFV+qYUOoKWTYIgSUeAlkfktvPqovoXkXhDFWnBK83MZTulsOJR5oj/Ag2WDV3iSkodxRYgRGyvvGgxNa5fI+gFOY/ReUAAAAA==
+41,gzip+base64,116,75,82,83,80,82,76,H4sIAAAAAAAC/wXB0Q2AIAwFwFXeAAb//XMGcAAKGKpAE1ri+t4lWSNxO0ASZ3b9UdDilhUW9dXdhzNc3vWMe0qH1QKakceGj63Cipr+V+iaskQAAAA=
+42,gzip+base64,100,63,63,64,63,63,59,H4sIAAAAAAAC/ytILEgtslIoM1BIKUpMK1FQj8osUMjPS07VUSjNqwKygdLF+XmJOTmV6graCiGGJgqlBSmJJakA9orOzzkAAAA=
+43,gzip+base64,72,48,48,49,50,48,47,H4sIAAAAAAAC/0sqSszMU8jMS8qvsFJw9nH09FUIMTBUSM5JLE1J1U3OT0kFANbWrXsiAAAA
+44,gzip+base64,112,76,77,78,76,77,71,H4sIAAAAAAAC/wXBsQ2AMAwEwFVeooGCAehZxDiPEoHsyDjK+tydIXciK6HhE+qF6NIZmC0rBMEeXoayIP2h7erDEpd8fJsR63JsP/vXyMtFAAAA
+45,gzip+base64,104,66,71,71,71,70,64,H4sIAAAAAAAC/wXBgQ2AMAgEwFV+AbdwEYQ3bTRAkKbre3eW3I0ehFZsaBiRkizs2QOCYlbYUho6Hvqhsbxxycd3On/tVjIxQAAAAA==
+46,gzip+base64,112,68,69,70,69,69,63,H4sIAAAAAAAC/ytJLM4utlIoSCxILVJIK0rMzcxLV3jUMEWhOCOxKDVFIakoMTNPR6Eqs0AhPy85VUehNA/EBqouzs9LzMmpBACWJNYQQQAAAA==
+47,gzip+base64,120,78,80,82,77,80,75,H4sIAAAAAAAC/w3JsQ2AMAwEwFV+gCARiYo5WMAiX1gBEtkOMD5ceyFefcWWF0iRHnoTnTY5JVBUDu7hCdZG0BLyDL7/68krHE+zyoI24gMPbhRaSAAAAA==
+48,gzip+base64,76,42,45,46,46,45,43,H4sIAAAAAAAC/ytJLM4utlIIMTRRKEgsSC3STS9KTElVSErNS87ITSzKVsjJLC4BAAgjjDolAAAA
+49,gzip+base64,80,50,51,51,50,51,47,H4sIAAAAAAAC/ytJLM4utlIIMTBSKMlXcM5PSa3QUQgxNFYoT8wsKVZIyy9ScE9MSgUAqSHDMicAAAA=
+50,gzip+base64,112,72,76,79,75,76,74,H4sIAAAAAAAC/xXD0QmAMAwFwFXevxu4gK6RlNQGS4rtK+r24sFpF48V4UchBs06FmzOfSo8tD3IUqtKOnEXCwTzi+Ic+F+zUT5MykrlQwAAAA==
+51,gzip+base64,100,66,69,69,69,69,64,H4sIAAAAAAAC/y3KsQ3AIAwEwFV+JjaIxFtYQjh6TFg/FFTXXKGJsyEbYbEEcVSKFa/CvPPIz7kntud9Pp5+diT1A4DA2TZAAAAA
+52,gzip+base64,128,84,90,91,87,90,81,H4sIAAAAAAAC/w3K0Q2AIAwFwFXeAJAIHya6DWAVgrYEOoBDOKGT6H2fhlHHCi5HVoxcdoWf/Gyds37Bez8QJlwbGnXonw1iD4XRuqgkOQ1UKjEiccofHwKhqk4AAAA=
+53,gzip+base64,96,58,63,64,62,63,58,H4sIAAAAAAAC/wtKLUnMzFMoyUhVcMssSy0qUkguSk3JLFHIz0tOVUhKzckvB0sWlxYU5BeVKKTl55ekFgEABzXDazYAAAA=
+54,gzip+base64,108,71,75,75,72,75,67,H4sIAAAAAAAC/w3KsQ2AMAwEwFV+G+gyQ7BfJCDZkW0Ktoerry0aahAr/KIUzIuJboqgKQMyKHfCDdus/TmgM/7o8WL1k/kBy1ZjBUIAAAA=
+55,gzip+base64,100,59,62,63,64,62,59,H4sIAAAAAAAC/wXBQQrAIAwEwK/sZ3rtofYDRVYS0ESSQL/vzMMRTMEOHzqJ7EFailfi1xKUEPfVXujak4tWX6nbAd9Tni04AAAA
+56,gzip+base64,108,74,77,79,76,76,76,H4sIAAAAAAAC/wXBwQ2AIBAEwFa2GX/GjzaA3EY2ymHgIu07s8pvRCG2ZT+g+j6s9Eih5pCj8xMnkhuMI3edhGJgpsjF2jV+oLu+60EAAAA=
+57,gzip+base64,108,74,78,80,76,78,75,H4sIAAAAAAAC/xXKwQ2AQAgEwFa2Fx/aBqdc3MSDC4K2b5z3LDKzQpGnYmVu1TDDOy8FDd0r8FDf6ZEQO/43FLuPRpOk2/0By03Q4kIAAAA=
+58,gzip+base64,116,75,77,79,77,77,75,H4sIAAAAAAAC/xXJ0Q2AIAwFwFXeAk7hh3GMCo+IKdSUYuL2xvu9vYdbnonY5PBKhfSMOInV/JkDt9vFFAPFrUEQ9Fa76DLiVf5dqvID8PDb50cAAAA=
+59,gzip+base64,64,41,41,41,41,41,38,H4sIAAAAAAAC/0sqSszMU9BWKC4oSk1MsVLISy1XSC1LzSspBgDqvDh8GgAAAA==
+60,gzip+base64,64,40,41,41,42,41,35,H4sIAAAAAAAC//PJzMtWcM4vKistVkjJz0ssyczPK1bQUDbXBABOgQHcGgAAAA==
+61,gzip+base64,76,47,48,48,51,48,47,H4sIAAAAAAAC/wstTlUISi3LzyktUUjMS1Fwzi8qKy1WSCvNS8nMS1fIyczLLgYAGJtqByQAAAA=
+62,gzip+base64,68,38,41,41,40,41,38,H4sIAAAAAAAC//PJzMtWKMlIVXDOLyorLVZIyc9LLMnMz1MoSExPBQBaP0kLHQAAAA==
+63,gzip+base64,100,63,68,68,68,67,61,H4sIAAAAAAAC/wXB0QmAMBAD0FWyivjvDlJPWizmSFPF7X1vyewfKofjwC6/1AUTroEypbiNlXrmwMbiNpDi2Xr8Qls1ETkAAAA=
+64,gzip+base64,68,45,48,48,47,48,45,H4sIAAAAAAAC/0ssLk4tKbZSKE4tKktVSCvKz1VIzi8qKy3WS0/NKwEAHINd2h4AAAA=
+65,gzip+base64,100,63,67,67,65,67,63,H4sIAAAAAAAC/x3JwQ2AMAwDwFU8DW9WAOGKSFUdmRTWB/G9W2fhmplyYWfXgzqJtFp0IkZZ2MaBJW7aH/zfpKJf9TOQ1DwAAAA=
+66,gzip+base64,80,50,53,53,54,53,48,H4sIAAAAAAAC/3PKzy9RKMlIVSgoyk/LzElVyMwryVdwzi8qKy1W8MtPLsksVtBQNtEEAJ0v9WQoAAAA
+67,gzip+base64,100,62,64,65,66,64,61,H4sIAAAAAAAC/wsoyk/LzEm1Usgvz1MoLkksKVYoyCxIzcnMS9VRcM4vKistVkhOLEop1lEoKMrPSk0uUXD3dCsGAK9umh83AAAA
+68,gzip+base64,56,36,36,36,36,36,33,H4sIAAAAAAAC/3NJLcjJr1QoyVdwzyzxKE1SKEhMTy0GAB8KPJ4WAAAA
+69,gzip+base64,68,38,38,38,39,38,38,H4sIAAAAAAAC/3NMSVFwyyxLLSpSyMgsSlXIyczLVijJVygoyk/LzEkFAJluWjsfAAAA
+70,gzip+base64,96,60,60,61,60,60,56,H4sIAAAAAAAC/3NMSVEoLsjPK84vUsjJzMsutlIISi3Lzykt0VEILinKLEjVUXAqrVTwTVVIVHDOT0tLTQUASVoggjMAAAA=
+71,gzip+base64,80,51,52,52,51,52,46,H4sIAAAAAAAC/3NMSVFwzi8qKy1WKE9NUkjKzy9RSMxLUXD0VEhNySzJzEtXSEnNzS8GANEVMpMoAAAA
+72,gzip+base64,108,72,74,76,72,74,71,H4sIAAAAAAAC/wXBsQ2AMAwEwFV+ALagoqOD9pW8cCRiIdvK/NydoVQs4fAsPsG54dJuLNA7bjSju97EcJQJ+YXYwWg2ln4b4vXYPwAAAA==
+73,gzip+base64,104,65,73,75,68,73,66,H4sIAAAAAAAC/wXBsQ2AMAwEwFV+JhpqEz8kInpLjlOwPXfHFlpoUUXHDNPC0BpOVCfOyJcJk4O6IxtBax1uY364tj+sH5JKNkxDAAAA
+74,gzip+base64,120,80,83,83,84,83,80,H4sIAAAAAAAC/x3K0Q2AMAgFwFUYyRWQoiVWaJ5U4/Y2/t3HLdDOUMqqJDFcrBF7mfYyJAP0WFbqiNuKgjZubWU5/lTHyU5XqsJ8n8kClu8HlzBzwFQAAAA=
+75,gzip+base64,92,58,61,61,61,61,57,H4sIAAAAAAAC/wXBiQkAIQwEwFa2JFuIspKAz5FEwe5vppw6LBSywPnlAy9XQrypXaKybydSiW4eiVBx/uwysKU1AAAA
+76,gzip+base64,92,55,58,58,57,58,53,H4sIAAAAAAAC//PNLCrKL1JIKkrMzFNIzEtRKM5ILEpVSC1LzSspBlFFlQppmWklqal5CrmZeaUlqcUA7lYlcDMAAAA=
+77,gzip+base64,68,40,42,42,43,42,36,H4sIAAAAAAAC/wvJSFUISCwqyi9RSMwrLk8tKrZSSAbyKxVKgDLJiTk5AJfPSPIiAAAA
+78,gzip+base64,76,45,46,46,47,46,44,H4sIAAAAAAAC//PMKynKTylNTlUIyUhVcC5NSlXIz1MoAbILivLTMnNSFTSUjTQB5ta7siYAAAA=
+79,gzip+base64,68,38,39,39,40,39,38,H4sIAAAAAAAC//PMKynKTylNTlUIyUhVcC5NSlXIz1MoAbILivLTMnNSAZWhiykhAAAA
+80,gzip+base64,80,48,50,52,49,50,48,H4sIAAAAAAAC/7NTcEtNLCktSlVwzi8qKy1W8MtPLsksVsjPUyjJSFUoKMpPy8xJBQDpj697JgAAAA==
+81,gzip+base64,72,45,47,47,48,47,42,H4sIAAAAAAAC/3NMSVEI9vTzVvAJ9XVUKMlXCMlIVfBITM5OLSpWcEqsBABlQUMyIAAAAA==
+82,gzip+base64,68,42,44,44,45,44,40,H4sIAAAAAAAC/wtKTStKLc5QcE9MSn3UMLNYwT2zxKM0SaGgKD8tMycVALkvC1UfAAAA
+83,gzip+base64,116,73,73,74,74,73,64,H4sIAAAAAAAC/wtJTSxOVSgtSM7PzcxLV3DOzy3IL81LUTg8HcguKistVijOzszJKVZIBArmpZYrJBWlJman5JfnKXjmFZckphcl5gIATmqxDEQAAAA=
+84,gzip+base64,88,53,56,56,55,56,51,H4sIAAAAAAAC/3PPLEtVcM4vKistVkjMA6LM3MSS1BSFkozU3FTdxPLEolSFgqL8tMycVIXcxKJsADLNrbMwAAAA
+85,gzip+base64,84,54,56,56,56,56,50,H4sIAAAAAAAC/3POSSzKTKtUSM7PzS3NyyypVEjMS1HIL0jNUyjOLy1KTlUoTk0uyczPKwYAw2ozmCoAAAA=
+86,gzip+base64,88,57,58,58,59,58,52,H4sIAAAAAAAC/3OtKMhJzMxTcM4vKistVnDPLFFITC7JLMssqVQozyzJUEhJLElNUcgrzU1KLSoGAHYhajUuAAAA
+87,gzip+base64,92,56,61,61,59,61,53,H4sIAAAAAAAC/wvOzC3IyUyrVCgoyk/LzElVCHJ1dPF1VUjMS1FITElRKM5NzMkBSWalJpco5OSn5xcDAOrmrj8zAAAA
+88,gzip+base64,84,52,55,55,54,55,50,H4sIAAAAAAAC/wvOyC9XKMlIVXDOLyorLVZISczMqVQozsgsUMjJT1fIzwNLFhTlp2XmpAIA9+TiDy0AAAA=
+89,gzip+base64,80,49,54,54,50,53,46,H4sIAAAAAAAC/wtKzc0vS1UoKEoty8wvLVYIyExJr1Qoys9JVUgrys8FSuSnZeakAgBZmxC8JwAAAA==
+90,gzip+base64,92,57,60,61,61,60,59,H4sIAAAAAAAC/wXBwQ3AMAgDwFU8UldIKZHoA0dgOn/vrhF4PNGcMocxVXGPgtlY+WCZ4nOc4uumxo5q/Q0aDn03AAAA
+91,gzip+base64,100,62,63,64,65,63,59,H4sIAAAAAAAC//MvSkktUiguSUzOVsjJT88vtlJwzkksTUnVUXDOT0mt0FFwL8rP1lEISy1KTs3RUQhKTcksBgCekgQ0NQAAAA==
+92,gzip+base64,96,59,61,61,59,61,55,H4sIAAAAAAAC/3PJLC7ISaxUSMssS1XIyczLTk1RKCjKTylNLlHITSzKLlbIzFMoyUgFCaZl5qQqFJckJmcDAKSGbIA2AAAA
+93,gzip+base64,104,69,72,76,73,72,71,H4sIAAAAAAAC/w3JwQ3AIAgF0FX+Kp6anjoDEYjEAgbdP+27vsYMz8g+Kl3wLIl2g4JxVU441dzQ/3CGWCFVrRu92HZkfzOIdVo+AAAA
+94,gzip+base64,112,70,75,75,74,75,65,H4sIAAAAAAAC/wsoLVFwzi8qKy1WSMxLUShKTS4qzSzJzEtXSCxRKMlIVUhOzStJLVLIT1NwT0wqykzNedQws1ihoCg/LTMnFQDPPIDGPgAAAA==
+95,gzip+base64,100,65,67,67,65,67,58,H4sIAAAAAAAC/3MuSk3JLFFwT0wqykzNedQws1ihODGnOFGhKL+0JDMvVSE/TyEgsaik0rkosTgjtUjB2MDAAAA1vmk1NQAAAA==
+0,zlib+base85,163,124,126,126,127,126,127,c-k$@!3qK)6h`4!`5(ZVrf3rpMAM>8Eyf<e^qQjMgja>$zJk{0;|#a!8FJM_M^z0i^lWH{ea-Ozb}Ey>BP*ZK)`-4+n|e|z+#z@!W@}lXC=T3>@+j})ax$Ps`Hg;y$tMAu>9?&(`v~LtrHXccvw;&hT~LS%e*mW7F3|
+1,zlib+base85,260,196,201,204,195,200,202,c-l>lJ#NBK5QMKXB`F|D3zZ=ji9jTRG^x<~y$xPr{H%TJzYB1H95E*e28wj^X*8N|zJ6b<(ieO_J;N1Ldmg*sd5Tb(gp!IW$a_R~%7#U{P3PNWw@*Ia_N(*@qi<!#k$aF`_M!F@$I6*foRB=A5yDdJwa)N+{=tDV9-pY|q&z(ShikiIvrCS57#<_2^k_(hvVw0-;s&!@-f#=$DnzlM{ategFR>zXIjB%3-=htBjA+GjSkB;1;&6qlex;!i&l>*#ZlYt1
+2,zlib+base85,97,70,71,74,72,71,76,c-nLJarE?62r)2LNX|(tO-a>F&QD2IIJ8|s+0finp(r&eu{c#hTOltqJ)=aw#K2fLBQ-H4wWt^<7VPRA8sr%gsh67q01NOI6#
+3,zlib+base85,87,66,65,67,67,65,70,c-nLJarE?62r)2KNX|(tO-a>F&QD2I&`8e7FHO-@IJ8|MIlr{1L_yim+(I8nm@8;26qh7cCYC2=rvgO{0Ezh%u>
+4,zlib+base85,437,323,331,333,332,331,313,c-noD!Ait15Qbmn2QMye+Z7dMML}0lP*lXbOp~z<n`TOr?CRS)tseBCmzD{Wf4=#0dH=Y&yS~E9;s`-7a4#TZIL0MX>mrPoY!UUqNr0gM3I0PH$+T#w=AxtbcNd!KXK@O$_H{~2A|4t<b>xudh=P?2n;eTq>&gpRy-;kqjxI5FclM7@pr7LzDA?a4VxkY)(t2uJXv4tBVPc`$bBPC0=+G$M#_^UdWI)G5!?wh|+b~SaX1#=&2+E1TNFEZ-aJV?s-Ox$xybf?rtpvvY!K}oMLM$OY2bIE;tf)ygdmWJ|uHn>;r);?-r-_zPoP(`P<NsMb=yEbRj$^HE{&leT=hp7+=fzQL=k#SlGgkub^L_$cO(?i=={DE6==*W8)KXF(%@U1EZLUirT}6E#t1t5EJAsnEbgUwKHt98y+Do(fm>bk<G2~Ew0s;BOCI
+5,zlib+base85,82,60,61,63,63,61,63,c-nLJarE?62r)2MNX|(tO-a>F&QD2IIJ8|MJR`FtFSSyk%t#?WPa!m^G_RyoL8G`Nu`;ndF*{Wg04YZk+y
+6,zlib+base85,124,92,92,94,93,92,92,c-mFUyA6OK5CG6st~Ue<7BEyM+PMIq3tU3D1Wt{U**lrFuYPWwmkoAfAy$7RRFM<H`v8Z5{q%t<$qgL``W_2R&?pztVyyZXZs53|$50uY=*m7(%j&`~Nbm!eLnav
+7,zlib+base85,438,334,342,353,344,342,342,c-noDK~Ebo5QYEBleh$t>=vP_QiOV7O96qD6$xs4oY<4B!E3KPUPAiExbw>xhZ8;YI`;S8n>QDCi{|$72UcIs@b-!jF^tlIjA0Svh$g1zQD$2Xx%QE)3)|U_*Wxn61?0{N#B^*&&laMTivg1u{2p6c^Q@<r7llA$?qYI(*&bK;71I-J3=9eunI$XiqapA2a~z$1`-;SC5}i)Y@XX1uuO3B}O$;0FOqMB{Wvjn587C_I$%g_K-cwIdt+>;%LUm$8Lv1?B$5V7nmXn~p$K-msTGk;-aGOp2`{$x=IrZ+agv{EgPJ1N|I0}wp1@C&7r&wM#5BE2#KUHrlw3M|5(G)Zcy1cG5$Q<Wm^509fS6arrR7MEAgYh(4uE>4Jl02a~j7sTbEiM+T>rV~VpX=1#{&SnDUWP*np136b=T5o!ZBp#@LETG)>K)-<x9k
+8,zlib+base85,378,286,292,298,293,292,291,c-noC%}&BV6op^qB;7zLEpdag6KK#VVhldO?aXbb>2!v4W&%8!d!NiHx=<5c-rsZ1w|v~K9*Q;gvpIyOAbBdRWW2xOwG74wlq6a<64Dx;cy^v8Mm>{;wsm7<ip|q*Tc9GXhusvbdvxUc=9I!I)><eQ?HFb7@Tzg>gMlIkV{r&hfrMb^;4Nw@dD_wG)R;PVp3ZcnmNPt)7i#fy{JlWglMxE0sg=+DY(5Pa^C>*J*5!(fv{jYIl+%~ucD*gKPG;D|7Yj571jEO#{24V6iabb4EO+}m^n9@HAMwc_z7bX9v52rde@1tag$z0(9E`;t_l%M4Q8!Vr8yYwaVdK*ao8O6WwxM^dt8t|A;*ebB$vjW4^W+9`Zo?pueE{9@qRj
+9,zlib+base85,125,95,100,102,99,99,97,c-nLJarE?62s6?R_wWqybB$DR&QD3LP&l+*p|~WmGO;`{J5`~~NFg&NHL+MBF)u|SJR`FtFSSykJTWI5B9fF?lwGU?q>58h6!P;FN-|OvLJZ6mGJul#X=!=@gP|d_
+10,zlib+base85,912,685,700,722,698,698,696,c-nnbOK#gR5WUK*3LA;#{#Nb>a1<wXn;&8&L086z97}9uQXnZOzCbtK^&(w%-=pLt9a4(Yq(xVv=8?nq-VA5&=rsK_+lTD=YY-JSl19Qvf?q!&e0MB4LMuv;M$;|`)Y^Ec8&^&sHFnduQ9;^|D}z$$Vst~fQ=TB~QW|`z95_*uY$}rA$T?*+SgH+&O-%`$q3859+H2mxSb;f>)_8l%=^(eL8P%#N{n$T$Ju<l?yTM#l%5Py%hr{IlhDJ{aC2{926v_jxLHRe3qf-LXIk+Y;uF*MWP#J+$wH+pK$V4VEcromZNl<~N8xSRWxcmAY&|O0sA@BxJO4vKiK0FdIexwGq{I6-8#h3JlUp`zhup}%Y<IJ6LOH6L?a>#d^My@KfOjDvO6VV3}Vb+nOQ-y}6hLt6XfvLu7>y>cu4313UV(^OcKY+N6)gVMx;kPu-Yg`jIMWCMq`Vrt7ZsFqsoK|&B%+Fktj>sihK~-En)fr+7@}6VuZ8N=5*64M}dWlwHUQvsr2g|G3-g0^}J^Gx@)5S77{WLpCU=jVof`zft=vtr`(+`eOW6}N$|D9zq&t}VPdYHge2-EPj^ZnLDmbz{kVuvuR2JXK7Xfp-9*q^!2K26ipi<4|Q-%lV57EIuH3uo4>RMq)@HgAzmS6k7nw<~R&?`n2NcCF$=ag(0kxL-XKY7FOuvggpN<Gb#C3Uz$wlP87dejC?TZBT3>r<LIit}RP+G$$1NAU9~a-(C&j(Bg`noj}np`X=kd#2&l%W}ppE3oF|KIFI5w420Q5XQS36e300;TYOu6Jcf_S+dy=tWo=Z~au?@E@V2qld)VXAL>At`;raA{<u8wC*?He2Fz8y4^kx@$kVvNc>g7&&z}B_A)Vek{%(J{wV*F@=j79fSJF#D!(d_5dViJd&CXytR-_?ugng
+11,zlib+base85,123,95,95,96,98,95,97,c-nihZk<A2W_m`6LUBfBT8V;zk(GhLqlU=_7C>6T*)>E*!96i4RUxrBCpEP|Pa!`qRUs`iCsn}~%q&SP&W1Ac%kxr;^c0Fx6H^qNf*d{l^m0>xN{fn1^Z@*%A@~
+12,zlib+base85,65,53,55,55,54,55,51,c-nhDf2l%AVsUn{6@=0ca&>g^b=AvFQ8=_+p`a+gBtJPn$4bE|$kEeJFE<4M&zKRu
+13,zlib+base85,188,128,136,143,134,135,135,c-k$>F%E)26olccOkx9t2qqG=MO!gyVY`8+yAgSteJi%wcmPje<HaoW8j?se#XsNoc|%^z7rPm@@fa01${TJ3gCv`bx=9gyuCEa9`=b*nv~tc699iz$6vYPCaY-U*4PD6npCm@fu00EswLQ+TGzabXs;*Iy96ehEBD$ADM<@0aM&O39T7y)nqaU*iIvx
+14,zlib+base85,200,151,153,159,153,153,162,c-ke5Jqp4w07kF!flCXbjkZL(Np%xk^Z;!VY@jA3Ka@J@O<X*KyNA(h7|rtFdk?<P{f26{K5n+C_5lg&wC7V;)(Y-B!P63ljKH?F5gd)Fr9$$)K2p4%p)6qq^G3Q66GDq9b68h98%F`Ay>Y+1ng`IRDTY=$B}VwhE9d`~<X}b*7um<Tz*!q5)d@!QI-F#*%!}C<?yEh$
+15,zlib+base85,112,78,85,87,84,84,79,c-niupi#j+$lqH*Tfy1GF~mI}M8Vx3#PJXHbN2MHQV20LRCv@dMWHCQEHkxSA+;>Es8Yej-_KPcAV^0cKQC1w$TiH<HC!Pl6Ua_YOwP~)09fxDQU
+16,zlib+base85,137,109,113,114,114,113,108,c-nhDZK6U+dA>q%YGO&TLVg|)r7Dyp7H2CwYMZ3s?BnR^tB{siR9s@MkO<`#XXd2ll_=O5DP$<*CRQpWfiz^N0=1T<7U?PE<tt>TRu=1k7>T+0rFkU~c3OT>a;k1YX>o=g0I>}z69
+17,zlib+base85,118,91,91,91,92,91,91,c-nh5tzDrYzqmxf*~ih-S3zIF#ox~rNICiVJA1pjD3s(YB<B~El@{wJ6(wfo=^C0FSt@9xCFbNLB_?NEDS$=wGxL)2D|8f!Q&Sb3f*d{l^m0=)^#DlM9R2
+18,zlib+base85,55,42,42,42,44,42,40,c-nihZk>X0hK_=JVp6I?VtHbvo<d%JQhrLMLUC$dO0hy^YKa~I{yq&u
+19,zlib+base85,289,214,217,225,219,215,220,c-kG0K~BRk5Jj)@)m0EBaZsD85nYum*nk9Fz;ULrg=<IlB+%2a;%r=lp_|cY-qY8g-|rt7OXed()$MlQ!o;-9xg05Q)!-HtTWZYQ6Asv@4T@tN=nDf)K3-fHvD66h^QJ_fv<qU@V9E^d0-;!0w-T0_C<%Le@48npV(=HaPKosJAB;Fr$ZIHMs}sqly@%jCujgRwH8Qt2InR`6z|%91FOMCHvz|mw#=3=&Vjp=eKZId69249aVj{3R6CP0S_S>Cm?v;{CCeDGcMZkvzmCOu%l6bJyT>b&BXj@A
+20,zlib+base85,330,256,266,269,257,266,256,c-ke8F;c@Y5Jj)@#|<!(h=GD4T`D@5NkhH1mS`u6WV9<AUw{K}0V*y=!!?jYy>I^8_xtsYzDhKxq=B*IS};aRJ7~zo5G9>3<T6!tM^1M8fa^!<`AShJowj$7G>P$z1C=5ZMGRCt0x7zYR3V0(I{bWm;w6yjejK;2QnV=pvtbqs$a6y3t}+LkGn5<I<i}vB<3Cfljpvb*I@~9ZNmOiyZss`TGoz>Bw88VE!_x(04+|yNV_36X2hZoWY_zoHmJnkjs0{`2tnJCxe{py+0>6t|Gc^*WruB|PZC_tPxZkVtxsQv3&xuTO(j5*w<yhC?xNPuNh0Xl|&&Yp`
+21,zlib+base85,208,149,151,154,157,151,156,c-l?OO$x#=5C!0?yk!d|;$MY=YtIprX$_4NNv5s2hu832Uc(ezxEtPl?|t4cT=bPtS?cxVCDk3a;2=oE*71N$qOdCwjElxoxt0dnd&n&kLH9xt-p!=2M+`x_UtiWPsz`Uo7J<z_t`!c&kWDLBI3kBBLg*<8Npx-s;}K_=5a%hWfmk-JLJPgDUoH}ho~bPRtZ+ga-J@(VsV`5-Nk9
+22,zlib+base85,344,254,259,264,260,259,264,c-k#cOHRWu5WUJ<Qqe?hsDvm>kh(w!gv0^dWEu}~?8xJ!&5{iV-~_BV1Lt8=aSI%`8_Sw`-#LE0WApO#u!fMWU|rB`>l_zqhECN432Y2jixqx9KH)6EaC~;o<IYudm`6_HMjBK#a7mH9ogwH6WsKWreRm>l)Rxc-3HF*S#I-aDdg=_5tkJ3iiUgH8$kv8M&!Jf`xTu?~^w`DEgj|AJ_r}q!oT1cIHW*#+afLvKAW*epD<K6jJP?%kJScO@;%rH2m0CuNVzIc5GRoG|(v098IGiU{K4ER@|M&BKj90sVeSF4cngo>!HV6)-^FuG$)<^Sfd0pJ(Q|g9BN%5^}N%DUcNP)2
+23,zlib+base85,55,39,41,44,41,41,44,c-nhDZK6VPYF<iaUb;e3YFd6#szOd?S*n7qLP~043Xq+bU91NH9U~3&
+24,zlib+base85,80,59,59,60,60,59,60,c-nh5tz97{KQC1wF|8!ENTDPnu|xsHO)1SS&{N1utte3_$}i1JQLt4=R8Z1WQb;Sx&sA_wOiBd+f&>&T
+25,zlib+base85,118,83,86,87,91,86,85,c-nLJarE?62r)2JNX|(tO-a>F&QD2IIJ8}%I3uwrHANw*C^0inq0C4@BQZTSucTOCM<FRcu_#4HAtkf8Ah9GlLsKC?Pa!WeJ)=aw#K2G&qE8pB4*<QJAK(
+26,zlib+base85,102,81,86,87,84,86,81,c-kGyK?;B{3`EhZ47kyy9>p6(JH?`nB?j^MhVBO5{FN?6;RnI5i6$l_lkA8M<Kwrn^Ghqa1aH*+sA6ZoL={k}j&_M+9Oh;E0cfWl<^
+27,zlib+base85,82,61,63,64,61,63,62,c-jjwFjvS(%uC5nOS4iaE=jCREKkf%RR~Qg%_}KYC`c?x&QQ?E%U38UEzVF#OioTME><YXN2t^U0Q6cHRs
+28,zlib+base85,95,74,75,77,75,75,76,c-jrh!3lsc3<c0t{!tHt;LSN)AU3HfNK#D1_3icXj&*~QvDdoecH(B&^2r%31)Z{}1g4OP<~An79Q_Ril`<5m^2q!HiLn`X
+29,zlib+base85,90,63,66,69,66,66,65,c-kGy(FuSs420oTZYDQ~=1PM$mKenG4ShTK?%$YVj_d@#DXvs#NK4d4@X0&4_+?nL;+=l<A#tutRRx2dn3wnuvC19q
+30,zlib+base85,143,106,108,111,108,107,108,c-lpbF$zL45Jaysr9u#~6s$agV83hz6VxPR_kZ}echSOb=J95R3{I@a!|4n!gvp}B&WcQC<f>kKlUZpABhU|Aw7;X7MNYWguXxGE8BURwWBlY_UkUBGw#PofC=QKtQUChpvcZ?e`~hf@G3@
+31,zlib+base85,94,77,76,76,78,76,76,c-kvTEY2>rQb<fs%_~tTPR&V8F3HT#Qz*zRNX^O2OI6Tt4O4j3Hc6o%wWv5hFHs>ku_QSIB2tu}lnQ3$q$U>SX#xN#ejN1
+32,zlib+base85,110,86,88,90,84,88,87,c-kvTEY2>rQV21$P$(`<PEIW@R!B}v&Pde(3Rx-?<Rn(67v-1cr2zRx1_}kKMaB7fi3%=GAbB%|jLM{<%oP2!{G!~%5{1Ij)Z&uN{JdfSz|b8A
+33,zlib+base85,95,66,70,71,69,70,70,c-l+KPb^BYQgHG2b5$tM%qvz%R47i&P1ViK%quNPRVc|!1qzpBC^-4}JA1pjSSu8zrWK_YXD9@RIEI7<D`+Si8fpRnDlQfV
+34,zlib+base85,88,63,66,67,64,66,66,c-l+KPb^BYQgHG2b5$tM%qvz%R47i&P1ViK%quNPRVc|!1qzpBC^-4}JA1pjSSu8zrWK_YXD9@RIEI7<0|2Ov6%Y
+35,zlib+base85,70,52,52,54,52,52,55,c-l)UO3cht$jnR1udq^Z@%M982r)2JNX|(tO-a>F&QD3TR!GWEEJ{%*N=++DEzSS{h|v&g
+36,zlib+base85,109,83,87,88,84,87,84,c-jjwFtk!A&PXguO;JcHO3chtC^J%c)G$S%I5n|EAv-fUJ3lS0SVy5Gu{c{HDL=6&MMoj6C^c0#IlnY7IWtEgC9}97u_QS|K||TlKobC2)*E5
+37,zlib+base85,74,57,57,61,55,57,55,c-kvTEY2>rQV20LQz%L;PE9OI&QK^wOwQH;3YjaEWTX~n76WAp@{39oG;&iEv=ste+%y64`w?R
+38,zlib+base85,80,59,60,61,58,60,60,c-l)$Pt7YSwo=H?OI66uOwP_vOH(LFEm9~>O)Rli2y%6F@pV-w&PXguO;JcHO3cgy$|RR$=H~$bM-db;
+39,zlib+base85,94,72,73,73,71,72,69,c-jrbF%Ez*2nEoq`~!4zb9M3<lr|}eLIc#q+v^)1af)f|s7Br(it6-#i@SM2lbDn|(4X!vHjIMfgf9)SEoHfoJu*JX&KeW
+40,zlib+base85,99,73,74,74,77,74,72,c-ke(u@!(I3<bbdeyN2Hprw;wh!RoYC6W0py!xoVh2&lk#aeJm^K%(a>1;TZd7?kSgJpwPc#@KbaYcv`8!PV`3{7j7$oc`Tw;fm
+41,zlib+base85,93,66,67,69,65,66,71,c-jTQ(G7qg3<bbd-T(&w{c{Fz016nYKoeTx`raj3BXK)G5@&Y(QPAR+6&Cf?-G?(=-t~-oN{7_~nvutbkFCOrn*LDI7=H
+42,zlib+base85,78,59,60,62,61,60,61,c-kvSEJ!V~QYbS}NGVE8D^XC7$}CXG&r43#Q7Fx;0<wY9#rb)OIXRW;3fc-Gh9(N71u2OosQ@+T6Jh
+43,zlib+base85,53,38,38,39,37,38,40,c-l)UO3cht$jnR1udq^Z_Hp#|RR}RKR7lQAEKNz(P0mkA1pvk03pf
+44,zlib+base85,90,67,68,71,68,68,71,c-jTQu?>JQ3<SVcUZR150q9x8IFAy6?8rFE`rMr%cOomH;S=hG=+YUOEh_}U9$tpBApN23>cbM3e0-Y`>vC*AZ&MhO
+45,zlib+base85,80,65,66,66,61,66,65,c-jTQfenB#2n4`YegU^|5rj8wG(eE1>w9;W+>IWDR%~b(k&-Oz*#m-NR@hP+Iv)C=vAl7~$9Fn^_9qv`
+46,zlib+base85,88,63,64,65,64,64,65,c-kvTEY2>rQYc6)NG(!GD@x4G%u82z)G$S%I3uwrHANw*C^0inN1-aSKp{UbIaNoYG!MiEsxHpYOU%is1OPDH7{v
+47,zlib+base85,95,69,72,74,72,72,72,c-jrgu?>JQ3<SVcet;kmiHbQ`z#?B*0TS5`Fg{#+AzppOmKR8o9(og<HaR6wR1WUp3D!o?67meb|Le&s98a^#f;Qp<otqit
+48,zlib+base85,57,42,42,43,45,42,41,c-kvTEY2>rQV20LQ7A|(NG;M$FG@^FRY*$BOU}qmEXr2M$t*4b0Q5}_Nd
+49,zlib+base85,59,42,44,45,44,44,46,c-kvTEY2>rQV20HQYgt+aL!Ljt<X^jF*H^vPs}VSR!GY)QgBa9N(BJ<LJW@
+50,zlib+base85,88,64,72,74,70,72,67,c-j@i(FuSs3<bbd-oG2TfUc30)CNn6?JMf`;=ySbj}_rZAqLGl7HrOaDm=73$Wp6HI&l{Z1oMmH9Qa?eQ9dit7)J
+51,zlib+base85,79,60,59,59,60,59,62,c-k$>u?@f=3<SVcekL}E#9LTGIC@N2KNM8gT%n1xAsb<_1aVY~6|cg)^T^M+C${H(KAwJdB=rLik{B`
+52,zlib+base85,104,70,71,74,72,71,78,c-jrh(G7qg3<bbd-T;sYA11mDU=@P41Ui62IH8m1eV>L=#|kb-R*YPBg`fOvowI(ydp{5+TpJp7=${Q@4~5aXs3bWJR4OqdampVR=Nkk
+53,zlib+base85,74,53,55,57,56,54,56,c-jj}ElJGGQz*$uRdCBJOD!r=NG?iE$t+RG&r42KNJ`DgF9%B&mlhP{7nLZa<>!~A76AYuj}$o
+54,zlib+base85,85,66,65,67,64,65,63,c-jrhu?>JQ3<SVcejDgAL$F^YAlZ>^3bu!<uPqvC5G(wm6wHf>Zi=8O12QOg!VTN3{W+jB{^;>y^^^GlDX17-
+55,zlib+base85,79,55,56,57,58,56,57,c-jTQK?=Yi3<SWh>}PuIq4onsRua%el0d)j%)=2(!44lfiR?jIidW*-5|j}4)n4e@lZ#egsoMcws})Z
+56,zlib+base85,85,62,65,66,64,64,64,c-jTQ!3}^Q5Cp(hwi$oMk2ZkZMmEY};3Dliv&wHoA+}{dp!z<n^hlxRkfZYxCz2bCBX^yIVqm7o#o9G~25T4r
+57,zlib+base85,85,67,70,70,68,70,66,c-j@p!3}^w2n4`Zwih4T2B%!y#Dfchwr`yGEHbk~k*8v1Zq+cuJ1+$d-7D}=-|3MMJN`EmyN^bbq}%-gFAo^W
+58,zlib+base85,93,68,71,74,70,71,73,c-j@o(G7qg3<bbd-U3eHhjEMwkBBMMlw#uc#{0d!hg+VB*yQj^h4hR#iPij>1Gn476a&SrK@jv-yXZ3FRsLP7@&mN98l(
+59,zlib+base85,43,31,31,31,31,31,31,c-l)UO3cht&{ileC`wICu~NuOEmue_OU)}O1^{{J2~Y
+60,zlib+base85,43,33,34,34,36,34,35,c-r&H%*$4A&Mzt}Emla$&r2-H%+D)U&`>tl1OR}Q2<r
+61,zlib+base85,55,41,41,42,41,41,40,c-jjsPE`m>Ez8d-Em26!OHpvnFDff7R!A$&OUcYjSIEiC%Ps~0^zRLT
+62,zlib+base85,47,35,37,37,37,37,37,c-r&H%*$3N$w*aj&Mzt}Emla$&r2-H%+FIONK8)!0G{p&%K
+63,zlib+base85,78,58,58,59,58,58,58,c-jTQ(FuSs5ChOvvWocc4pL8AEapg4#qE7>$?P90hvUF5ztja2u7NV8xQ&&1=D^0{Hjv`kdi-!H6`}
+64,zlib+base85,48,34,36,36,35,36,36,c-l)WE>0~ewo)igEh<Y@NGr<ERY=Y+Dl0A4OHa)!0RXXh3xx
+65,zlib+base85,78,62,64,64,62,64,61,c-kGw!3}^g3<JPbJPmJF0O5*ARUMfW)(7#uTW8^#nQ~!g*MmBVv|4l`Mp@X#fhBI*AN=2>qF=6p7FG
+66,zlib+base85,60,45,47,47,45,47,45,c-nKy&o5CZ$w*ZwD9TUE%t=+q%qz)PaLz9(D=k*=%TF%JELPA^HqitCD^m^I
+67,zlib+base85,79,57,60,61,60,60,60,c-jjn%1_J8NwreQFV9mbE=epYRw&3UNX^O2OVv?u&Mzt}EmlZQEJ`WXQ79<N&q_@$QE>NkD+T~JL=)@
+68,zlib+base85,38,33,32,33,32,32,35,c-nJGEy&5QR4B<;aL+99C{0o*NK8*H1^`=g2m}
+69,zlib+base85,49,36,36,36,39,36,39,c-nJJNl|diEK4maQpm_GN>#|o%*$3N$yX>S%1_J8Nd*9|R0~1
+70,zlib+base85,74,50,54,54,56,54,51,c-nJJNl_>+$j>XzFH*?K%*!seQV2>d%g-q-(NPF4DatHJ)lqONtyJ($RY+8D&QD8AO$7kjF%iT
+71,zlib+base85,60,42,46,47,44,46,46,c-nJJNl|dlFDff7Rwz$RQb@|rFHuO$OHpw2R7g$9EXmAES4c_C%`XN38>S8y
+72,zlib+base85,84,65,63,63,66,63,64,c-jTQu?>JQ3<SVcegL+hqN9WMmAr5yVj<hg{M?<PR4n1}EIz@x;nHp_&^vB4qr2Y3aFhx8h1kJpHkN+aBo@m
+73,zlib+base85,83,62,63,64,60,63,61,c-jTQu?>JQ3<SVcekK}f6F(#(dP|N|uswIj7FuXgMaK-&!q6H{R42~JmkE=Dx+5DwYaMQ5ez>+jtRGCy7{L
+74,zlib+base85,97,73,79,79,75,79,75,c-kGx(G7qw2nE1Z7|9ioq9s;no>b%ZHvZkmEzr(T%BmzWT&xj$nf5Xy1N2x{>WJHlf;Mh#WjX#-$H`7ts=|Dq$pV(|2RwKm=l
+75,zlib+base85,72,53,53,56,53,53,60,c-jTQi3tE93<SVdwj^7KvXX$$kwn4nZ>F3&EEKZ9`Q-yIS3<n0U81sYCsK)S9*IzK{uJ92$p
+76,zlib+base85,70,52,53,53,51,53,52,c-r&LEGo(`Qb;OF%*<0r%u7)y&PXguRY)yM%_}JeQAL#sX_;vysi}DixtV#TC8@;#?qU;E
+77,zlib+base85,49,33,33,33,35,33,36,c-jleNL2_(EGo(`QAo@yE>A5gwo*t2@+%cefHKL6IXM8?3k-D
+78,zlib+base85,55,37,41,43,40,41,43,c-r&KD=ErPDNRmQ2+2rQa4t<sRmjg%C;_qyit^Jkb5a#Fl#Mh236BiJ
+79,zlib+base85,49,34,38,38,37,38,38,c-r&KD=ErPDNRmQ2+2rQa4t<sRmjg%C;_qyit^Jkb5a4zSquF
+80,zlib+base85,58,41,41,41,44,41,41,c-pg5a7#@rDJ@D>aLz9(D=k*=%TF%JELO<RQz*$uRVXORPs_|n1pox@4a@
+81,zlib+base85,50,36,38,38,37,38,38,c-nJJNl^&)^z&Bm3H5bUD9Kj{$w*c3NKDR7Eh<)UN~{C`ok<E0
+82,zlib+base85,49,33,33,34,36,33,37,c-jj}O)E+*&QNeqOiF#!Ftb>}J+s84G)bYLC_gPTClvt0#0)_
+83,zlib+base85,93,67,68,68,68,68,70,c-jj|O)O4TC@o0N&&|wBS8&eHEyyp;OHnvH9mp;!D=k(i&d$uqDON}X3g)GjD<l=ACT6GPm***X<`tJDrWYmV0sw(A8VC
+84,zlib+base85,68,54,55,55,55,54,54,c-nK%EK5~z&Mzt}Emla(1ES2_#FEq$g_4Za+*IAf^2DN4g@U5|w9K4Th1|rVYyhre5zG
+85,zlib+base85,63,49,49,50,50,49,51,c-nK$Ni51tt5itN&&@5(%Pgr>NX$!7$S+9EQz*_aElN&RC{9f-$;{6y1^`%z5H0
+86,zlib+base85,68,47,48,49,48,48,52,c-nKVD9B07%u{gAFDff7R&dWOQAkWK$t=q(sZ=P>EXhzvNi0cCQOGOJO-d~)1^|=R5nl
+87,zlib+base85,72,53,55,55,58,55,53,c-jlj%q_^tOsiBVD9TUE%t=)Ua&>g^byY~rOHoKnNl_@yP0YywNoJ)cmnh`qr{@;~0NO$lT>
+88,zlib+base85,63,49,51,51,48,51,48,c-jlj$S+qY$w*aj&Mzt}EmlZL%*?4&D9*?%P{_$oSIEx;OBNL6r)B1(0swfS5Pb
+89,zlib+base85,58,44,45,46,42,45,44,c-jj}&CM@MRVXM*Ez8U=EmjD~Oi8a)D9X=CRY)t!&jm{4r)B1(0stw94&V
+90,zlib+base85,72,53,55,56,53,55,50,c-jTQ!41GL2m`=XJW^LkDUs*{M_@XC@2(MeJkgvohcQ)gkAm4)`CysibDZMqrpAtH{Y-KdF#
+91,zlib+base85,77,55,56,57,58,56,54,c-r$XN=YqJC@x7%&Q{3DPtPy5QgF^mEKNz(QE<*rNv+UPa4*Ww)=>ycElN(!(NPFWP01_<0P}bfEd
+92,zlib+base85,75,53,52,54,57,52,53,c-nKxEH21NtW-$LEK60$$;``6O;IQ)%1<dxE>Xx$EXpoc$jnnH$w&nWre)@&DioI_CT9ZxEEyCw
+93,zlib+base85,83,59,63,65,62,62,61,c-jrg!41G52nEnp{wkiDo;m{&h{OU0-9PQSzQzpC$UZ7v@GOaTgMx8YPB_)v(Eo6TSRqxd8@<?eWPiJa7M1
+94,zlib+base85,88,65,67,67,68,67,63,c-jjnEm3gJFDff7R!GcCQ7B4HE-K9|$;?YvNGwq($w*a5PR%PxEmFu&Q*cjAD#}dFdDJkoSfQXOKP@vS6#&-<7t8
+95,zlib+base85,77,50,53,55,54,53,55,c-nI=N=?ZuQE*R8D#}dFdDJkoSfMyEr#MleD8IBMGcQ#kKTjbbv8bfdxhSzXBeh7u*ucO505Uxj(f
