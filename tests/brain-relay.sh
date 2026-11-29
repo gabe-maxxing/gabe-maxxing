@@ -59,12 +59,12 @@ if "$relay" post 'BLOCKED T19 missing seat'; then exit 1; fi
 
 # Concurrent reports to the same date must both survive a non-fast-forward retry.
 "$relay" post 'DONE T31 codex concurrent one' & first=$!
-"$relay" post 'DONE T32 codex concurrent two' & second=$!
+"$relay" post 'DONE V2-DEMO codex concurrent two' & second=$!
 wait "$first"
 wait "$second"
 [[ $(inbox | wc -l) -eq 4 ]]
 inbox | grep -F 'codex · DONE T31 codex concurrent one'
-inbox | grep -F 'codex · DONE T32 codex concurrent two'
+inbox | grep -F 'codex · DONE V2-DEMO codex concurrent two'
 
 # Exercise HELP/ANSWER through gh and through the public bus when gh is unavailable.
 cat > "$REPLIES" <<'JSON'

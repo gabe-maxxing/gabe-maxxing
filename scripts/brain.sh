@@ -61,15 +61,15 @@ append_to_branch() (
 )
 
 post() {
-  local line="$1" stamp failed=0
+  local line="$1" stamp verb task seat result failed=0
   [[ -n $line && $line != *$'\n'* && $line != *$'\r'* ]] || die "expected one nonempty line"
-  if [[ $SEAT == codex && $line =~ ^(DONE|BLOCKED)([[:space:]]|$) &&
-        ! $line =~ ^(DONE|BLOCKED)\ T[0-9]+\ codex\ .+ ]]; then
-    die "expected DONE or BLOCKED followed by the task ID, codex and the report"
+  read -r verb task seat result <<< "$line"
+  if [[ $SEAT == codex && ( $verb == DONE || $verb == BLOCKED ) ]]; then
+    [[ -n $task && $seat == codex && -n $result ]] || die "expected a task ID, codex and the report"
   fi
   stamp=$(date -u +'%F %H:%M')
   if via_ntfy "$BRAIN" "$line"; then echo "ntfy: ok"; else echo "ntfy: unavailable"; fi
-  if [[ $SEAT == codex && $line =~ ^(DONE|BLOCKED)\  ]]; then
+  if [[ $SEAT == codex && ( $verb == DONE || $verb == BLOCKED ) ]]; then
     if append_to_branch main "brain/inbox/${stamp% *}.md" "${stamp#* }" "$line"; then echo "main inbox: ok"
     else echo "main inbox: failed" >&2; failed=1; fi
   fi
