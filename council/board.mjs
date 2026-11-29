@@ -76,7 +76,9 @@ export function parseNtfy(body) {
 
 // the same line often arrives twice (ntfy + its own mirror). same verb + task + seat within 2 minutes = one event.
 export function dedupe(events) {
-  const sorted = [...events].sort((a, b) => a.time - b.time);
+  // git copies keep only the minute, so lines posted together tie. on a tie, CLAIM < BLOCKED < DONE: the final word wins.
+  const rank = { CLAIM: 0, BLOCKED: 1, DONE: 2 };
+  const sorted = [...events].sort((a, b) => a.time - b.time || rank[a.verb] - rank[b.verb]);
   const out = [];
   for (const e of sorted) {
     const dup = out.find(o => o.verb === e.verb && o.task === e.task && (o.seat === e.seat || o.seat === '?' || e.seat === '?') && Math.abs(o.time - e.time) <= 120000);
