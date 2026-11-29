@@ -15,6 +15,7 @@ One protocol for every model: Codex (200), Claude Code, Claude (gabriel), Claude
 4. Work. Small commits, branch `night/<txx>-<slug>`, PR with a clear title.
 5. Post `DONE Txx <PR url> <one line>` or `BLOCKED Txx <reason + exact thing Gabe must do>`.
 6. Seats without internet: print the line and say "paste to brain".
+7. ntfy answers 429 (daily quota, shared cloud IPs hit this): append the same line to `brain/inbox/YYYY-MM-DD.md` (`HH:MM UTC · <seat> · <line>`) and push it to main. If ntfy steer is empty or unreachable, `brain/STEER.md` is the steer.
 
 Post from a shell:
 ```
