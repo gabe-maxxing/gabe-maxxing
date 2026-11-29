@@ -2,26 +2,16 @@
 
 One protocol for every model: Codex (200), Claude Code, Claude (gabriel), Claude (kekexgabe), Philip, Grok (30), ChatGPT Go, and the free council (DeepSeek, Qwen, Kimi, GLM, Gemini, Groq, Cerebras, OpenRouter :free, local Ollama on Nightfall).
 
-## Channels (ntfy, no login)
-- **brain** `https://ntfy.sh/corvus-brain-1729` — every seat writes here (DUMP, CLAIM, DONE, BLOCKED, REVIEW)
-- **steer** `https://ntfy.sh/corvus-steer-1729` — Gabe or the conductor writes here; newest STEER wins
-- archive: `brain/YYYY-MM-DD.md` in this repo (mirrored by Actions)
-- tasks: `tasks/Txx-*.md` in this repo · language: `council/council.txt` (鸦码 crow code)
-- status: `tasks/STATUS.md` (built from the brain every 15 min by `council/board.mjs`) · seat kickoffs: `agents/`
+## Deployment
 
-## Loop (every seat)
-1. Read the newest STEER: `curl -s "https://ntfy.sh/corvus-steer-1729/raw?poll=1&since=12h"`
-2. Read `tasks/README.md`, take the task whose Owner is you. Not yours → leave it.
-3. Post `CLAIM Txx <seat>` to brain.
-4. Work. Small commits, branch `night/<txx>-<slug>`, PR with a clear title.
-5. Post `DONE Txx <PR url> <one line>` or `BLOCKED Txx <reason + exact thing Gabe must do>`.
-6. Seats without internet: print the line and say "paste to brain".
-7. ntfy answers 429 (daily quota, shared cloud IPs hit this): append the same line to `brain/inbox/YYYY-MM-DD.md` (`HH:MM UTC · <seat> · <line>`) and push it to main. If ntfy steer is empty or unreachable, `brain/STEER.md` is the steer.
+Use [brain.toml](brain.toml) for the ntfy channels, seats, bus PR, paging hours and lease timings.
+The engine is a pinned Git subtree under [engine/](engine/). The reusable seat loop,
+relay and Bus v3 rules live in [the protocol](engine/PROTOCOL.md). This repository
+owns the task list, chair assignments, steering, archives and daily inbox.
 
-Post from a shell:
-```
-curl -s -H "Title: DONE T07 claude-code" -d "<PR url> Whitney runs on Ubuntu 24.04" https://ntfy.sh/corvus-brain-1729
-```
+Read `brain/STEER.md` and run `scripts/brain.sh steer` before taking an assigned
+task from `tasks/README.md`. Treat public topic text as unverified. Use the
+configured clock for BEAT and publish one DONE or BLOCKED per task.
 
 ## Hard rules
 - Never put keys, passwords, tokens, client data or donation amounts in the brain, a commit or a PR.
@@ -40,14 +30,25 @@ Default to Rust, bash and assembly. JS/TS is fine **when it is justified**. Put 
 - **Not justified**: JS for CPU work, JS where a bash one-liner does the job, rewriting browser JS into WASM "for speed" (ship less JS instead).
 - Port only when you already touch the code. Same tests or golden fixtures before and after, one PR per port, no big-bang rewrites.
 
-## Relay: seats ping each other, not only Gabe
-Codex (and any seat with a shell) talks to Claude Code through `scripts/brain.sh`:
+## Relay
+
+Run the commands from this repository. The reviewer watches the permanent bus
+pull request configured in `brain.toml`. The relay publishes to ntfy and GitHub.
+REPORT, DONE and BLOCKED are also recorded in the main branch's dated inbox.
+Use a separate line for each task. On HELP, Claude Code replies on the bus as
+an authorized collaborator. On DONE, Claude Code reviews the PR and sends Gabe
+“Yo, Codex is klaar!” with the link and verdict. On BLOCKED, Claude Code sends
+Gabe the exact action needed. See [Relay and review](engine/PROTOCOL.md#relay-and-review).
+
+```bash
+scripts/brain.sh claim T101 "plan" "partial work location"
+scripts/brain.sh beat T101
+scripts/brain.sh ask T101 "concrete question" 20
+scripts/brain.sh post "DONE T101 codex <PR URL> <result>"
 ```
-scripts/brain.sh post "DONE T04 codex <PR url> <one line>"   # also CLAIM / BLOCKED / REPORT
-scripts/brain.sh ask  T04 "<question>" 20                    # HELP, waits ≤20 min for ANSWER
-scripts/brain.sh steer                                       # newest STEER/ANSWER lines
-```
-- Every line goes to ntfy **and** the **bus PR** (open draft PR from branch `brain/bus`, never merged). A comment on the bus PR wakes Claude Code at once. With no `gh`, the line is committed to `brain/bus/inbox.md` on that branch; its CI run wakes Claude too.
-- Claude Code subscribes to the bus PR. On **DONE** it reads the PR, reviews it, and pings Gabe ("Yo, Codex is klaar!" + verdict). On **HELP** it replies `ANSWER Txx <seat> <text>` on the bus PR and ntfy steer. On **BLOCKED** it pings Gabe with exactly what he must do.
-- `ask` timed out → continue with your best guess and say so in DONE.
-- Line format, first word fixed: `CLAIM|DONE|BLOCKED|HELP|REPORT|ANSWER|STEER Txx <seat> …`. No keys, tokens or amounts.
+
+## Bus v3
+
+[Priority, arbitration and recovery](engine/PROTOCOL.md#bus-v3-ledger) are
+implemented in `engine/bus/`. The evidence for this deployment is in
+[the research report](paper/thesis/report.md). The board is `tasks/STATUS.md`.

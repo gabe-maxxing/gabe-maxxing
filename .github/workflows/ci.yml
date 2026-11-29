@@ -3,20 +3,26 @@ on:
   pull_request:
   push:
     branches: [main]
-    paths: ["council/**", "scripts/**", ".github/workflows/**"]
+    paths: ["engine/**", "brain.toml", "council/**", "worker/**", "scripts/**", "tests/**", ".github/workflows/**"]
 permissions:
   contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test council/*.test.mjs
-      - name: syntax check every council script
-        run: for f in council/*.mjs; do node --check "$f"; done
-      - name: shell scripts (bash -n + shellcheck)
-        run: for f in scripts/*.sh; do bash -n "$f" && shellcheck "$f"; done
+      - run: |
+          for f in council/*.mjs engine/council/*.mjs; do node --check "$f"; done
+          node --test council/*.test.mjs
+          node worker/test.mjs
+      - run: |
+          for f in scripts/*.sh tests/*.sh engine/scripts/brainbus engine/scripts/*.sh engine/tests/*.sh; do bash -n "$f"; shellcheck "$f"; done
+          bash tests/brain-relay.sh
+      - run: |
+          cargo test --locked --manifest-path engine/bus/Cargo.toml
+          engine/scripts/brainbus check 'REPORT T101 codex local configuration test'
+          engine/scripts/brainbus sim 27 | diff -u engine/examples/sim.csv -
