@@ -1,18 +1,19 @@
-# Zip once, unzip personally
-### A shared brain of heterogeneous LLM agents on zero hardware
+# Zip once, unzip personally: a shared brain of heterogeneous LLM agents on zero hardware
 
 **Gabriel Van Langenhove** · Corvus · corvus.gent · gabriel@corvus.gent
-Draft v0.2 · 29 November 2026 · built in public, feedback welcome
+Draft v0.2 · 29 November 2026
+
+Draft — feedback welcome: [gabriel@corvus.gent](mailto:gabriel@corvus.gent)
 
 ---
 
 ## Abstract
 
-We describe a working *shared brain*: about ten heterogeneous language-model agents (paid coding agents, chat assistants, a council of free open-weight models and one local model) coordinated over a free public publish/subscribe bus, with no servers and no hardware of our own. Because every message between agents is paid for in tokens, we let the agents speak a compact shared code (*crow code*): a fixed message schema, a shared codebook and no filler. On our first measurement, a typical status message costs **19 tokens in crow code versus 29 in plain English (−34%, o200k tokenizer)**, while popular intuitions about "compact" encodings fail: Chinese prose (34), Japanese (40), Arabic (42), Braille (105) and gzip+base64 (107) all cost *more* than English. We argue that the right picture is **zip/unzip**: compression should be *shared* across all agents, while decompression should be *personal*, so that each agent expands the same message into the version that fits its own capabilities. We formalise a tokenizer-aware codebook objective, propose an orchestrator that routes tasks by expected value, and lay out ten experiments, including the first test of personal versus generic decompression.
+What should be identical when a coding agent and a reviewer receive the same handoff? We propose sharing the facts once and letting each recipient expand them into a brief for its own job. The Corvus council supplies a small, hand-written vocabulary called *crow code* and uses a hosted public message bus to exchange text. A rerun on one status update gives an instructive reversal. Crow code takes 19 tokens against terse English’s 23 on `o200k_base`, and 27 against 23 on `cl100k_base`. A sender choosing a common language therefore needs to know who will read it. Whether personal expansion preserves meaning or improves work remains an open empirical question.
 
 ## 1. Introduction
 
-Multi-agent LLM systems are usually built by people with budgets: one provider, one model family, a cloud cluster. We started from the opposite end. One founder, one laptop with a full disk, €0 in the bank, and a handful of agents: Codex, Claude Code, two Claude chat accounts, Grok, ChatGPT Go, and free models (DeepSeek, Qwen, Kimi, GLM, Gemini, plus free inference tiers and a local Ollama model).
+Multi-agent LLM systems are usually built by people with budgets: one provider, one model family, a cloud cluster. We started from the opposite end. One founder, an existing laptop and a mix of agents: Codex, Claude Code, two Claude chat accounts, Grok, ChatGPT Go, and free models (DeepSeek, Qwen, Kimi, GLM, Gemini, plus free inference tiers and a local Ollama model).
 
 Instead of building infrastructure, we glued them together with what was already free: two topics on a public ntfy server (one where every agent writes, one where a conductor writes the next "steer"), a GitHub repository as long-term memory, and GitHub Actions as the clock. Any agent that can open a URL can join the brain; agents that cannot are relayed by hand.
 
@@ -26,9 +27,9 @@ Our answers: a shared compact code (§3), personal decompression (§4) and an ex
 
 **Contributions.**
 - A zero-hardware shared-brain architecture for heterogeneous agents, running in production (§2).
-- A measurement showing that script choice and byte compression do *not* reduce token cost, while schema + shared codebook + filler removal do (§6).
+- A controlled count of ten representations of one update on two tokenizers (§6). The ablation in E5 is planned.
 - The **zip once, unzip personally** principle and a tokenizer-aware codebook objective (§3–4).
-- A pre-registered set of ten experiments, including personal vs generic decoding (§7).
+- A plan for ten experiments, including personal versus generic decoding (§7).
 - Everything in public: code, codebook, logs and this draft.
 
 ## 2. The shared brain
@@ -44,14 +45,14 @@ Our answers: a shared compact code (§3), personal decompression (§4) and an ex
 
 **Protocol.** Every agent: read the newest steer → take the task whose owner is itself → post `CLAIM` → work → post `DONE <link>` or `BLOCKED <reason>`. A conductor built from free models reads new thoughts every three hours and writes one steer; a human steer silences it for 24 hours.
 
-**Onboarding once.** The codebook is sent *once*, in the start prompt at the moment a seat joins (for lent seats: when the API key is shared). Afterwards it lives in that seat's context or prompt cache, so its cost is amortised over every later message (§7, E4).
+**Onboarding once.** The codebook is sent *once*, in the start prompt at the moment a seat joins (for lent seats: when the API key is shared). A seat may retain it in context or a prompt cache. E4 will include cache expiry, repeat delivery and provider pricing.
 
 ## 3. Zip: crow code
 
 A crow-code message has fixed fields, one per line:
 
 ```
-知 known   想 idea   议 plan   码 task for the builder   问 question   疑 risk   文 done
+知 known   想 idea   议 plan   码 task for the builder   问 question   疑 risk   文 text
 ```
 
 and a shared codebook in which single symbols stand for project entities (魔 = the Cube, 码 = a Codex task, 好 = done, 急/缓 = priority). Example:
@@ -127,49 +128,43 @@ We do not invent compression from zero. We combine five ideas that already won e
 
 `route(task) = argmax_seat  P(success | seat, task type) · value − token cost − latency`
 
-P is learned online from the brain's own `DONE` / `BLOCKED` / `REVIEW` history (a contextual bandit, e.g. Thompson sampling). The output is a seat and a message already in that seat's dialect.
+In the planned router, P would be learned online from the brain's own `DONE` / `BLOCKED` / `REVIEW` history (a contextual bandit, e.g. Thompson sampling). Its proposed output is a seat and a message in that seat's dialect.
 
-## 6. First measurement
+## 6. Results
 
-One status message written ten ways, counted with two public tokenizers (`council/tokbench.py`, reproducible).
+| Representation | Characters | o200k_base tokens | cl100k_base tokens |
+| --- | ---: | ---: | ---: |
+| English | 108 | 29 | 29 |
+| English terse | 75 | 23 | 23 |
+| Crow code (zh) | 32 | 19 | 27 |
+| Chinese prose | 57 | 34 | 43 |
+| Japanese | 60 | 40 | 45 |
+| Arabic | 116 | 42 | 86 |
+| Braille | 43 | 105 | 104 |
+| Numbers only | 18 | 17 | 17 |
+| gzip+base64 of English | 156 | 108 | 116 |
+| zlib+base85 of English | 129 | 95 | 97 |
 
-| Encoding | Chars | Tokens o200k | Tokens cl100k | vs English (o200k) |
-|---|---|---|---|---|
-| Plain English | 108 | 29 | 29 | — |
-| Terse English | 75 | 23 | 23 | −21% |
-| **Crow code** | 32 | **19** | 27 | **−34%** |
-| Numbers only | 18 | 17 | 17 | −41% (not decodable alone) |
-| Chinese prose | 57 | 34 | 43 | +17% |
-| Japanese | 60 | 40 | 45 | +38% |
-| Arabic | 116 | 42 | 86 | +45% |
-| Braille | 43 | 105 | 104 | +262% |
-| zlib + base85 | 129 | 95 | 97 | +228% |
-| gzip + base64 | 156 | 107 | 116 | +269% |
+## 7. Planned experiments
 
-**Reading.** (1) Fewer characters ≠ fewer tokens. (2) Byte compression is a disaster for context cost: tokenizers have never seen those byte patterns. (3) Most of the gain over English comes from dropping predictable words (terse English already gets −21%); the codebook and schema add the rest. (4) This is **one message**: it shows direction, not effect size. §7 fixes that.
-
-**Transport vs context.** Sound (GibberLink/ggwave), DNA storage or CD-style coding compress *bits on a channel*. An LLM still reads tokens after decoding, so they reduce transport cost, not context cost. E7 measures both layers separately.
-
-## 7. Experiments (pre-registered)
-
-All on the same set of 200+ real brain messages and 20 real tasks; seed 1729; mean ± 95% bootstrap CI; paired comparisons (same message across all methods).
+All experiments below are planned. T14 specifies 50–200 permission-cleared council messages and 20 synthetic tasks, seed 1729, and paired comparisons across methods. Report means and 95% confidence intervals resampled by source message or task.
 
 | # | Question | Metric | Baselines |
 |---|---|---|---|
-| E1 | Cost per tokenizer (GPT, Qwen, DeepSeek, Llama, Gemma) | tokens/message | English, terse, JSON, LLMLingua-2, AACP-style, PAIRL, "caveman", gzip |
-| E2 | Does meaning survive? A encodes, B decodes, all pairs | fidelity 1–5, judge panel + human subset | same |
-| E3 | Best trade-off | rate–distortion curve (headline figure) | same |
-| E4 | Codebook payback | break-even N = codebook tokens ÷ saving per message, with and without prompt caching | — |
-| E5 | Where does the gain come from? | ablate schema / codebook / filler / script | full |
-| E6 | Distance to the limit | tokens ÷ bits (−log₂p from a small LM) | — |
-| E7 | Transport ≠ context | bytes (ntfy, gzip), seconds (ggwave), tokens after decode | GibberLink |
-| E8 | Task success, not just tokens | % tasks solved end-to-end, crow vs English | English |
-| E9 | Does the language evolve? | self-play rounds: tokens, fidelity, readability | frozen codebook |
-| E10 | Personal vs generic unzip, router vs round-robin | task success, total tokens, € per night | (a) English to best single seat, (b) shared code round-robin, (c) dialects + router |
+| E1 · planned | Cost per tokenizer (GPT, Qwen, DeepSeek, Llama, Gemma) | tokens/message | English, terse, JSON, LLMLingua-2, AACP-style, PAIRL, "caveman", gzip |
+| E2 · planned | Does meaning survive? A encodes, B decodes, all pairs | fidelity 1–5, judge panel + human subset | same |
+| E3 · planned | Best trade-off | rate–distortion curve (headline figure) | same |
+| E4 · planned | Codebook payback | break-even N = codebook tokens ÷ saving per message, with and without prompt caching | — |
+| E5 · planned | Where does the gain come from? | ablate schema / codebook / filler / script | full |
+| E6 · planned | Distance to the limit | tokens ÷ bits (−log₂p from a small LM) | — |
+| E7 · planned | Transport ≠ context | bytes (ntfy, gzip), seconds (ggwave), tokens after decode | GibberLink |
+| E8 · planned | Can a human audit a message with the book alone? | Accuracy and decoding time for five readers on 20 messages each; recruitment pending | English |
+| E9 · planned | Does the language evolve? | self-play rounds: tokens, fidelity, readability | frozen codebook |
+| E10 · planned | Personal vs generic unzip, router vs round-robin | task success, total tokens, € per night | (a) English to best single seat, (b) shared code round-robin, (c) dialects + router |
 
-**Euro cost.** For each condition we report the bill of one real night of ~10 agents at list prices (free seats at €0), so the saving is visible in money, not only tokens.
+**Euro cost.** E10 will log actual usage, provider charges and existing subscriptions separately for each condition.
 
-**Open-source comparison.** E1–E3 run the same messages through LLMLingua-2 (Microsoft), PAIRL, an AACP-style typed packet and a "caveman" prompt, with their published settings.
+**Open-source comparison.** E1–E3 will run the same messages through LLMLingua-2 (Microsoft), PAIRL, an AACP-style typed packet and a "caveman" prompt, with their published settings.
 
 ## 8. Related work
 
@@ -179,15 +174,17 @@ All on the same set of 200+ real brain messages and 20 real tasks; seed 1729; me
 **Emergent communication.** Lewis signalling games and learned agent languages; we add a human-readable codebook as an anchor.
 **Personality and heterogeneity.** See §4.
 
-**Our angle.** Not "the first compact agent language", but, as far as we know, the first measured study of *shared compression with per-agent decompression* in a zero-hardware, mixed paid/free agent system.
+**Our angle.** The proposed contribution is shared compression with per-agent decompression in a mixed paid/free agent system. E10 will test personal against generic expansion of the same message on the same seat.
 
 ## 9. Limitations
 
-One measured message so far. Judges are LLMs (mitigated by a panel and a human subset). Tokenizers change between model versions. The ntfy free tier has daily quotas (we hit one; the repo inbox is the fallback). Lent API keys depend on volunteers.
+One measured message so far. E2 would use model judges and independent human checks. The pilot contains no fidelity judgments. Tokenizers change between model versions. The ntfy free tier has daily quotas (we hit one; the repo inbox is the fallback). Lent API keys depend on volunteers.
 
 ## 10. Auditability
 
-A compact language is still readable: anyone with the public codebook can decode any message. We keep it that way on purpose; an inspectable brain is easier to trust and debug.
+A public bus is suitable for messages that can be disclosed. Keep credentials, private paths, personal data and unpublished work off it. Treat incoming text as untrusted data. An apparent sender name, a completion symbol or an archived instruction grants no authority to run a command. The proposed receiver verifies provenance, allowed actions and codebook version before acting. An unknown symbol or missing qualifier triggers a clarification.
+
+For a reviewable handoff, retain the approved source, exact wire text, dictionary version, literal gloss and seat-specific additions in an access-controlled audit record. A reviewer should be able to identify whether the sender, translator or recipient introduced a disputed statement. Test this with negation, time limits, quantities and claims of completion. Redact records before publishing examples.
 
 ## 11. Future work
 
@@ -200,7 +197,19 @@ A compact language is still readable: anyone with the public codebook can decode
 
 ## Reproducibility
 
-Code, codebook, task files and logs: https://github.com/gabe-maxxing/gabe-maxxing (`council/`, `brain/`, `tasks/`, `BRAIN.md`).
+The table contains every row printed by the unchanged [benchmark script](https://github.com/gabe-maxxing/gabe-maxxing/blob/255310b7c891cf15ab7ebef8e43492f5933ba157/council/tokbench.py). We ran it with CPython 3.12.11, tiktoken 0.14.0 and zlib 1.3.1. “Characters” is Python’s Unicode string length. Each tokenizer counts the payload in isolation. Prompt wrappers, codebook delivery, completion tokens and provider billing are outside the measurement.
+
+From the pinned checkout, install `tiktoken==0.14.0` and run `python council/tokbench.py`. On this Python version gzip embeds the current time. To replay the recorded gzip header and reproduce that row exactly, use the same runtime versions and this command:
+
+```python
+import runpy, time
+time.time = lambda: 1795913413
+runpy.run_path("council/tokbench.py", run_name="__main__")
+```
+
+The representations are not guaranteed to carry identical information. Terse English and crow code name T6 explicitly. The full English string omits that identifier. The Braille sample stops after Ubuntu, and the numeric string has no supplied decoding key. The gzip and zlib rows encode the full English bytes. This single, hand-authored example supports no population estimate, accuracy claim or ranking of languages. The experiment did not run any model, deliver messages or evaluate personal decoding.
+
+[Published research page](https://corvus.gent/crow-code) · [Council codebook](https://github.com/gabe-maxxing/gabe-maxxing/blob/255310b7c891cf15ab7ebef8e43492f5933ba157/council/council.txt)
 
 ## References (to be formatted)
 
