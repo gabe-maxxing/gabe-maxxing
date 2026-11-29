@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="99" height="30" viewBox="0 0 99 30" role="img" aria-label="Sponsor">
+  <title>Sponsor</title>
+  <rect x=".5" y=".5" width="98" height="29" rx="5" fill="#2a1f40" stroke="#8a80a0"/>
+  <text x="15" y="20" fill="#ef8792" font-family="sans-serif" font-size="15" text-anchor="middle">♥</text>
+  <text x="30" y="20" fill="#e8e4f0" font-family="Verdana, sans-serif" font-size="13" font-weight="bold">Sponsor</text>
+</svg>
