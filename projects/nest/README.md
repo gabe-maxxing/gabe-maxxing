@@ -6,4 +6,4 @@ The [NEST implementation is in review for Corvus OS](https://github.com/gabe-max
 
 Two easter eggs in that implementation belong to Gabriel’s dogs. Select Harrie and a tiny ASCII Cane Corso appears. Switch to lantern mode and Whitney’s row stays lit. Whitney, the Dogo Argentino, also keeps watch in the separate [stayawake terminal app](https://github.com/gabe-maxxing/stayawake#whitney-your-terminal-watchdog). Her sprite follows the Mac’s keep-awake switch.
 
-<a href="https://github.com/gabe-maxxing/stayawake#whitney-your-terminal-watchdog"><img src="../assets/whitney-terminal.gif" width="380" alt="Whitney awake and asleep in the stayawake terminal."></a>
+<a href="https://github.com/gabe-maxxing/stayawake#whitney-your-terminal-watchdog"><img src="../../assets/whitney-terminal.gif" width="380" alt="Whitney awake and asleep in the stayawake terminal."></a>

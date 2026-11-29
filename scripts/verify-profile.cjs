@@ -8,7 +8,7 @@ const {chromium} = require('playwright');
 
 const exec = promisify(execFile);
 const revision = process.argv[2] || 'profile-v1';
-const base = 'https://github.com/gabe-maxxing/gabe-maxxing/blob/' + encodeURIComponent(revision);
+const base = 'https://github.com/gabe-maxxing/gabe-maxxing/tree/' + encodeURIComponent(revision);
 const out = path.resolve(__dirname, '../assets/previews/profile-v1');
 
 async function run() {
@@ -19,7 +19,7 @@ async function run() {
     for (const [name, width, height] of [['desktop', 1440, 1000], ['mobile', 390, 844]]) {
       for (const theme of ['light', 'dark']) {
         const page = await browser.newPage({viewport: {width, height}, colorScheme: theme, reducedMotion: 'reduce'});
-        await page.goto(base + '/README.md', {waitUntil: 'domcontentloaded'});
+        await page.goto(base, {waitUntil: 'domcontentloaded'});
         const article = page.locator('article.markdown-body');
         await article.getByRole('link', {name: '▶ Try Corvus OS in your browser', exact: true}).waitFor();
         await article.locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
@@ -48,7 +48,7 @@ async function run() {
       }
     }
     const note = await browser.newPage();
-    await note.goto(base + '/projects/nest.md', {waitUntil: 'domcontentloaded'});
+    await note.goto(base + '/projects/nest', {waitUntil: 'domcontentloaded'});
     const noteArticle = note.locator('article.markdown-body');
     await noteArticle.getByRole('heading', {name: 'Harrie & Whitney'}).waitFor();
     assert.equal(await noteArticle.locator('a[href="#harrie--whitney"]').count(), 1);
