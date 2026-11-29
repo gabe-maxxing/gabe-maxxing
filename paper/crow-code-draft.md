@@ -1,220 +1,263 @@
-# Zip once, unzip personally: a shared brain of heterogeneous LLM agents on zero hardware
+# Crow Code: Tokenizer-Aware Codebooks for Cheap Messages Between Heterogeneous LLM Agents
 
 **Gabriel Van Langenhove** · Corvus · corvus.gent · gabriel@corvus.gent
-Draft v0.2 · 29 November 2026
+Workshop draft v0.3 · 29 November 2026 · previous version: [`archive/crow-code-draft-v0.2.md`](archive/crow-code-draft-v0.2.md)
 
-Draft — feedback welcome: [gabriel@corvus.gent](mailto:gabriel@corvus.gent)
-
-**Update (T17, 29 Nov 2026):** the long version with measured results on 96 messages (crowzip, six tokenizers, fidelity pilot) is in [`paper/thesis/report.md`](thesis/report.md) ([PDF](thesis/report.pdf)); 4-page version in [`paper/thesis/paper-short.md`](thesis/paper-short.md).
+> Every number in this draft was measured and can be traced to a file in this repository (see *Provenance* at the end). Anything not yet measured says **TODO**. No number is estimated or filled in by hand.
 
 ---
 
 ## Abstract
 
-What should be identical when a coding agent and a reviewer receive the same handoff? We propose sharing the facts once and letting each recipient expand them into a brief for its own job. The Corvus council supplies a small, hand-written vocabulary called *crow code* and uses a hosted public message bus to exchange text. A rerun on one status update gives an instructive reversal. Crow code takes 19 tokens against terse English’s 23 on `o200k_base`, and 27 against 23 on `cl100k_base`. A sender choosing a common language therefore needs to know who will read it. Whether personal expansion preserves meaning or improves work remains an open empirical question.
+Agents built on different LLMs increasingly coordinate by sending each other short text messages. Every message is billed again, in tokens, when it enters the receiver's context, and agents running on different models count those tokens with different tokenizers. We study a setting where cost is everything: about a dozen paid, free and local agents share one "brain" over a free public ntfy message bus, with a Git repository as memory and no servers of our own. We propose **crowzip**, a lossless-in-intent encoder built from three parts: a fixed message schema, filler-word removal, and a **tokenizer-aware codebook**. For each concept the codebook picks the spelling whose worst-case token count across the target tokenizers is smallest: cost(m) = Σᵢ min_s max_T |T(s)|. On 96 real messages from the brain, crowzip cuts worst-of-3 token cost by **9.8% [95% CI 8.1, 11.7]**, and by 12.6–13.2% (ratio of means) on three tokenizers it was never optimised for. Hand-picked Chinese single-character symbols, the original "crow code", save only 1.6% [−0.3, 3.6], because 45 of 47 short CJK candidates cost two or more tokens in at least one tokenizer. Byte compression (gzip+base64) raises token cost by 382%. LLMLingua-2 compresses much further (−49.8%), but in a 50-message round trip judged by a model that passes both sanity controls, crowzip preserves meaning better (4.20 vs 3.64 out of 5; paired +0.55 [0.29, 0.84], sign test p = 0.0009). The codebook legend costs 187–207 tokens and pays back after 55–63 messages per receiver without prompt caching. We release code, data and logs.
 
 ## 1. Introduction
 
-Multi-agent LLM systems are usually built by people with budgets: one provider, one model family, a cloud cluster. We started from the opposite end. One founder, an existing laptop and a mix of agents: Codex, Claude Code, two Claude chat accounts, Grok, ChatGPT Go, and free models (DeepSeek, Qwen, Kimi, GLM, Gemini, plus free inference tiers and a local Ollama model).
+Multi-agent LLM systems are usually built by teams with a budget: one provider, one model family, one cluster. We started at the opposite end. One founder, an existing laptop, and a mixed set of agents: Codex, Claude Code, Claude chat, Grok, ChatGPT Go, and free or local models (DeepSeek, Qwen, Kimi, GLM, Gemini, free inference tiers, and an Ollama model on the laptop).
 
-Instead of building infrastructure, we glued them together with what was already free: two topics on a public ntfy server (one where every agent writes, one where a conductor writes the next "steer"), a GitHub repository as long-term memory, and GitHub Actions as the clock. Any agent that can open a URL can join the brain; agents that cannot are relayed by hand.
-
-Running this all night made one cost visible: every word one agent sends to another is billed again when it enters the next context. That led to three questions:
-
-1. What is the cheapest way for one model to say something to another?
-2. Should every agent read a message the same way?
-3. Who should get which task?
-
-Our answers: a shared compact code (§3), personal decompression (§4) and an expected-value orchestrator (§5).
-
-**Contributions.**
-- A zero-hardware shared-brain architecture for heterogeneous agents, running in production (§2).
-- A controlled count of ten representations of one update on two tokenizers (§6). The ablation in E5 is planned.
-- The **zip once, unzip personally** principle and a tokenizer-aware codebook objective (§3–4).
-- A plan for ten experiments, including personal versus generic decoding (§7).
-- Everything in public: code, codebook, logs and this draft.
-
-## 2. The shared brain
+Instead of building infrastructure, we joined them with what was already free:
 
 | Part | What we use | Cost |
 |---|---|---|
-| Message bus | ntfy topics `brain` and `steer` | €0 |
-| Memory | Git repository (`brain/` archive, `tasks/`, `BRAIN.md`) | €0 |
-| Clock | GitHub Actions (conductor every 3 h, mirror, board) | €0 |
-| Free thinking | OpenRouter `:free`, Groq, Gemini, Mistral, NVIDIA, Cerebras, local Ollama | €0 |
-| Paid seats | Codex, Claude, Grok, ChatGPT Go (already owned subscriptions) | sunk |
-| Lent seats | Volunteers lend an API key with a budget; a Worker enforces it | €0 to us |
+| Message bus | two public ntfy topics: `brain` (everyone writes) and `steer` (a conductor writes the next instruction) | €0 |
+| Memory | a Git repository (`brain/` archive, `tasks/`, `BRAIN.md`) | €0 |
+| Clock | GitHub Actions (conductor, mirror, board) | €0 |
+| Free thinking | free inference tiers and a local Ollama model | €0 |
+| Paid seats | subscriptions that already existed | sunk |
 
-**Protocol.** Every agent: read the newest steer → take the task whose owner is itself → post `CLAIM` → work → post `DONE <link>` or `BLOCKED <reason>`. A conductor built from free models reads new thoughts every three hours and writes one steer; a human steer silences it for 24 hours.
+The protocol is deliberately simple: read the newest steer, take the task assigned to you, post `CLAIM`, work, post `DONE <link>` or `BLOCKED <reason>`. Any agent that can open a URL can join.
 
-**Onboarding once.** The codebook is sent *once*, in the start prompt at the moment a seat joins (for lent seats: when the API key is shared). A seat may retain it in context or a prompt cache. E4 will include cache expiry, repeat delivery and provider pricing.
+Running this overnight made one cost visible. The bus itself is free, and the free tier limits messages per day rather than bytes. But **every word one agent sends is paid for again, in tokens, by every agent that reads it**, and paid seats run out of credits. Two facts make this harder than "write shorter":
 
-## 3. Zip: crow code
+1. **Receivers use different tokenizers.** The same string can be cheap for one model and expensive for another. Our hand-written status update in crow code costs 19 tokens under `o200k_base` but 27 under `cl100k_base`, more than terse English (23) (§5.1).
+2. **Usual compression tools do the wrong thing.** gzip shrinks bytes, but its base64 text looks random to a tokenizer trained on language, so token cost goes *up*.
 
-A crow-code message has fixed fields, one per line:
+We ask: *what is the cheapest way for one model to tell another something, when you do not know (or cannot choose) the reader's tokenizer, and without losing the names, paths and task ids that coordination depends on?*
 
-```
-知 known   想 idea   议 plan   码 task for the builder   问 question   疑 risk   文 text
-```
+**Contributions.**
+- A **zero-hardware shared brain** for heterogeneous agents, used in practice, with all logs public (§1, §8).
+- A **tokenizer-aware codebook objective** (min over spellings, max over tokenizers) and an open encoder/decoder, crowzip (§3).
+- **Measured** cross-tokenizer costs on 96 real messages × 11 methods × 6 tokenizers, with ablations, a byte-vs-token comparison and codebook break-even (§5).
+- A **fidelity pilot** with judge controls, comparing crowzip against LLMLingua-2 (§5.4).
+- A **negative result**: single CJK characters are not "one token" across tokenizers, so a codebook tuned by eye on one model is expensive for others (§5.2).
 
-and a shared codebook in which single symbols stand for project entities (魔 = the Cube, 码 = a Codex task, 好 = done, 急/缓 = priority). Example:
+## 2. Related work
 
-```
-English (29 tokens):  Task 7 is done: Whitney now runs on Ubuntu, pull request merged,
-                      tests green. Next: Harrie repo. Risk: none.
-Crow code (19 tokens): 好 T7 惠→Ubuntu|PR合 CI绿
-                       下 T6 哈
-                       疑 无
-```
+**Codebooks and the economics of words.** Commercial telegraph codebooks of the late 19th century replaced whole phrases with one code word because senders paid per word. That is the same economics as paying per token, and the same trade: both ends must own the book. Our codebook is the modern equivalent, with the twist that "one word" has a different price at each receiver.
 
-**Objective.** For a message made of ideas c₁…cₙ, each expressible by a set of candidate symbols S(cᵢ), and a set of tokenizers 𝒯 that must all read it:
+**Morse, Huffman, Shannon.** Morse gave frequent letters short codes, an informal version of what Huffman (1952) made optimal: code length should follow −log₂ p. Shannon (1948) set the limit, the entropy of the source. In our setting the "alphabet" is a tokenizer's vocabulary, which we do not control and which differs per receiver; we optimise over spellings rather than bit strings. Delétang et al. (ICLR 2024) make the link explicit: a language model is a compressor, and the receiver's surprise is the message length. Measuring how far our messages are from that bound is future work (E6, TODO).
+
+**Perceptual coding (MP3, JPEG).** Perceptual codecs discard what the receiver cannot perceive. We discard what the receiving model can predict (filler words), and keep what it cannot (names, ids, paths).
+
+**DNA codon redundancy.** The genetic code maps 64 codons onto 20 amino acids and a stop signal. The spare capacity is spent on robustness: many single-letter mutations leave the amino acid unchanged. This is the trade-off our fidelity constraint encodes. We do not pick the shortest code at any price, but the shortest code that survives being read by a different model.
+
+**Prompt compression.** LLMLingua (Jiang et al., EMNLP 2023) and LLMLingua-2 (Pan et al., 2024) delete tokens that a small model finds predictable and reach high compression on long prompts. They target long contexts read by one model. Our messages are short and read by many models, and their content is mostly identifiers. We use LLMLingua-2 as our main baseline (§5).
+
+**Machine-to-machine channels: GibberLink and ggwave.** GibberLink (Starkov & Pidkuiko, 2025) has two voice agents notice that they are both AIs and switch from speech to data-over-sound with ggwave (Gerganov). That is compression of the *transport*. We argue and measure (§5.5) that transport compression and context compression are different problems: what an LLM pays for is tokens after decoding, not bytes on the wire.
+
+**Agent communication languages.** KQML (Finin et al., 1994) and FIPA-ACL introduced typed performatives (inform, request, propose) for software agents. Recent IETF drafts revisit this for LLM agents: AACP (an agent communication protocol with typed messages) and *A Token-efficient Data Layer for Agentic Communication* (Chang et al.). PAIRL proposes a compact agent interchange format. MCP and A2A standardise transport and tool access. Our schema stage borrows the performative idea (`DONE`, `BLOCKED`, `CLAIM`, plus fields 知 known, 想 idea, 议 plan, 码 build task, 问 question, 疑 risk, 文 text). We find that typing is cheap only as a bare keyword: a JSON envelope adds 114% (§5.1). A direct comparison against AACP-style and PAIRL-style encodings is TODO.
+
+**Emergent communication.** Lewis signalling games and work on learned agent languages show agents can invent efficient codes, but the codes are often unreadable to humans and drift. We anchor the language in a human-readable codebook and propose to let agents evolve it only behind a fidelity gate and an audit trail (§9).
+
+## 3. Method
+
+### 3.1 Message schema
+
+Every message starts with its kind and task id (`DONE T14`, `BLOCKED T05`, `CLAIM T20`) and may carry fields, one per line: 知 known · 想 idea · 议 plan · 码 build task · 问 question · 疑 risk · 文 free text. The council's shared prompt (`council/council.txt`) also defines project-specific single-character symbols (魔 = the Cube site, 码 = a Codex task, 好 = done, 急/缓 = priority).
+
+### 3.2 Tokenizer-aware codebook
+
+For a message m made of concepts c₁…cₙ, each concept cᵢ having a set of candidate spellings S(cᵢ), and a set 𝒯 of tokenizers that must all read the message:
 
 > **cost(m) = Σᵢ min_{s ∈ S(cᵢ)} max_{T ∈ 𝒯} |T(s)|**
 
-For every idea, pick the spelling that is cheap for *every* agent, not just one. This explains why crow code is 19 tokens under o200k but 27 under cl100k: some symbols are cheap in one vocabulary and expensive in another. A per-seat variant (§4) drops the max and adds a fidelity constraint.
+For every concept, choose the spelling that is cheap for *every* reader, not just one. Candidates include the plain English form (which wins ties, so the code never makes a concept more expensive than English), the council's CJK symbol, ASCII abbreviations, other CJK characters, arrows and marks. Cost is measured in context, with a leading space (`|T(" " + s)|`), because that is how a symbol appears inside a sentence.
 
-## 4. Unzip: personal decompression
+In the implementation the codebook has 57 entries (6 message kinds, 51 concepts). The symbols are optimised over `o200k_base`, `cl100k_base` and the Qwen2.5 tokenizer. DeepSeek-V3, Llama-3.2 and Gemma-2 tokenizers are **held out** to test generalisation.
 
-Compression is shared; decompression need not be. The same zipped message is expanded differently per receiver:
+A per-receiver *dialect* drops the max over tokenizers and adds a fidelity constraint: cost_T(m) = Σᵢ min_s |T(s)| subject to fidelity_T(s) ≥ τ. Symbols a seat misreads are banned for that seat even if they are cheap. Dialects are not evaluated in this draft (TODO, E10).
 
-| Receiver | Unzips into |
-|---|---|
-| Codex (builder) | file paths, acceptance tests, branch name |
-| Grok / ChatGPT (reviewers) | the diff and a ranked risk list |
-| DeepSeek / Qwen (council) | Chinese framing, distribution angles |
-| Local model | a minimal checklist that fits a small context |
+### 3.3 Filler removal
 
-**Per-seat dialect.** cost_seat(m) = Σᵢ min_{s} |T_seat(s)| subject to fidelity_seat(s) ≥ τ; symbols a seat misreads are banned for that seat even if cheap.
+A fixed list of predictable function words and phrases is dropped. Content words are never dropped: a test checks that a deterministic round trip keeps every content word on all 96 messages.
 
-**What "personality" means here, without the hype.** Prior work supports part of the intuition and contradicts another part:
-- LLMs do show measurable, fairly stable synthetic personality profiles under validated psychometric tests, and these can be shaped by prompting (Serapio-García et al., 2023/2025). Different models, even within a family, show distinct profiles (2025 questionnaire studies). Others question whether human Big Five inventories are valid for LLMs at all (Zierahn et al., AIES).
-- But *prompted* personas ("you are a lawyer") do not improve factual accuracy on average; across 162 roles and 4 model families the effect was none or slightly negative, and largely random (Zheng et al., Findings of EMNLP 2024).
-- What does seem to help is **model** diversity, not role-play: debates between different models beat same-model debates in several studies (Hegazy, 2024; work separating persona diversity from model diversity finds model differences the main driver), while a 2026 benchmark finds heterogeneous teams mostly land between the best and worst homogeneous team (M3MAD-Bench).
+### 3.4 Decoding
 
-**Our position.** "Personal unzip" should leverage *measured capabilities and error profiles* of each model (what it is good at, what it misreads, what it costs), not invented personas. Whether that beats a generic unzip is an open empirical question; E10 tests it directly.
+Two decoders: (a) **deterministic**, which expands codebook symbols back to their English form, and (b) **LLM unzip**, where a receiving model is given the codebook legend and asked to restate the message in plain English.
 
-**Measured, not imagined: the persona database (T20).** `paper/personas/` joins vendor positioning, list price, context, Artificial Analysis scores (intelligence index, cost and time per task) and published personality data for each seat's model, with every claim cited and Gabe's field notes kept in a separate, labelled column. No public database already joins these, and no published psychometric profile exists for any current seat model; the nearest are older GPT-4/GPT-4o and Llama 3 results. Field notes against the data (AA, accessed 2026-11-29): *Claude is a thinker* and *runs out of credits* agree (top index 65 for Fable 5.2; highest cost per task, $26.54 Fable and $10.04 Opus); *Codex is token-efficient* agrees (GPT-6.2 Sol costs $1.01 per task against $10.02 for Claude Sonnet 5.5 at the same list price); *Codex is slow* disagrees on AA's API run (11.7 min per task for Sol against 24.7 for Opus 5.5), though the Codex agent loop is not what AA measures; *Grok is a web crawler* is only partly supported (xAI sells server-side web and X search; no crawl benchmark read); *DeepSeek is cheap* agrees, *strong in Chinese* has no evidence yet.
+### 3.5 Implementation
 
-## 4b. The sauce: what we borrow from compression success stories
+`crowzip encode | decode | codebook [--rebuild] | count`, Python, MIT licence, 197 unit tests (the codebook is min–max optimal, symbols are unique, the committed codebook matches a fresh search, crowzip never uses more tokens than English on the corpus, no alias collides with corpus text).
 
-We do not invent compression from zero. We combine five ideas that already won elsewhere and point them at tokens:
+## 4. Experimental setup
 
-| Success story | What it does | What we take |
+**Data.** 96 real messages from the first nights of the brain: 11 ntfy brain posts, 14 steer lines, 1 inbox note and 70 agent commit subjects. Secrets and URLs are replaced by placeholders (`<url>`).
+
+**Methods (11).** English original · JSON envelope · filler drop only · schema only · codebook only · crowzip with CJK symbols forced · crowzip · LLMLingua-2 at rate 0.5 and 0.33 · gzip+base64 · zlib+base85.
+
+**Tokenizers (6).** `o200k_base`, `cl100k_base`, Qwen2.5 (targets); DeepSeek-V3, Llama-3.2, Gemma-2 (held out). The headline metric is **worst-of-3**: the maximum token count over the three target tokenizers, because a broadcast message must be paid for by its most expensive reader.
+
+**Fidelity pilot.** The first 50 messages by id (all 26 brain posts + 24 commit subjects). Decoder: Qwen2.5-1.5B-Instruct (Q4_K_M), given the codebook legend for crowzip and nothing for LLMLingua-2. Judges: Phi-3.5-mini-instruct and Llama-3.2-3B-Instruct (Q4_K_M), both from families different from the decoder, scoring "meaning kept" 1–5. Two controls per judge: original vs itself (should be 5) and original vs a random other message (should be low). Everything ran locally on CPU at €0.
+
+**Statistics.** Percent change is computed per message against its English original, then averaged. 95% CIs are percentile bootstrap over messages (10,000 resamples, seed 1729). Fidelity comparisons are paired by message, with an exact two-sided sign test. Temperature 0, one run; the planned three-seed repetition is **TODO**.
+
+## 5. Experiments (measured only)
+
+### 5.1 Cross-tokenizer cost (E1)
+
+**Table 1.** Mean tokens per message (n = 96). Last column: per-message change in worst-of-3 tokens vs English, 95% bootstrap CI.
+
+| method | o200k | cl100k | qwen2.5 | deepseek-v3* | llama-3.2* | gemma-2* | worst-of-3 | vs English |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| English (original) | 25.4 | 26.1 | 27.2 | 27.2 | 26.1 | 27.3 | 27.4 | — |
+| JSON envelope | 41.0 | 41.7 | 43.1 | 42.8 | 41.6 | 43.1 | 43.2 | +113.5% [+102.5, +125.0] |
+| filler drop only | 24.4 | 25.1 | 26.2 | 26.2 | 25.1 | 26.3 | 26.3 | −5.2% [−6.7, −3.8] |
+| schema only | 25.3 | 26.0 | 27.1 | 27.0 | 25.9 | 27.1 | 27.2 | −0.4% [−0.8, −0.2] |
+| codebook only | 23.6 | 24.0 | 25.1 | 24.8 | 23.9 | 25.0 | 25.2 | −4.2% [−5.9, −2.7] |
+| crowzip, CJK forced | 23.4 | 25.1 | 25.9 | 24.8 | 23.7 | 24.6 | 26.1 | −1.6% [−3.6, +0.3] |
+| **crowzip** | 22.5 | 22.8 | 23.9 | 23.6 | 22.7 | 23.8 | **24.0** | **−9.8% [−11.7, −8.1]** |
+| LLMLingua-2 (0.5) | 13.1 | 13.6 | 14.5 | 14.2 | 13.6 | 13.6 | 14.6 | −49.8% [−51.1, −48.5] |
+| LLMLingua-2 (0.33) | 8.7 | 9.0 | 9.7 | 9.6 | 9.0 | 9.0 | 9.8 | −65.9% [−67.5, −64.5] |
+| gzip+base64 | 89.6 | 93.6 | 95.4 | 92.6 | 93.4 | 87.7 | 95.4 | +381.9% [+352.6, +410.9] |
+| zlib+base85 | 83.9 | 86.1 | 87.8 | 86.0 | 85.9 | 85.9 | 87.9 | +331.2% [+306.5, +356.8] |
+
+\* held out: not used to choose symbols.
+
+**Generalisation.** On the held-out tokenizers crowzip's mean is 13.2% (DeepSeek-V3), 12.9% (Llama-3.2) and 12.6% (Gemma-2) below English (ratio of means, `stats.json`). The min–max choice transfers to tokenizers it never saw.
+
+**Length matters.** By source (worst-of-3): long ntfy brain posts (English 91.5 tokens) shrink 20.7%, steer lines (49.6) 4.9%, commit subjects (12.8) 8.5%. Long posts carry the repository paths and URLs that the codebook aliases.
+
+**The reference message** (`council/tokbench.py`) in all six tokenizers:
+
+| form | o200k | cl100k | qwen2.5 | deepseek-v3 | llama-3.2 | gemma-2 |
+|---|---:|---:|---:|---:|---:|---:|
+| English: `Task 7 is done: Whitney now runs on Ubuntu, pull request merged, tests green. Next: Harrie repo. Risk: none.` | 29 | 29 | 29 | 29 | 29 | 29 |
+| hand-written crow code: `好 T7 惠→Ubuntu\|PR合 CI绿 / 下 T6 哈 / 疑 无` | 19 | 27 | 24 | 23 | 21 | 20 |
+| crowzip: `T7 done: Whitney runs on Ubuntu, PR merged, ✓. Next: Harrie repo. Risk: none.` | 24 | 24 | 24 | 24 | 24 | 24 |
+
+Hand-written crow code wins on the tokenizer it was tuned by eye on (o200k) and loses up to 8 tokens elsewhere. crowzip is the same price everywhere. For the same message, tokbench also measured terse English at 23/23, Chinese prose 34/43, Japanese 40/45, Arabic 42/86, Braille 105/104 and gzip+base64 108/116 (o200k/cl100k).
+
+### 5.2 Ablation and the CJK negative result (E5)
+
+Filler drop (−5.2%) and codebook (−4.2%) contribute about equally and combine nearly additively (crowzip −9.8%). The schema stage alone is close to neutral (−0.4%) because these messages already lead with their kind and task id.
+
+Forcing the council's CJK symbols instead of the min–max choice cuts the saving to −1.6%, with a CI that includes zero. Of 47 short CJK candidates in the codebook, only 2 (4%) cost one token in all three target tokenizers; their mean worst-case cost is 2.64 tokens. Of 37 short ASCII candidates, 81% cost one token (mean 1.19). The premise "one Chinese character = one token" holds in some vocabularies only.
+
+### 5.3 Codebook amortisation (E4)
+
+A receiver must see the legend once. Break-even N = legend tokens ÷ mean tokens saved per message, **without** prompt caching:
+
+| tokenizer | legend tokens | saved per message | break-even N |
+|---|---:|---:|---:|
+| o200k | 187 | 3.0 | 63 |
+| cl100k | 201 | 3.4 | 60 |
+| qwen2.5 | 201 | 3.4 | 60 |
+| deepseek-v3 | 207 | 3.6 | 58 |
+| llama-3.2 | 195 | 3.4 | 58 |
+| gemma-2 | 188 | 3.4 | 55 |
+
+In the first night the whole brain archive held under a hundred messages, so at current volume the legend does **not** pay back within one session. It pays back if the legend is cached, sent once to a long-lived session, or if messages are longer. Break-even with prompt caching at each provider's cached-input price: **TODO**.
+
+### 5.4 Fidelity pilot (E2-lite)
+
+**Table 2.** Meaning kept (1–5), mean [95% CI], share ≥ 4. n = 50 (49 where one judge output was unparseable).
+
+| condition | Phi-3.5-mini | ≥ 4 | Llama-3.2-3B | ≥ 4 |
+|---|---:|---:|---:|---:|
+| control: A vs A | 4.92 [4.76, 5.00] | 98% | 4.98 [4.94, 5.00] | 100% |
+| control: A vs random message | 1.22 [1.10, 1.37] | 0% | 3.00 [2.72, 3.28] | 48% |
+| crowzip, deterministic decode | 4.50 [4.28, 4.70] | 84% | 4.32 [4.20, 4.46] | 100% |
+| crowzip → Qwen2.5-1.5B unzip | 4.20 [3.98, 4.41] | 80% | 4.06 [4.00, 4.14] | 100% |
+| LLMLingua-2 (0.5) → Qwen2.5-1.5B unzip | 3.64 [3.40, 3.88] | 54% | 3.84 [3.70, 3.96] | 88% |
+
+The Llama judge **fails** its random-message control (an unrelated message scores 3.0, 48% ≥ 4), so we rely on Phi, which separates the controls cleanly.
+
+**Paired, crowzip unzip vs LLMLingua-2 unzip.** Phi (n = 49): +0.55 [0.29, 0.84]; crowzip better on 23, worse on 5, tied on 21; sign test p = 0.0009. Llama (n = 50): +0.22 [0.10, 0.38]; 9 better, 0 worse, 41 tied; p = 0.004. Both judges agree on direction.
+
+LLMLingua-2 tends to drop names, paths and task ids, which is the content a coordination message exists to carry. crowzip's weakest step is the 1.5B decoder, which sometimes leaves aliases unexpanded (deterministic 4.50 > LLM unzip 4.20).
+
+Not yet done: all seat pairs as encoder/decoder, larger decoders, a third judge, 20 human checks, task success after decoding (**TODO**).
+
+### 5.5 Transport is not context (E7, partial)
+
+| method | mean UTF-8 bytes on the bus | mean worst-of-3 tokens |
+|---|---:|---:|
+| English | 102.7 | 27.4 |
+| crowzip | 89.8 | 24.0 |
+| LLMLingua-2 (0.5) | 58.3 | 14.6 |
+| gzip+base64 | 137.4 | 95.4 |
+| zlib+base85 | 112.9 | 87.9 |
+| raw gzip (binary, not valid text) | 102.1 | n/a |
+
+Raw gzip barely shrinks messages this short (102.1 vs 102.7 bytes) and cannot be placed in a prompt. Its text encodings are larger in bytes *and* 3.2–3.5× more expensive in tokens. ggwave sound bitrate (seconds per message): **TODO**.
+
+### 5.6 Rate vs fidelity (E3, pilot)
+
+On the 50-message fidelity subset: English 42.6 worst-of-3 tokens per message, crowzip 37.0, LLMLingua-2 (0.5) 23.1, with the Phi fidelity scores of Table 2. These are four operating points, not a curve. Full sweep over LLMLingua-2 rate and crowzip aggressiveness: **TODO**.
+
+### 5.7 Not yet measured
+
+| # | Question | Status |
 |---|---|---|
-| **Shared dictionaries** (Brotli's built-in dictionary; zstd trained dictionaries; Chrome's shared-dictionary transport) | Both sides hold the same patterns, so only references travel. Chrome reports a new Angular version compressing to just over 4 KiB (nearly 98%) when the previous version is the dictionary. | A **pre-shared alphabet**: loaded once per session at the start, like a Huffman table sent ahead. The alphabet is itself compressed and versioned, and after the first load an agent only names it by hash (like Chrome's `Available-Dictionary` header), so it is never resent. |
-| **Prediction = compression** (arithmetic coding; Delétang et al., ICLR 2024) | A better predictor is a better compressor; message length is the receiver's surprise. | The receiving LLM *is* the probability model: drop everything it would predict anyway, send only the surprise. |
-| **Scalable video coding** (base layer + enhancement layers) | One stream, decodable at a base quality by everyone, with extra layers for receivers that can use them. | A **base layer** every agent decodes (crow core) + **enhancement layers** per seat (paths and tests for the builder, risks for the reviewer). |
-| **Content negotiation** (`Accept-Encoding`, adaptive bitrate streaming) | The receiver says what it can decode; the sender adapts. | A one-line **handshake**: each seat advertises its alphabet hash and dialect, the sender zips for that receiver. |
-| **Predictive coding in the brain** | Neural circuits pass mostly prediction errors upward, not raw signals. | Same as above, from biology: the shared brain sends error signals, not descriptions. |
+| E2 full | All encoder × decoder seat pairs, 3-judge panel, 20 human checks, task success | TODO |
+| E3 full | Rate–distortion sweep per method | TODO |
+| E6 | Gap to the entropy bound (−log₂ p under a small LM, vs tokens used) | TODO |
+| E8 | Human audit: 5 readers × 20 messages with the codebook only (accuracy, seconds) | TODO, needs recruiting |
+| E9 | Codebook evolution by self-play behind a fidelity gate | TODO |
+| E10 | Personal (per-seat) vs generic decoding; learned router vs round-robin; € per night | TODO |
+| — | AACP-style, PAIRL-style and "caveman" baselines in E1–E3 | TODO |
+| — | n ≥ 200 messages, three seeds, train/test split by date | TODO |
 
-**Nature and engineering, for scale.** One genome, hundreds of cell types: every cell carries the same code and expresses only what its role needs. That is *zip once, unzip personally* in biology. The genetic code packs 20 amino acids into 64 codons and spends the spare capacity on error tolerance. A honeybee's waggle dance packs direction and distance to food into one movement. Telegraph codebooks turned whole phrases into one paid word; Morse gave the commonest letters the shortest codes; MP3 and JPEG throw away what the receiver cannot perceive.
+## 6. Figures
 
-**Combined, crowzip =** pre-shared compressed alphabet (dictionary) + base layer for all + per-seat enhancement layers + handshake + send-only-the-surprise.
-
-## 5. Orchestrator
-
-**The seats as characters** (practitioner observations, to be tested against data in T20):
-
-| Seat | Character | Why |
-|---|---|---|
-| Codex | **Sisyphus** + beaver | Slow, persistent, token-efficient builder; pushes the rock all night, quality varies |
-| Claude (Code + chat) | **Socrates** + owl | The thinker, and a very strong builder; runs out of credits often |
-| Grok | **Hermes** + spider | The messenger who crawls the web |
-| ChatGPT Go | **Aristotle** + magpie | Second opinion, collects and classifies |
-| DeepSeek | **Zhuangzi** + crane | Cheap, frugal, brilliant in Chinese |
-| Qwen | **Xuanzang** + parrot | The translator monk |
-| Kimi | **Hypatia** + tortoise | Reads long texts patiently |
-| GLM | **Euclid** + ant | Checks code and maths line by line |
-| Gemini | **Castor & Pollux** | Two-headed: fast and multimodal |
-| Local Ollama | **Diogenes** + dog | Lives on nothing, in a barrel on our own laptop |
-
-
-
-`route(task) = argmax_seat  P(success | seat, task type) · value − token cost − latency`
-
-In the planned router, P would be learned online from the brain's own `DONE` / `BLOCKED` / `REVIEW` history (a contextual bandit, e.g. Thompson sampling). Its proposed output is a seat and a message in that seat's dialect.
-
-## 6. Results
-
-| Representation | Characters | o200k_base tokens | cl100k_base tokens |
-| --- | ---: | ---: | ---: |
-| English | 108 | 29 | 29 |
-| English terse | 75 | 23 | 23 |
-| Crow code (zh) | 32 | 19 | 27 |
-| Chinese prose | 57 | 34 | 43 |
-| Japanese | 60 | 40 | 45 |
-| Arabic | 116 | 42 | 86 |
-| Braille | 43 | 105 | 104 |
-| Numbers only | 18 | 17 | 17 |
-| gzip+base64 of English | 156 | 108 | 116 |
-| zlib+base85 of English | 129 | 95 | 97 |
-
-## 7. Planned experiments
-
-All experiments below are planned. T14 specifies 50–200 permission-cleared council messages and 20 synthetic tasks, seed 1729, and paired comparisons across methods. Report means and 95% confidence intervals resampled by source message or task.
-
-| # | Question | Metric | Baselines |
+| # | Figure | Status | File |
 |---|---|---|---|
-| E1 · planned | Cost per tokenizer (GPT, Qwen, DeepSeek, Llama, Gemma) | tokens/message | English, terse, JSON, LLMLingua-2, AACP-style, PAIRL, "caveman", gzip |
-| E2 · planned | Does meaning survive? A encodes, B decodes, all pairs | fidelity 1–5, judge panel + human subset | same |
-| E3 · planned | Best trade-off | rate–distortion curve (headline figure) | same |
-| E4 · planned | Codebook payback | break-even N = codebook tokens ÷ saving per message, with and without prompt caching | — |
-| E5 · planned | Where does the gain come from? | ablate schema / codebook / filler / script | full |
-| E6 · planned | Distance to the limit | tokens ÷ bits (−log₂p from a small LM) | — |
-| E7 · planned | Transport ≠ context | bytes (ntfy, gzip), seconds (ggwave), tokens after decode | GibberLink |
-| E8 · planned | Can a human audit a message with the book alone? | Accuracy and decoding time for five readers on 20 messages each; recruitment pending | English |
-| E9 · planned | Does the language evolve? | self-play rounds: tokens, fidelity, readability | frozen codebook |
-| E10 · planned | Personal vs generic unzip, router vs round-robin | task success, total tokens, € per night | (a) English to best single seat, (b) shared code round-robin, (c) dialects + router |
+| F1 | **Rate–distortion curve**: worst-of-3 tokens vs fidelity per method (headline) | pilot with 4 measured points; full sweep TODO | `paper/thesis/figures/fig7_rate_fidelity.png` |
+| F2 | **Cross-tokenizer table/heatmap**: method × tokenizer, colour = change vs English | measured | `paper/thesis/figures/fig1_heatmap.png` |
+| F3 | **Break-even**: net extra tokens (legend − savings) vs messages read N, per tokenizer | measured (no caching); cached variant TODO | `paper/thesis/figures/fig4_amortization.png` |
+| F4 | Ablation bars with 95% CI | measured | `paper/thesis/figures/fig2_ablation.png` |
+| F5 | Worst-case cost of short candidate symbols by script (CJK vs ASCII) | measured | `paper/thesis/figures/fig5_candidates.png` |
+| F6 | Fidelity with judge controls | measured | `paper/thesis/figures/fig6_fidelity.png` |
+| F7 | Bytes on the bus vs tokens in context | measured; ggwave axis TODO | `paper/thesis/figures/fig3_transport.png` |
 
-**Euro cost.** E10 will log actual usage, provider charges and existing subscriptions separately for each condition.
+## 7. Limitations
 
-**Open-source comparison.** E1–E3 will run the same messages through LLMLingua-2 (Microsoft), PAIRL, an AACP-style typed packet and a "caveman" prompt, with their published settings.
+- **Small n, one corpus.** 96 messages, 70 of them commit subjects, from a single project; the brain held only ~26 real posts when measured.
+- **Codebook and test set overlap.** Candidate symbols were written with these messages in view. Held-out *tokenizers* do not make the *messages* held out; a date-based split is needed.
+- **Weak models in the fidelity loop.** One 1.5B decoder and two ≤ 4B judges, one of which fails its control. No human checks yet. Numbers will move with stronger models.
+- **Modest gain.** −9.8% is real but small, and the legend only pays back after ~60 messages without caching. LLMLingua-2 is far smaller when fidelity matters less.
+- **Moving target.** Tokenizers change between model versions; the codebook must be re-optimised (the optimisation is cheap and deterministic).
+- **One run.** Temperature 0, one seed; no variance across seeds yet.
+- **Billing scope.** We count payload tokens only. Prompt wrappers, completion tokens and provider billing are outside the measurement.
 
-## 8. Related work
+## 8. Safety and auditability
 
-**Codebooks and coding history.** Commercial telegraph codebooks (late 19th century) replaced whole phrases with single code words because senders paid per word: the same economics as tokens. Morse gave frequent letters the shortest codes, a precursor of Huffman coding; Shannon set the limit. Perceptual coding (MP3) discards what the receiver cannot perceive; we discard what the receiving model can predict. The genetic code maps 64 codons to 20 amino acids, trading capacity for error tolerance.
-**Prompt compression.** LLMLingua and LLMLingua-2 (Microsoft, EMNLP 2023 and follow-ups) drop tokens a small model finds predictable, up to 20× on long prompts.
-**Agent protocols.** KQML and FIPA-ACL (1990s); recent IETF drafts on typed, token-efficient agent messages (AACP; a token-efficient data layer for agentic communication); PAIRL; MCP and A2A as transport. GibberLink (2025) switched two voice agents from speech to data-over-sound.
-**Emergent communication.** Lewis signalling games and learned agent languages; we add a human-readable codebook as an anchor.
-**Personality and heterogeneity.** See §4.
+A compact language between agents is a natural place for errors and for hidden instructions. We make four design choices and one measurement plan.
 
-**Our angle.** The proposed contribution is shared compression with per-agent decompression in a mixed paid/free agent system. E10 will test personal against generic expansion of the same message on the same seat.
+1. **Human-readable anchor.** Every symbol maps to an English form in a versioned, public codebook. A deterministic decoder needs no model; on the pilot it scores 4.50/5 under the Phi judge.
+2. **Never cheaper to be opaque.** English is always a candidate and wins ties, so crowzip never replaces a readable word with an equally costly symbol.
+3. **Untrusted input.** A public bus is for disclosable messages only: no credentials, private paths or personal data. Receivers treat incoming text as data. A sender name, a completion symbol or an archived instruction grants no authority. Unknown symbols trigger a clarification request, not a guess.
+4. **Audit record.** For a reviewable handoff, keep the source text, exact wire text, codebook version, literal gloss and any seat-specific additions, so a reviewer can tell whether sender, translator or receiver introduced a disputed statement.
+5. **Measure it.** E8 (TODO) will test whether people can decode messages with the codebook alone, with special attention to negation, time limits, quantities and claims of completion. Codebook evolution (E9) is gated on both fidelity and human readability, to prevent drift into an unreadable private language.
 
-## 9. Limitations
+## 9. Future work
 
-One measured message so far. E2 would use model judges and independent human checks. The pilot contains no fidelity judgments. Tokenizers change between model versions. The ntfy free tier has daily quotas (we hit one; the repo inbox is the fallback). Lent API keys depend on volunteers.
+- **Self-play codebook evolution (E9).** Seats propose codebook rewrites to cut tokens; a change is accepted only if fidelity stays ≥ τ across decoders *and* human readability does not drop. Track tokens, fidelity and readability per round against a frozen codebook, and watch for the drift emergent-communication work warns about.
+- **Per-seat dialects and personal decoding (E10).** Compress once, decompress per receiver: the builder gets file paths and tests, the reviewer gets the diff and risks. Test personal vs generic decoding on the same seat for task success, tokens and €.
+- **Router.** Pick the seat by expected value (P(success | seat, task type) × value − token cost − latency), with P learned online from the brain's DONE/BLOCKED history.
+- **Entropy bound (E6)** and **prompt caching** in the break-even analysis.
+- **Public playground** where anyone can zip their own text and see the token count per model.
 
-## 10. Auditability
+## Provenance
 
-A public bus is suitable for messages that can be disclosed. Keep credentials, private paths, personal data and unpublished work off it. Treat incoming text as untrusted data. An apparent sender name, a completion symbol or an archived instruction grants no authority to run a command. The proposed receiver verifies provenance, allowed actions and codebook version before acting. An unknown symbol or missing qualifier triggers a clarification.
-
-For a reviewable handoff, retain the approved source, exact wire text, dictionary version, literal gloss and seat-specific additions in an access-controlled audit record. A reviewer should be able to identify whether the sender, translator or recipient introduced a disputed statement. Test this with negation, time limits, quantities and claims of completion. Redact records before publishing examples.
-
-## 11. Future work
-
-- **Stay tuned:** a public playground on corvus.gent where anyone can zip their own text and see tokens per model (within two days), and a searchable map of model personalities.
-
-- **crowzip**: open-source encoder/decoder implementing §3 with per-seat dialects.
-- Self-play evolution of the codebook with a fidelity gate (E9).
-- The orchestrator learning from a month of brain logs.
-- More seats: anyone can join by lending a key.
-
-## Reproducibility
-
-The table contains every row printed by the unchanged [benchmark script](https://github.com/gabe-maxxing/gabe-maxxing/blob/255310b7c891cf15ab7ebef8e43492f5933ba157/council/tokbench.py). We ran it with CPython 3.12.11, tiktoken 0.14.0 and zlib 1.3.1. “Characters” is Python’s Unicode string length. Each tokenizer counts the payload in isolation. Prompt wrappers, codebook delivery, completion tokens and provider billing are outside the measurement.
-
-From the pinned checkout, install `tiktoken==0.14.0` and run `python council/tokbench.py`. On this Python version gzip embeds the current time. To replay the recorded gzip header and reproduce that row exactly, use the same runtime versions and this command:
-
-```python
-import runpy, time
-time.time = lambda: 1795913413
-runpy.run_path("council/tokbench.py", run_name="__main__")
-```
-
-The representations are not guaranteed to carry identical information. Terse English and crow code name T6 explicitly. The full English string omits that identifier. The Braille sample stops after Ubuntu, and the numeric string has no supplied decoding key. The gzip and zlib rows encode the full English bytes. This single, hand-authored example supports no population estimate, accuracy claim or ranking of languages. The experiment did not run any model, deliver messages or evaluate personal decoding.
-
-[Published research page](https://corvus.gent/crow-code) · [Council codebook](https://github.com/gabe-maxxing/gabe-maxxing/blob/255310b7c891cf15ab7ebef8e43492f5933ba157/council/council.txt)
+| claim | source |
+|---|---|
+| Tables 1, 2, break-even, bytes, by-source | `crowzip/paper/results.md`, `tokens.csv`, `fidelity.csv`, `fidelity_phi.csv` on branch `night/t14-crowzip` ([PR #13](https://github.com/gabe-maxxing/gabe-maxxing/pull/13)); copies in `paper/thesis/data/` |
+| Paired fidelity stats (+0.55, 23/5/21, p = 0.0009), CJK/ASCII candidate costs, held-out %, E3 subset tokens | `paper/thesis/report.md`, `paper/thesis/stats.json`; paired stats re-computed from `paper/thesis/data/fidelity_phi.csv` on 29 Nov |
+| Reference-message tokens (o200k/cl100k) | `council/tokbench.py` |
+| Codebook symbols, schema fields | `council/council.txt`, `crowzip/crowzip/codebook.json` |
+| Long-form version | `paper/thesis/report.md` / `report.pdf` |
 
 ## References (to be formatted)
 
-Shannon (1948) · Huffman (1952) · Jiang et al., LLMLingua, EMNLP 2023 · Pan et al., LLMLingua-2 (2024) · Starkov & Pidkuiko, GibberLink (2025) · Gerganov, ggwave · Mackay, AACP, IETF draft (2026) · Chang et al., A Token-efficient Data Layer for Agentic Communication, IETF draft (2025) · PAIRL (GitHub) · Finin et al., KQML (1994) · FIPA-ACL · Serapio-García et al., Personality Traits in Large Language Models (2023/2025) · Zierahn et al., Personality Without Persons? (AIES) · Zheng et al., When "A Helpful Assistant" Is Not Really Helpful, Findings of EMNLP 2024 · Hegazy, Diversity of Thought in Multi-Agent Debate (2024) · Zhang et al., Stop Overvaluing Multi-Agent Debate (2025) · M3MAD-Bench (2026) · Du et al., Multi-agent debate (2023) · Delétang et al., Language Modeling Is Compression, ICLR 2024 · Alakuijala et al., Brotli (RFC 7932) · Collet, Zstandard (RFC 8878) · Schwarz et al., H.264/SVC (2007) · Rao & Ballard, Predictive coding in the visual cortex (1999) · von Frisch, waggle dance.
+Shannon (1948) · Huffman (1952) · Delétang et al., Language Modeling Is Compression, ICLR 2024 · Jiang et al., LLMLingua, EMNLP 2023 · Pan et al., LLMLingua-2 (2024) · Starkov & Pidkuiko, GibberLink (2025) · Gerganov, ggwave · IETF draft, AACP (Agent communication protocol) · Chang et al., A Token-efficient Data Layer for Agentic Communication, IETF draft · PAIRL (GitHub) · Finin et al., KQML (1994) · FIPA-ACL specification · Lewis, Convention (1969) · Lazaridou & Baroni, Emergent multi-agent communication in the deep learning era (2020) · Crick, The origin of the genetic code (1968) · Freeland & Hurst, The genetic code is one in a million (1998) · Brandenburg, MP3 and AAC explained (1999).
