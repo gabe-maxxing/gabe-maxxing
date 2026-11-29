@@ -97,3 +97,11 @@ test('main merges git copies and ntfy, survives a 429', async () => {
   assert.match(md, /\| T02 .*CLAIM \| codex/);
   assert.equal(await readFile(join(root, 'tasks/STATUS.md'), 'utf8'), md);
 });
+
+test('DONE and BLOCKED posted in the same minute: DONE is the state', () => {
+  const ev = [
+    { verb: 'DONE', task: 'T01', seat: 'claude-code', time: T0, note: 'pr' },
+    { verb: 'BLOCKED', task: 'T01', seat: 'claude-code', time: T0, note: 'optional secret' },
+  ];
+  assert.match(buildBoard([], ev, T0), /\| T01 .*\| DONE \| claude-code/);
+});

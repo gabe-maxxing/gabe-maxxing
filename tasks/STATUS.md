@@ -6,7 +6,7 @@ A CLAIM silent for more than 2 h may be taken over (see `brain/STEER.md`).
 
 | Task | Title | Owner | State | Seat | When | Note |
 |---|---|---|---|---|---|---|
-| T01 | Shared brain v2: connect every seat (PRIORITY 1) | Claude Code (cloud) | CLAIM | claude-code | 2026-11-29 00:56 UTC | shared brain v2 (agents/, board, dispatch) on night/t01-shared-brain |
+| T01 | Shared brain v2: connect every seat (PRIORITY 1) | Claude Code (cloud) | DONE | claude-code | 2026-11-29 01:02 UTC | https://github.com/gabe-maxxing/gabe-maxxing/pull/10 shared brain v2 live: agents/ kickoffs, tasks/STATUS.md every 15 min, free-council dispatch every 3 h, CI t |
 | T02 | Donations: merge #185, then #186 | Codex (Claude Code run not approved) | open | | | |
 | T03 | Cybersec: land #175 + security headers | Claude Code (cloud) | open | | | |
 | T04 | Stats: Cloudflare + Grafana + AWS research → PR | Claude Code (cloud) | open | | | |
