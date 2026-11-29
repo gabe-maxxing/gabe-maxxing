@@ -21,7 +21,7 @@ async function run() {
         const page = await browser.newPage({viewport: {width, height}, colorScheme: theme, reducedMotion: 'reduce'});
         await page.goto(base + '/README.md', {waitUntil: 'domcontentloaded'});
         const article = page.locator('article.markdown-body');
-        await article.getByRole('link', {name: '▶ Try Corvus OS in your browser'}).waitFor();
+        await article.getByRole('link', {name: '▶ Try Corvus OS in your browser', exact: true}).waitFor();
         await article.locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
         const data = await article.evaluate(el => ({
           links: [...el.querySelectorAll('a[href]')].filter(a => !a.classList.contains('anchor')).map(a => a.href),
@@ -38,7 +38,11 @@ async function run() {
         const color = Number(data.textColor.match(/\d+/)[0]);
         assert(theme === 'dark' ? color > 150 : color < 150, 'theme did not apply');
         for (const url of data.links) destinations.add(url);
-        await article.screenshot({path: path.join(out, name + '-' + theme + '.png')});
+        // The existing boot artwork reveals its final frame six seconds into playback.
+        await page.waitForTimeout(6500);
+        await page.evaluate(() => window.scrollTo(0, 0));
+        const bounds = await article.boundingBox();
+        await page.screenshot({path: path.join(out, name + '-' + theme + '.png'), clip: bounds, fullPage: true});
         console.log(name, theme, 'four badges, images loaded, no horizontal overflow');
         await page.close();
       }
