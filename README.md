@@ -60,6 +60,12 @@ Kimi ─────┘ └─ GLM
 [`read the council brief`](./council/council.txt) · `候补 / waitlist` · [`hello@corvus.gent`](mailto:hello@corvus.gent)<br>
 [`lend API capacity ↗`](https://corvus.gent/the6cube/brein) · `API-key lending > donations`
 
+## `$ cat brain/README`
+
+**Shared brain.** Every seat (Codex, Claude Code, Claude chat, Grok, ChatGPT Go, the free council, local Ollama) reads one steer and one task list and writes back to one brain, so nobody relays by hand.
+
+[`protocol: BRAIN.md`](./BRAIN.md) · [`seat kickoffs: agents/`](./agents/) · [`tasks`](./tasks/README.md) · [`live status`](./tasks/STATUS.md) · [`brain archive`](./brain/)
+
 ## `$ cat services.txt`
 
 ```text

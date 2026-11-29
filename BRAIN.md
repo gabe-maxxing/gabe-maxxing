@@ -7,6 +7,7 @@ One protocol for every model: Codex (200), Claude Code, Claude (gabriel), Claude
 - **steer** `https://ntfy.sh/corvus-steer-1729` — Gabe or the conductor writes here; newest STEER wins
 - archive: `brain/YYYY-MM-DD.md` in this repo (mirrored by Actions)
 - tasks: `tasks/Txx-*.md` in this repo · language: `council/council.txt` (鸦码 crow code)
+- status: `tasks/STATUS.md` (built from the brain every 15 min by `council/board.mjs`) · seat kickoffs: `agents/`
 
 ## Loop (every seat)
 1. Read the newest STEER: `curl -s "https://ntfy.sh/corvus-steer-1729/raw?poll=1&since=12h"`
