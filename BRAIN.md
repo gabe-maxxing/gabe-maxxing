@@ -30,3 +30,12 @@ curl -s -H "Title: DONE T07 claude-code" -d "<PR url> Whitney runs on Ubuntu 24.
 - Anything needing Gabe's accounts (App Store, Play, Cloudflare, Grafana, AWS, secrets) → BLOCKED with the exact click-path.
 - English everywhere public. No Dutch on corvus.gent or GitHub.
 - Codex owns `src/` in corvus-noctis. Claude Code reviews/merges there, does not build.
+
+## Language policy (hybrid, set by Gabe 29 Nov 2026)
+Default to Rust, bash and assembly. JS/TS is fine **when it is justified**. Put the reason on the first line of every new JS/TS file: `// js: <why>`.
+- **Assembly**: only where Rust can't go (boot stub, GDT/IDT/interrupt entry, context switch, syscall entry). Small files, each with a comment saying why.
+- **Rust**: kernel (`no_std`), host bridge (one shared protocol crate for kernel and host), CLIs, build tools, anything CPU-bound, new non-browser services.
+- **bash + curl**: glue: brain posts, CI steps, `install.sh`, ssh/Tailscale setup. Use `set -euo pipefail` and keep it shellcheck clean.
+- **JS is justified for**: browser DOM/UI code (keep it small; a WASM core with thin JS glue when there is real compute), Vercel Node functions on corvus.gent while the Hobby function limit holds, and code where a port costs more than it wins.
+- **Not justified**: JS for CPU work, JS where a bash one-liner does the job, rewriting browser JS into WASM "for speed" (ship less JS instead).
+- Port only when you already touch the code. Same tests or golden fixtures before and after, one PR per port, no big-bang rewrites.

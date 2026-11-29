@@ -23,5 +23,6 @@ One file = one task = one owner. Read `BRAIN.md` first.
 | T18 | Success cache | Codex | council/cache/ |
 | T19 | Public playground + opt-in stats | Codex | corvus.gent/crow-code/try |
 | T20 | Model personality DB + vector map | Claude Code / Codex | paper/personas/ |
+| T21 | Rust/bash/asm hybrid: port when touched (JS only when justified) | Codex + Claude Code review | all |
 
 Status lives in the brain: `CLAIM Txx <seat>` when you start, `DONE Txx <PR link>` or `BLOCKED Txx <why>` when you stop.
