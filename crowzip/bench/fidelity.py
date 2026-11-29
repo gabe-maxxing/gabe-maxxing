@@ -21,8 +21,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 MODELS = os.environ.get("CROWZIP_MODELS", "models")
 DEC = os.path.join(MODELS, "qwen2.5-1.5b-instruct-q4_k_m.gguf")
-JUD = os.path.join(MODELS, "Llama-3.2-3B-Instruct-Q4_K_M.gguf")
-OUT = os.path.join(ROOT, "paper", "fidelity.csv")
+# judge panel: run once per judge; JUDGE=phi writes paper/fidelity_phi.csv etc.
+JUDGES = {"llama": "Llama-3.2-3B-Instruct-Q4_K_M.gguf", "phi": "Phi-3.5-mini-instruct-Q4_K_M.gguf"}
+JNAME = os.environ.get("JUDGE", "llama")
+JUD = os.path.join(MODELS, JUDGES[JNAME])
+OUT = os.path.join(ROOT, "paper", "fidelity.csv" if JNAME == "llama" else f"fidelity_{JNAME}.csv")
 SEED = 1729
 
 ALL = list(csv.DictReader(open(os.path.join(ROOT, "data", "messages.csv"))))
@@ -59,8 +62,9 @@ JUDGE_P = ("Message A is the original. Message B is a reconstruction. Rate how w
 
 
 def judge(m, a, b):
-    out = chat(m, [{"role": "user", "content": JUDGE_P.format(a=a, b=b)}], 4)
-    d = re.search(r"[1-5]", out)
+    # 12 tokens: Phi answers "The score is 5." (Llama answers a bare digit, same result)
+    out = chat(m, [{"role": "user", "content": JUDGE_P.format(a=a, b=b)}], 12)
+    d = re.search(r"\b([1-5])\b", out)
     return int(d.group(0)) if d else 0
 
 
