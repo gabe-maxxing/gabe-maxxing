@@ -5,7 +5,7 @@ One file = one task = one owner. Read `BRAIN.md` first.
 | ID | Task | Owner | Where |
 |---|---|---|---|
 | T01 | Shared brain v2: connect every seat (PRIORITY 1) | Claude Code (cloud) | gabe-maxxing/gabe-maxxing |
-| T02 | Donations: merge #185, then #186 | Claude Code (cloud) | Corvus-gent/loading-website |
+| T02 | Donations: merge #185, then #186 | Codex (Claude Code run not approved) | Corvus-gent/loading-website |
 | T03 | Cybersec: land #175 + security headers | Claude Code (cloud) | Corvus-gent/loading-website |
 | T04 | Stats: Cloudflare + Grafana + AWS research → PR | Claude Code (cloud) | Corvus-gent/loading-website |
 | T05 | Court characters + assets: #178, #177 | Claude Code (cloud) | Corvus-gent/loading-website |
@@ -16,7 +16,7 @@ One file = one task = one owner. Read `BRAIN.md` first.
 | T10 | Corvus app iOS + Android | Codex | Corvus-gent/corvus-app (new) |
 | T11 | Review every night PR | Grok + ChatGPT Go + free council | all |
 | T12 | Morning report + /recap lines | Claude Code (cloud) | brain/ |
-| T13 | Blog: the crow code (agent language) | Claude Code (cloud) | Corvus-gent/loading-website |
+| T13 | Blog: the crow code (agent language) | waits for Gabe (draft in Claude Docs) | Corvus-gent/loading-website |
 | T14 | crowzip: tokenizer-aware compressor | Claude Code (cloud) | gabe-maxxing/crowzip (new) |
 
 Status lives in the brain: `CLAIM Txx <seat>` when you start, `DONE Txx <PR link>` or `BLOCKED Txx <why>` when you stop.
