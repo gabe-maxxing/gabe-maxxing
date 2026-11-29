@@ -25,3 +25,31 @@ Write results to `crowzip/paper/results.md` + raw CSV.
 6. **Entropy bound**: estimate bits per message with a small LM, compare to tokens used (how far from Shannon).
 7. **Channel layer, separate from tokens**: bytes over ntfy vs ggwave sound bitrate — shows transport compression ≠ context compression.
 8. **Auditability**: can a human read a decoded message with only the codebook? (safety angle).
+
+## Adaptive dialects + orchestrator (added 01:42, core contribution)
+One crow code core, one **dialect per seat**. Each seat has its own tokenizer, personality, strengths and weaknesses; the translator exploits that.
+
+**Seat profile** (`crowzip/seats/<seat>.json`): tokenizer, cost per symbol, context size, price per 1M tokens (0 for free), strengths/weaknesses as task-type scores (code, review, Chinese, math, creative, long context), preferred register (terse / verbose / bilingual), error profile (what it misreads).
+Seats: codex, claude-code, claude-chat, grok, chatgpt-go, deepseek, qwen, kimi, glm, gemini, ollama-local.
+
+**Dialect** = core codebook re-optimised per seat: cost_seat(m) = Σ_i min_s |T_seat(s)| subject to fidelity_seat(s) ≥ τ. Symbols a seat misreads are banned for that seat even if cheap.
+
+**Translator** `crowzip translate --to <seat>`: core → seat dialect, adds only the context that seat needs for its role (Codex gets file paths + acceptance tests, Grok gets the diff + risk list, DeepSeek gets Chinese framing).
+
+**Orchestrator** `crowzip route "<task>"`: picks the seat by expected value = P(success | seat, task type) × value − token cost − latency; learns P from DONE/BLOCKED/REVIEW history in the brain (bandit, e.g. Thompson sampling). Output = seat + message in that seat's dialect.
+
+## The 9 experiments, worked out (all go in the paper; Gabe cuts later)
+Use the same 50–200 real brain messages + 20 synthetic tasks for all. Seed 1729. Report mean ± 95% CI.
+| # | Question | Setup | Metric | Baselines | Figure |
+|---|---|---|---|---|---|
+| E1 | What does a message cost per model? | encode every message in every method, count with each seat's tokenizer | tokens/message, % vs English | English, terse, JSON, LLMLingua-2, AACP-style, PAIRL-style, gzip+b64 | heatmap method × tokenizer |
+| E2 | Does meaning survive? | seat A encodes, seat B decodes (all pairs), judge model + 20 human checks | fidelity 1–5, task success % | same | pair matrix A×B |
+| E3 | Best trade-off? | sweep compression level | tokens vs fidelity | same | rate–distortion curve (headline) |
+| E4 | When does the codebook pay off? | count codebook tokens in system prompt | break-even N = C_book / (cost_EN − cost_crow) | core vs dialect | line plot over N |
+| E5 | What causes the gain? | ablate schema / codebook / filler / script swap | Δ tokens, Δ fidelity | full crowzip | bar chart |
+| E6 | How close to the limit? | bits/message from a small LM (−log2 p) | tokens ÷ bits | — | gap to Shannon |
+| E7 | Transport ≠ context | same messages over ntfy bytes, gzip bytes, ggwave seconds, then tokens after decode | bytes, seconds, tokens | GibberLink/ggwave | two-axis plot |
+| E8 | Can humans audit it? | 5 people decode 20 messages with the codebook only | accuracy, seconds | English | table |
+| E9 | Does the language evolve? | self-play: seats rewrite codebook to cut tokens, fidelity gate τ, 20 rounds | tokens, fidelity, human-readability per round | frozen codebook | drift curve |
+| E10 | Do dialects + orchestrator beat one language for all? | same 20 tasks: (a) English to best single seat, (b) core crow code round-robin, (c) dialects + router | task success, total tokens, € | a, b | Pareto plot success vs cost |
+Human parts (E2 checks, E8): prepare forms, mark BLOCKED for Gabe to recruit 5 people.
