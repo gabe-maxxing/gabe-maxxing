@@ -1,0 +1,274 @@
+From ac9ee12da32e8dbd508dfbba2f235a340a8546f4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 29 Nov 2026 01:21:01 +0000
+Subject: [PATCH 7/7] Security headers baseline, recap chat rate limit,
+ SECURITY.md
+
+- vercel.json: site-wide HSTS (2y), nosniff, X-Frame-Options SAMEORIGIN and a
+  Permissions-Policy that leaves the Curiosity pages' own policy alone
+- recap chat relay: 20 requests/min per daily IP hash, fails open on storage outage
+- tests: test:recap (now in CI) and test:security
+- SECURITY.md: report to hello@corvus.gent
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QmaTDQWtgbALXzsYTEpu7H
+---
+ SECURITY.md                | 25 +++++++++++++++
+ api/_recap-chat.js         | 63 +++++++++++++++++++++++++-------------
+ package.json               |  2 ++
+ tests/recap-chat.mjs       | 44 ++++++++++++++++++++++++++
+ tests/security-headers.mjs | 38 +++++++++++++++++++++++
+ vercel.json                | 21 +++++++++++++
+ 6 files changed, 172 insertions(+), 21 deletions(-)
+ create mode 100644 SECURITY.md
+ create mode 100644 tests/recap-chat.mjs
+ create mode 100644 tests/security-headers.mjs
+
+diff --git a/SECURITY.md b/SECURITY.md
+new file mode 100644
+index 00000000..741dc191
+--- /dev/null
++++ b/SECURITY.md
+@@ -0,0 +1,25 @@
++# Security policy
++
++## Reporting a vulnerability
++
++Please email **hello@corvus.gent** with:
++
++- the affected URL or file,
++- steps to reproduce (a request, a payload or a short video is enough),
++- what an attacker could do with it.
++
++Please do not open a public GitHub issue, post the details on social media, or test against other people's accounts or data. Use your own account and stop as soon as you can show the problem.
++
++We aim to reply within 3 working days and to fix confirmed issues as fast as their severity requires. We are happy to credit you once the fix is live, unless you prefer to stay anonymous.
++
++## Scope
++
++- `corvus.gent`, `stats.corvus.gent`, `admin.corvus.gent` and the code in this repository.
++- Out of scope: denial-of-service and volume testing, social engineering, physical attacks, and reports from automated scanners without a working proof of concept.
++
++## What we already do
++
++- Strict Content-Security-Policy per page, generated from the built HTML (`tools/site/csp.py`), plus HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options` and a site-wide `Permissions-Policy` (`vercel.json`).
++- Rate limits on the recap login and recap chat relay; origin and content-type checks on recap writes.
++- Private recap hours never leave the server; public pages and APIs only receive the filtered week.
++- Secrets live in Vercel environment variables, never in the repository.
+diff --git a/api/_recap-chat.js b/api/_recap-chat.js
+index 78eb6ac4..d9a11dc6 100644
+--- a/api/_recap-chat.js
++++ b/api/_recap-chat.js
+@@ -31,28 +31,49 @@ export function providerRequest(provider, key, model, messages, context) {
+   };
+ }
+ 
+-export default async function recapChat(req, res) {
+-  res.setHeader('Cache-Control', 'no-store');
+-  if (req.method !== 'POST') return res.status(405).end();
+-  if (req.headers.origin !== 'https://corvus.gent' || req.headers['content-type']?.split(';')[0] !== 'application/json') return res.status(403).end();
+-  const { provider, model, messages, context } = req.body || {};
+-  const key = req.headers.authorization?.startsWith('Bearer ') ? req.headers.authorization.slice(7) : '';
+-  let options;
+-  try { options = providerRequest(provider, key, model, messages, context); }
+-  catch (error) { return res.status(400).json({ error: error.message }); }
++// 20 relayed requests per visitor per minute; the relay must never become an open proxy.
++async function defaultLimit(req) {
+   try {
+-    const response = await fetch(options.url, {
+-      method: 'POST', headers: options.headers, body: JSON.stringify(options.body),
+-      redirect: 'error', signal: AbortSignal.timeout(25000),
+-    });
+-    if (!response.ok) return res.status(502).json({ error: `Provider returned HTTP ${response.status}. Check your key, model ID and quota.` });
+-    const result = await response.json();
+-    const reply = provider === 'claude'
+-      ? result.content?.filter(part => part.type === 'text').map(part => part.text).join('\n')
+-      : result.choices?.[0]?.message?.content;
+-    if (typeof reply !== 'string' || !reply.trim()) return res.status(502).json({ error: 'The provider returned no text.' });
+-    return res.status(200).json({ reply: reply.slice(0, 8000) });
++    const { dailyIPHash, rateLimit } = await import('./_privacy.js');
++    const check = rateLimit('recap-chat:rate:' + dailyIPHash(req, 'recap-chat'), 20, 60);
++    const timeout = new Promise(resolve => setTimeout(() => resolve(true), 800).unref?.());
++    return await Promise.race([check, timeout]);
+   } catch {
+-    return res.status(502).json({ error: 'The provider is unreachable or timed out.' });
++    // Storage outages must not take the chat down; the per-minute cap is best effort.
++    return true;
+   }
+ }
++
++export function createRecapChat({ limit = defaultLimit, fetcher = (...args) => fetch(...args) } = {}) {
++  return async function recapChat(req, res) {
++    res.setHeader('Cache-Control', 'no-store');
++    if (req.method !== 'POST') return res.status(405).end();
++    if (req.headers.origin !== 'https://corvus.gent' || req.headers['content-type']?.split(';')[0] !== 'application/json') return res.status(403).end();
++    if (!await limit(req)) {
++      res.setHeader('Retry-After', '60');
++      return res.status(429).json({ error: 'Too many messages. Try again in a minute.' });
++    }
++    const { provider, model, messages, context } = req.body || {};
++    const key = req.headers.authorization?.startsWith('Bearer ') ? req.headers.authorization.slice(7) : '';
++    let options;
++    try { options = providerRequest(provider, key, model, messages, context); }
++    catch (error) { return res.status(400).json({ error: error.message }); }
++    try {
++      const response = await fetcher(options.url, {
++        method: 'POST', headers: options.headers, body: JSON.stringify(options.body),
++        redirect: 'error', signal: AbortSignal.timeout(25000),
++      });
++      if (!response.ok) return res.status(502).json({ error: `Provider returned HTTP ${response.status}. Check your key, model ID and quota.` });
++      const result = await response.json();
++      const reply = provider === 'claude'
++        ? result.content?.filter(part => part.type === 'text').map(part => part.text).join('\n')
++        : result.choices?.[0]?.message?.content;
++      if (typeof reply !== 'string' || !reply.trim()) return res.status(502).json({ error: 'The provider returned no text.' });
++      return res.status(200).json({ reply: reply.slice(0, 8000) });
++    } catch {
++      return res.status(502).json({ error: 'The provider is unreachable or timed out.' });
++    }
++  };
++}
++
++export default createRecapChat();
+diff --git a/package.json b/package.json
+index 3e2e127f..1a82af5a 100644
+--- a/package.json
++++ b/package.json
+@@ -35,6 +35,8 @@
+     "test:privacy:browser": "REDIS_URL=redis://127.0.0.1:16380/14 SESSION_SECRET=local-test-only playwright test tests/privacy.spec.mjs",
+     "test:geo": "node --experimental-vm-modules tests/geo.mjs",
+     "test:stats": "node --experimental-vm-modules tests/stats-countries.mjs",
++    "test:recap": "node tests/recap.mjs && node tests/recap-chat.mjs",
++    "test:security": "node tests/security-headers.mjs",
+     "test:eu": "node tests/eu-config.mjs && node tests/redis-migration.mjs && node tests/region-probe.mjs",
+     "test:x": "node tests/x-time.mjs && node tests/x-stats.mjs",
+     "test:x:browser": "playwright test tests/x-stats.spec.mjs",
+diff --git a/tests/recap-chat.mjs b/tests/recap-chat.mjs
+new file mode 100644
+index 00000000..be0fe941
+--- /dev/null
++++ b/tests/recap-chat.mjs
+@@ -0,0 +1,44 @@
++import assert from 'node:assert/strict';
++import { createRecapChat } from '../api/_recap-chat.js';
++
++function response() {
++  const res = { statusCode: 0, headers: {}, body: undefined };
++  res.setHeader = (key, value) => { res.headers[key] = value; };
++  res.status = code => { res.statusCode = code; return res; };
++  res.json = body => { res.body = body; return res; };
++  res.end = () => res;
++  return res;
++}
++
++const request = (headers = {}) => ({
++  method: 'POST',
++  headers: { origin: 'https://corvus.gent', 'content-type': 'application/json', authorization: 'Bearer test-key-123', ...headers },
++  body: { provider: 'openai', model: 'gpt-test', messages: [{ role: 'user', content: 'hi' }] },
++});
++
++let upstream = 0;
++const fetcher = async () => { upstream++; return { ok: true, json: async () => ({ choices: [{ message: { content: 'hello' } }] }) }; };
++
++let allowed = 2;
++const chat = createRecapChat({ limit: async () => allowed-- > 0, fetcher });
++for (let i = 0; i < 2; i++) {
++  const res = response();
++  await chat(request(), res);
++  assert.equal(res.statusCode, 200);
++  assert.equal(res.body.reply, 'hello');
++}
++const limited = response();
++await chat(request(), limited);
++assert.equal(limited.statusCode, 429);
++assert.equal(limited.headers['Retry-After'], '60');
++assert.equal(upstream, 2, 'a limited request must never reach the provider');
++
++const foreign = response();
++await createRecapChat({ limit: async () => { throw new Error('limit must not run first'); }, fetcher })(request({ origin: 'https://evil.example' }), foreign);
++assert.equal(foreign.statusCode, 403);
++
++const unavailable = response();
++await createRecapChat({ fetcher })(request(), unavailable);
++assert.equal(unavailable.statusCode, 200, 'storage outages fail open for the best-effort cap');
++
++console.log('Recap chat origin check, rate limit and provider relay passed.');
+diff --git a/tests/security-headers.mjs b/tests/security-headers.mjs
+new file mode 100644
+index 00000000..df592f1d
+--- /dev/null
++++ b/tests/security-headers.mjs
+@@ -0,0 +1,38 @@
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++
++const { headers } = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url)));
++const global = key => headers.filter(rule => rule.source === '/(.*)').flatMap(rule => rule.headers).find(h => h.key === key)?.value;
++
++assert.match(global('Strict-Transport-Security') ?? '', /max-age=(\d+)/);
++assert(Number(/max-age=(\d+)/.exec(global('Strict-Transport-Security'))[1]) >= 31536000, 'HSTS must last at least a year');
++assert.equal(global('X-Content-Type-Options'), 'nosniff');
++assert.equal(global('X-Frame-Options'), 'SAMEORIGIN');
++assert.equal(global('Referrer-Policy'), 'no-referrer');
++
++const csp = global('Content-Security-Policy') ?? '';
++for (const directive of ["default-src 'none'", "object-src 'none'", "frame-ancestors 'self'", "base-uri 'self'"]) {
++  assert(csp.includes(directive), 'base CSP misses ' + directive);
++}
++for (const rule of headers) {
++  for (const header of rule.headers.filter(h => h.key === 'Content-Security-Policy')) {
++    assert(!/'unsafe-inline'|'unsafe-eval'/.test(header.value), rule.source + ' allows unsafe inline or eval');
++    assert(/frame-ancestors '(self|none)'/.test(header.value), rule.source + ' lacks frame-ancestors');
++  }
++}
++
++const permissions = headers.find(rule => rule.headers.some(h => h.key === 'Permissions-Policy') && rule.source.startsWith('/((?!'));
++assert(permissions, 'site-wide Permissions-Policy missing');
++const policy = permissions.headers.find(h => h.key === 'Permissions-Policy').value;
++for (const feature of ['payment=()', 'usb=()', 'browsing-topics=()']) assert(policy.includes(feature), 'Permissions-Policy misses ' + feature);
++// Curiosity pages carry their own policy for the embedded game; the site-wide rule must not collide.
++assert(!new RegExp('^' + permissions.source).test('/curiositycraft/play'));
++assert(new RegExp('^' + permissions.source).test('/recap/chat'));
++
++for (const route of ['/admin/recap', '/public/recap-admin/:path*']) {
++  const rule = headers.find(r => r.source === route);
++  assert(rule, route + ' needs explicit headers');
++  assert(rule.headers.some(h => h.key === 'Cache-Control' && /no-store/.test(h.value)), route + ' must not be cached');
++  assert(rule.headers.some(h => h.key === 'X-Robots-Tag' && /noindex/.test(h.value)), route + ' must not be indexed');
++}
++console.log('Security headers: HSTS, nosniff, frame, referrer, permissions and CSP baseline passed.');
+diff --git a/vercel.json b/vercel.json
+index db65f220..09980ce3 100644
+--- a/vercel.json
++++ b/vercel.json
+@@ -1751,6 +1751,27 @@
+         {
+           "key": "Referrer-Policy",
+           "value": "no-referrer"
++        },
++        {
++          "key": "Strict-Transport-Security",
++          "value": "max-age=63072000"
++        },
++        {
++          "key": "X-Content-Type-Options",
++          "value": "nosniff"
++        },
++        {
++          "key": "X-Frame-Options",
++          "value": "SAMEORIGIN"
++        }
++      ]
++    },
++    {
++      "source": "/((?!curiosity).*)",
++      "headers": [
++        {
++          "key": "Permissions-Policy",
++          "value": "camera=(self), microphone=(self), geolocation=(self), payment=(), usb=(), serial=(), hid=(), bluetooth=(), browsing-topics=()"
+         }
+       ]
+     },
+-- 
+2.43.0
+
