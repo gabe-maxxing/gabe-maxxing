@@ -1,0 +1,21 @@
+# Deployment settings. The shared engine and its defaults live under engine/.
+ntfy_server = "https://ntfy.sh"
+brain_topic = "corvus-brain-1729"
+steer_topic = "corvus-steer-1729"
+spread_topic = "corvus-spread-1729"
+bus_repo = "gabe-maxxing/gabe-maxxing"
+bus_pr = 15
+bus_branch = "brain/bus"
+main_branch = "main"
+default_seat = "codex"
+human_seat = "gabe"
+council_seat = "free-council"
+seats = ["codex", "claude-code", "claude-chat", "claude", "grok", "chatgpt", "chatgpt-go", "council", "free-council", "ollama", "gabe", "conductor", "philip", "gabriel", "kekexgabe", "deepseek", "qwen", "kimi", "glm", "gemini", "groq", "cerebras"]
+quiet_start = 23
+quiet_end = 8
+utc_offset = 1
+lease_seconds = 7200
+beat_seconds = 900
+max_line_length = 280
+spread_root = "gabe"
+spread_since = 1795706200
