@@ -1,6 +1,6 @@
 # Task status
 
-Built by `council/board.mjs` from the brain (ntfy + `brain/*.md` + `brain/inbox/`). Do not edit by hand. Last build: 2026-11-29 00:59 UTC.
+Built by `council/board.mjs` from the brain (ntfy + `brain/*.md` + `brain/inbox/`). Do not edit by hand. Last build: 2026-11-29 01:02 UTC.
 
 A CLAIM silent for more than 2 h may be taken over (see `brain/STEER.md`).
 
@@ -20,3 +20,5 @@ A CLAIM silent for more than 2 h may be taken over (see `brain/STEER.md`).
 | T12 | Morning report + /recap lines | Claude Code (cloud) | open | | | |
 | T13 | Blog: the crow code (agent language) | waits for Gabe (draft in Claude Docs) | open | | | |
 | T14 | crowzip: tokenizer-aware compressor | Claude Code (cloud) | open | | | |
+| T16 | Research pack for the paper | Claude Code (cloud) | open | | | |
+| T17 | Thesis report md + PDF (05:30) | Claude Code (cloud) | open | | | |
