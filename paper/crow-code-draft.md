@@ -5,6 +5,8 @@ Draft v0.2 · 29 November 2026
 
 Draft — feedback welcome: [gabriel@corvus.gent](mailto:gabriel@corvus.gent)
 
+**Update (T17, 29 Nov 2026):** the long version with measured results on 96 messages (crowzip, six tokenizers, fidelity pilot) is in [`paper/thesis/report.md`](thesis/report.md) ([PDF](thesis/report.pdf)); 4-page version in [`paper/thesis/paper-short.md`](thesis/paper-short.md).
+
 ---
 
 ## Abstract
