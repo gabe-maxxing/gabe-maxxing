@@ -1,4 +1,4 @@
-<a href="https://gabe-maxxing.github.io/corvus-noctis/">
+<a href="https://gabe-maxxing.github.io/corvus-noctis/app/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/boot.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/boot-light.svg">
@@ -11,6 +11,23 @@ $ whoami<br>
 Gabriel / 盖博 · Ghent<br>
 AI forward deployed engineer<br>
 founder of Corvus studio</samp>
+
+[**Enter Corvus Noctis ↗**](https://gabe-maxxing.github.io/corvus-noctis/app/) · My ARM64 kernel has a little WebAssembly shell you can visit.
+
+<details>
+<summary>Lift the jar.</summary>
+
+The lamp is lit at noon. In the shell, type:
+
+```text
+dio what good is a crown to a dog?
+```
+
+</details>
+
+[**Meet Whitney**](https://github.com/gabe-maxxing/stayawake/releases/tag/v1.2.0) · A real Dogo Argentino keeps watch in my terminal while the Mac stays awake. [17-second film ↗](https://github.com/user-attachments/assets/30608a34-13cb-48af-8264-e16592a7aa1f)  
+[**Inside FlowSOM**](https://github.com/gabe-maxxing/FlowSOM/blob/main/src/benchmark.py) · A look at how I benchmark self-organizing maps on flow cytometry data.  
+[**Shipped at Dwengo**](https://github.com/SELab-2/Dwengo-1/pull/190) · Teacher invitations, from the UI to the controller tests.
 
 **[`hire me on Fiverr ↗`](https://www.fiverr.com/gabe_maxxing)** · `websites in 48h`
 

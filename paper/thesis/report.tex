@@ -156,8 +156,16 @@ a judge that passes both sanity controls, crowzip keeps meaning better:
 4.20 vs 3.64 on a 1--5 scale, paired difference +0.55 {[}0.29, 0.84{]},
 sign test p \textless{} 0.001. The codebook legend (187--207 tokens)
 pays for itself after 55--63 messages per receiver without prompt
-caching. Personal decompression, the router, codebook evolution and
-human auditability remain \textbf{planned}; we specify them as a
+caching. We also rebuild the bus with mechanisms from CPUs, robot
+middleware and IoT brokers (interrupts, CAN-style arbitration, leases
+with heartbeats, MQTT last will, retained state); measured wake-up
+latency drops from a one-hour poll to 27 s, and simulation shows
+arbitration removing duplicated work entirely. We also describe Corvus
+OS, a from-scratch Rust kernel intended to turn every acquired machine
+into a dedicated local-model node; it boots in an emulator today, and
+its efficiency claim is stated as a hypothesis with the experiment that
+would test it. Personal decompression, the router, codebook evolution
+and human auditability remain \textbf{planned}; we specify them as a
 research agenda.
 
 \textbf{Keywords:} multi-agent systems · prompt compression · tokenizers
@@ -210,6 +218,10 @@ enhancement layers.
 \item
   A zero-hardware shared-brain architecture for heterogeneous agents, in
   daily use, with its protocol and failure modes (Chapter 3).
+\item
+  Corvus OS, a from-scratch \texttt{no\_std} Rust kernel built as the
+  future node layer for local models, with its current status and a
+  falsifiable efficiency experiment (§3.6; work in progress).
 \item
   A tokenizer-aware codebook objective and an open implementation
   (crowzip) with a measured benchmark on 96 real messages, six
@@ -447,7 +459,8 @@ an observation, not a rate. It does show that, for this system,
 
 \textbf{Duplicated work.} Two seats can claim one task. The rule ``CLAIM
 first; a CLAIM silent for more than two hours may be taken over'' is a
-lease without a lock server.
+lease without a lock server. §3.5 replaces it with an arbitrated lock, a
+heartbeat and a last-will message.
 
 \hypertarget{security-and-auditability}{%
 \subsection{3.4 Security and
@@ -466,6 +479,216 @@ the translator or the recipient introduced a disputed statement.
 Compression makes this more, not less, important: a codebook is an
 attack surface (a poisoned entry silently changes meaning), and a
 human-readable codebook is a defence.
+
+\hypertarget{bus-v3-borrowing-from-cpus-robots-and-iot}{%
+\subsection{3.5 Bus v3: borrowing from CPUs, robots and
+IoT}\label{bus-v3-borrowing-from-cpus-robots-and-iot}}
+
+The failure modes in §3.3 are old problems. Hardware buses, robot
+middleware and IoT brokers solved them decades ago, so we copied the
+mechanisms instead of inventing new ones. The implementation is
+\texttt{bus/} (Rust, standard library only, 14 unit tests) plus
+\texttt{scripts/brain.sh} (bash) and an always-open draft pull request
+that acts as the interrupt line.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Problem in the brain
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mechanism
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Borrowed from
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Seats only learn about events when they poll & Interrupt: a comment or
+push on the bus PR wakes the orchestrator & CPU interrupts \\
+Everything looks equally urgent & Fixed priority per message kind; lower
+number wins & Interrupt levels; CAN identifiers (ISO 11898) \\
+Two seats claim one task & CLAIM is a lock on a totally ordered log; the
+first claim wins, the loser learns the holder and backs off without
+destroying anyone's message & CAN bitwise arbitration \\
+A silent seat may be dead or just slow & Lease plus \texttt{BEAT}
+heartbeat (15 min, lease 3×); expiry frees the task & Kubernetes
+\texttt{Lease}; ROS 2 liveliness QoS \\
+A dead seat leaves no trace & \texttt{WILL} text, published by the
+ledger when the lease expires & MQTT Last Will and Testament \\
+Late joiners must replay history & The last state per task is retained
+and versioned; readers fetch only changed tasks & MQTT retained
+messages; ROS 2 \texttt{transient\_local} durability; cache coherence \\
+ntfy 429 forces double posting & At-least-once delivery on two channels;
+the ledger drops repeats per (kind, task, seat) & MQTT QoS 1 \\
+Long messages fill the bus and the quota & Max 280 characters; payload
+goes behind a link & DMA (payload by reference) \\
+A task that keeps failing is retried forever & After 3 expired leases,
+escalate to the human & Erlang/OTP supervisor restart intensity \\
+The human is woken at night & DONE/BLOCKED in quiet hours (23--08 local)
+go into one morning digest unless marked \texttt{!urgent} & Amdahl's
+law: the human is the serial fraction \\
+\end{longtable}
+
+\textbf{Measured on the real system} (29 November 2026; raw data
+\texttt{data/bus-relay-latency.csv}, \texttt{data/bus-replay.csv}):
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Interrupt latency.} Three probe messages posted through
+  \texttt{brain.sh} (no \texttt{gh}, so the slower commit path) woke the
+  orchestrator session 30, 25 and 27 s after posting (mean 27 s). The
+  previous design polled hourly.
+\item
+  \emph{Replay of the real log.} We replayed every message of the first
+  nights (ntfy mirror, repository inbox and bus inbox: 28 events, 5
+  seats, 13 tasks) through the new ledger. 11 of 28 lines (39\%)
+  exceeded the 280-character rule (median 250, maximum 1,382
+  characters). Moving the excess behind a link would cut bus bytes from
+  9,997 to 4,865 (−51\%). The ledger flagged 4 events as at-least-once
+  duplicates (two CLAIMs, one DONE, one BLOCKED), each posted to both
+  ntfy and the fallback inbox. No claim conflicts occurred on that
+  night. All 12 DONE/BLOCKED lines fell in quiet hours: the old design
+  would have paged the human 12 times, the new pager sends one digest. 7
+  of the 12 lines name the human as the one who must act.
+\end{itemize}
+
+\textbf{Simulated} (seed 1729; \texttt{bus/src/sim.rs}, output
+\texttt{data/bus-sim.csv}; parameters chosen to match the night, not
+fitted). Simulation shows what the mechanisms do under load, not what
+they did:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Experiment
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Setting
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Result
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+S1 wake latency (20,000 events) & poll every 60 / 15 / 5 min & mean
+1,795 / 452 / 150 s, 24 / 96 / 288 wake-ups per day \\
+& interrupt (measured 27 s ± 50\%) & mean 27 s, p95 39 s, no idle
+wake-ups \\
+S2 duplicate work (20 tasks, claims visible after 15 min, 500 nights) &
+2 / 4 / 6 seats, no lock & 7.6 / 20.1 / 32.3 duplicated task starts, 415
+/ 1,104 / 1,768 wasted minutes per night \\
+& 2 / 4 / 6 seats, arbitration (60 s read-back) & 0 duplicates; 5.8 /
+18.8 / 33.5 lost arbitrations of 60 s each; makespan 586 / 320 / 237 min
+instead of 785 / 592 / 522 \\
+S3 crashed seats (5,000 tasks of 20--180 min, 15\% crash) & old rule:
+silent 2 h may be taken over & mean recovery 81 min, 1,420 healthy tasks
+wrongly taken over \\
+& beat 15 min, lease 45 min, will & mean recovery 40 min, 0 wrong
+takeovers \\
+\end{longtable}
+
+Two observations. First, with arbitration more seats help: makespan
+falls from 586 to 237 minutes going from 2 to 6 seats. Without a lock,
+extra seats mostly add duplicated work. Second, the old two-hour rule
+fails both ways: it is slow for crashed seats and wrong for healthy long
+tasks. A heartbeat separates ``slow'' from ``dead'', which is why every
+robot middleware has one.
+
+\textbf{Limits.} The latency probes are three samples on one day through
+one hosting provider. The replay covers one operator's first nights (28
+events). The simulations use simple distributions (uniform task lengths,
+uniform start times) and a fixed 15-minute visibility lag. They are
+there to explain mechanisms, not to predict rates.
+
+\hypertarget{corvus-os-the-node-layer-status-and-plan}{%
+\subsection{3.6 Corvus OS: the node layer (status and
+plan)}\label{corvus-os-the-node-layer-status-and-plan}}
+
+The brain treats every machine as a seat. The plan is that each machine
+Gabe acquires gets \textbf{Corvus OS} (repository
+\texttt{corvus-noctis}) installed directly, so that as much of its
+hardware as possible goes to the project's work. That work is mostly
+local language models, shared over Ethernet on the home network and
+joining the brain as seats like any hosted model. A general-purpose
+desktop OS spends memory, scheduler time and attack surface on things a
+dedicated model node never uses. The bet is that a small kernel built
+for one job can leave more of the machine to inference and make every
+node behave the same.
+
+\textbf{What exists today} (measured from the repository, 29 November
+2026):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Kernel:} written from scratch in Rust,
+  \texttt{\#!{[}no\_std{]}}, for AArch64. About 2,000 lines in
+  \texttt{src/}, 33 commits since 24 November 2026, MIT-licensed.
+\item
+  \textbf{Boot and console:} it boots on the QEMU \texttt{virt} board to
+  a serial shell and a graphical console (ramfb, virtio tablet input),
+  with a small interpreted language (CrowC) and a bounded event loop.
+\item
+  \textbf{Assembly:} following the language policy (§3.5, T21), a single
+  assembly file remains: the boot stub, which sets up the stack and
+  clears BSS before the first Rust call. CPU timer, barrier and wait
+  instructions go through a pinned Rust crate.
+\item
+  \textbf{Web edition:} the same shell compiled to WebAssembly runs in a
+  browser.
+\item
+  \textbf{Local model:} the \texttt{dio} command reaches a local model
+  through a host bridge to Ollama. Inference runs on the host, not in
+  the kernel.
+\end{itemize}
+
+\textbf{What does not exist yet:}
+
+\begin{itemize}
+\tightlist
+\item
+  Booting on real hardware. An x86\_64 port and dual boot are planned.
+\item
+  A network driver or TCP/IP stack.
+\item
+  Model inference on a Corvus node, including any GPU drivers.
+\item
+  A brain client on the node.
+\end{itemize}
+
+The ``most efficient OS for this project'' claim is therefore a
+\textbf{hypothesis}, not a result.
+
+\textbf{Path and the experiment that would test it:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A virtio-net and then a physical Ethernet driver, with a no\_std
+  TCP/IP stack.
+\item
+  A no\_std build of \texttt{brainbus} (§3.5), so that a node can CLAIM,
+  BEAT and post DONE natively.
+\item
+  CPU inference of a small quantised model on the node.
+\item
+  The measurement: on identical hardware, tokens per second, tokens per
+  joule and time-to-first-token for the same model and prompts, under
+  Corvus OS versus a minimal Linux running Ollama.
+\end{enumerate}
+
+Accelerator support is the hardest step and the most likely place for a
+pragmatic hybrid: a Linux driver domain with Corvus as the control
+plane.
 
 \hypertarget{zip-crow-code-and-crowzip}{%
 \section{4 Zip: crow code and crowzip}\label{zip-crow-code-and-crowzip}}
@@ -1177,6 +1400,16 @@ experiment.
   \textbf{Safety of compressed coordination.} Codebook poisoning, symbol
   spoofing and provenance on a public bus; what audit record makes a
   disputed handoff attributable? (§3.4.)
+\item
+  \textbf{Coordination transport.} Do interrupts, arbitration and leases
+  (§3.5) keep their gains with more seats, real crashes and a second
+  operator? Replay several nights and run the same mechanisms on a
+  self-hosted broker (S1--S3 on real logs).
+\item
+  \textbf{A dedicated OS for model nodes.} Does a small purpose-built
+  kernel give more tokens per second and per joule than a minimal Linux
+  on the same hardware? First experiment: Corvus OS versus Linux +
+  Ollama on identical machines, same model and prompts (§3.6).
 \end{enumerate}
 
 Near-term engineering: a public playground where anyone can zip text and
@@ -1202,21 +1435,29 @@ crowzip benchmark.
 \addcontentsline{toc}{section}{References}
 
 Alakuijala, J. et al.~Brotli compressed data format. RFC 7932, 2016. ·
-Chang et al.~A token-efficient data layer for agentic communication.
-IETF Internet-Draft, 2025. · Collet, Y. and Kucherawy, M. Zstandard
-compression. RFC 8878, 2021. · Delétang, G. et al.~Language modeling is
-compression. ICLR 2024. · Du, Y. et al.~Improving factuality and
-reasoning in language models through multiagent debate. 2023. · Finin,
-T. et al.~KQML as an agent communication language. CIKM 1994. · FIPA.
-ACL message structure specification. 2002. · Gerganov, G. ggwave.
+Amdahl, G. Validity of the single processor approach to achieving large
+scale computing capabilities. AFIPS 1967. · Armstrong, J. Making
+reliable distributed systems in the presence of software errors. PhD
+thesis, KTH, 2003. · Banks, A. et al.~MQTT Version 5.0. OASIS Standard,
+2019. · Chang et al.~A token-efficient data layer for agentic
+communication. IETF Internet-Draft, 2025. · Collet, Y. and Kucherawy, M.
+Zstandard compression. RFC 8878, 2021. · Delétang, G. et al.~Language
+modeling is compression. ICLR 2024. · Du, Y. et al.~Improving factuality
+and reasoning in language models through multiagent debate. 2023. ·
+Finin, T. et al.~KQML as an agent communication language. CIKM 1994. ·
+FIPA. ACL message structure specification. 2002. · Gerganov, G. ggwave.
 Software. · Hegazy, M. Diversity of thought elicits stronger reasoning
 capabilities in multi-agent debate frameworks. 2024. · Huffman, D. A
 method for the construction of minimum-redundancy codes. Proc. IRE,
-1952. · Jiang, H. et al.~LLMLingua: compressing prompts for accelerated
-inference of large language models. EMNLP 2023. · Mackay. AACP. IETF
-Internet-Draft, 2026. · M3MAD-Bench. 2026. · Pan, Z. et al.~LLMLingua-2:
-data distillation for efficient and faithful task-agnostic prompt
-compression. 2024. · PAIRL. Software, GitHub. · Rao, R. and Ballard, D.
+1952. · ISO 11898-1. Road vehicles: Controller area network (CAN), Part
+1. 2015. · Jiang, H. et al.~LLMLingua: compressing prompts for
+accelerated inference of large language models. EMNLP 2023. ·
+Kubernetes. Leases (coordination.k8s.io/v1). Documentation. ·
+M3MAD-Bench. 2026. · Mackay. AACP. IETF Internet-Draft, 2026. · Open
+Robotics. ROS 2 Quality of Service settings (deadline, liveliness,
+durability). Documentation. · PAIRL. Software, GitHub. · Pan, Z. et
+al.~LLMLingua-2: data distillation for efficient and faithful
+task-agnostic prompt compression. 2024. · Rao, R. and Ballard, D.
 Predictive coding in the visual cortex. Nature Neuroscience, 1999. ·
 Schwarz, H. et al.~Overview of the scalable video coding extension of
 the H.264/AVC standard. IEEE TCSVT, 2007. · Serapio-García, G. et

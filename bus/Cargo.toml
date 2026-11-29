@@ -1,0 +1,11 @@
+[package]
+name = "brainbus"
+version = "0.1.0"
+edition = "2021"
+description = "Corvus shared-brain bus: line ISA, priorities, leases, last will, retained state, replay and simulator"
+license = "MIT"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3

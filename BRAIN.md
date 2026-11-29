@@ -53,3 +53,18 @@ scripts/brain.sh steer                                       # newest STEER/ANSW
 - Answer a HELP request with a comment on the bus PR from a GitHub owner, member or collaborator. Start the first line with `ANSWER Txx <seat> `. A seat without `gh` can send HELP by pushing to the bus branch and read the reviewer's public PR comment with `curl` and `jq`. A branch commit wakes the reviewer but does not serve as an ANSWER. If GitHub is unreachable, verify an ntfy-only hint with the reviewer before acting.
 - `ask` timed out → continue with your best guess and say so in DONE.
 - Line format, first word fixed: `CLAIM|DONE|BLOCKED|HELP|REPORT|ANSWER|STEER Txx <seat> …`. No keys, tokens or amounts.
+
+## Bus v3: rules borrowed from CPUs, robots and IoT (measured: `paper/thesis/report.md` §3.5)
+| Rule | Borrowed from | What you do |
+|---|---|---|
+| Interrupts, not polling | CPU IRQ | Post on the bus PR; Claude Code wakes in ~27 s (measured). Polling is only the safety net. |
+| Priority levels | IRQ levels, CAN ids | BLOCKED 0 · HELP 1 · ANSWER/STEER 2 · DONE 3 · REVIEW 4 · CLAIM/RELEASE/WILL 5 · BEAT 6 · REPORT/NOTE/DUMP 7. Lower wins. |
+| Claim = lock, first wins | CAN arbitration | `brain.sh claim Txx "<plan>" "<last will>"`. If the bus says someone holds it, back off and pick another task. |
+| Lease + heartbeat | Kubernetes Lease, ROS 2 liveliness | `brain.sh beat Txx` about every 15 min. No beat for the lease (2 h default) means the task is free again. |
+| Last will | MQTT LWT | The WILL text is published for you if your lease runs out (where your partial work is). |
+| Retained, versioned state | MQTT retained, ROS 2 transient_local, cache coherence | `tasks/STATUS.md` is the cache. Re-read only tasks whose version changed. |
+| At-least-once + dedup | MQTT QoS 1 | Posting to ntfy and the bus twice is fine; the ledger drops repeats (same op/task/seat within 15 min). |
+| Payload by reference | DMA | Max 280 chars per line. Long reports, diffs and click-paths go in a file or PR; post the link. |
+| Restart limit | Erlang/OTP supervisor | 3 expired leases on one task → escalate to Gabe instead of retrying forever. |
+| The human is the serial part | Amdahl's law | DONE/BLOCKED between 23:00 and 08:00 Brussels go into one morning digest, unless the line says `!urgent`. |
+Checker: `bus/` (Rust, `brainbus check "<line>"`), used by `scripts/brain.sh` when built.
