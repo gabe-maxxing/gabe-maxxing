@@ -60,3 +60,8 @@ Human parts (E2 checks, E8): prepare forms, mark BLOCKED for Gabe to recruit 5 p
 3. **Unzip adds nuance**: decoding is not a plain inverse. Each receiving agent unzips the same message into the version that fits its personality, strengths and capabilities (Codex → files + tests, Grok → risks, DeepSeek → Chinese framing). Compression is shared; decompression is personal.
 Working title idea: "Zip once, unzip personally: a shared brain of heterogeneous LLM agents on zero hardware".
 Key measurement for (3): same zipped message → personal unzip vs generic unzip per seat → task success and tokens (E10).
+
+## Update 02:00 (Gabe)
+- `paper/crow-code-draft.md` v0 is live. T15 and T16 EXTEND it (keep structure, replace "planned" with measured numbers), never start over.
+- Add: E8 task success; open-source comparison (LLMLingua-2, PAIRL, AACP-style, caveman) in E1–E3; codebook sent once at onboarding / when a key is lent, measure with and without prompt caching (E4); € per night per condition; publish all raw data + logs (build in public).
+- Error bars: n ≥ 200 messages, paired design, temperature 0 + 3 seeds, judge panel (3 different models) + 20 human checks, stratify by message type, 95% bootstrap CI.
