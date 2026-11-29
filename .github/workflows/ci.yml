@@ -3,7 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
-    paths: ["council/**", "scripts/**", ".github/workflows/**"]
+    paths: ["council/**", "scripts/**", "bus/**", ".github/workflows/**"]
 permissions:
   contents: read
 jobs:
@@ -20,3 +20,10 @@ jobs:
         run: for f in council/*.mjs; do node --check "$f"; done
       - name: shell scripts (bash -n + shellcheck)
         run: for f in scripts/*.sh; do bash -n "$f" && shellcheck "$f"; done
+  bus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --release --manifest-path bus/Cargo.toml
+      - run: cargo run --release -q --manifest-path bus/Cargo.toml -- sim 27 > /tmp/sim.csv && diff <(sort /tmp/sim.csv) <(sort paper/thesis/data/bus-sim.csv)
