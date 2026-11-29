@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the report."
+title: "Zip once, unzip personally: a shared brain of heterogeneous LLM agents on zero hardware"
+type: report
+authors:
+  - family-names: "Van Langenhove"
+    given-names: "Gabriel"
+    affiliation: "Corvus (independent researcher)"
+date-released: 2026-11-29
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/gabe-maxxing/gabe-maxxing"
+keywords: [multi-agent systems, prompt compression, tokenizers, agent communication, heterogeneous LLMs]

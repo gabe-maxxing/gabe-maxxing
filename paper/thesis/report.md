@@ -69,9 +69,9 @@ Emergent-communication research (Lewis signalling games and their deep-learning 
 
 The intuition behind "unzip personally" is that different models are good at different things. The evidence is mixed and we report it as such.
 
-- LLMs show measurable and fairly stable synthetic personality profiles under validated psychometric tests, and these can be shaped by prompting (Serapio-García et al., 2023/2025). Others question whether human Big Five inventories are valid for LLMs at all (Zierahn et al., AIES).
+- LLMs show measurable and fairly stable synthetic personality profiles under validated psychometric tests, and these can be shaped by prompting (Serapio-García et al., 2025). Others question whether human Big Five inventories are valid for LLMs at all (Zierahn et al., 2026).
 - *Prompted* personas ("you are a lawyer") do not improve factual accuracy on average: across 162 roles and four model families the effect was null or slightly negative (Zheng et al., Findings of EMNLP 2024).
-- **Model** diversity, rather than role-play, is the more promising lever: debates between different models outperformed same-model debates in several studies (Du et al., 2023; Hegazy, 2024), but a careful re-evaluation finds multi-agent debate often fails to beat strong single-agent baselines (Zhang et al., 2025), and a 2026 benchmark finds heterogeneous teams mostly land between the best and worst homogeneous team (M3MAD-Bench).
+- **Model** diversity, rather than role-play, is the more promising lever: debates between different models outperformed same-model debates in several studies (Du et al., 2024; Hegazy, 2024), but a careful re-evaluation finds multi-agent debate often fails to beat strong single-agent baselines (Zhang et al., 2025), and a 2026 benchmark finds heterogeneous teams mostly land between the best and worst homogeneous team (M3MAD-Bench; Li et al., 2026).
 
 Our position follows from this: a personal unzip should exploit *measured* capabilities, costs and error profiles of each model, not invented personas. Whether it beats a generic unzip is an open question (E10).
 
@@ -455,7 +455,38 @@ Raw data for this report are in `paper/thesis/data/` (copied from crowzip at com
 
 # References {.unnumbered}
 
-Alakuijala, J. et al. Brotli compressed data format. RFC 7932, 2016. · Amdahl, G. Validity of the single processor approach to achieving large scale computing capabilities. AFIPS 1967. · Armstrong, J. Making reliable distributed systems in the presence of software errors. PhD thesis, KTH, 2003. · Banks, A. et al. MQTT Version 5.0. OASIS Standard, 2019. · Chang et al. A token-efficient data layer for agentic communication. IETF Internet-Draft, 2025. · Collet, Y. and Kucherawy, M. Zstandard compression. RFC 8878, 2021. · Delétang, G. et al. Language modeling is compression. ICLR 2024. · Du, Y. et al. Improving factuality and reasoning in language models through multiagent debate. 2023. · Finin, T. et al. KQML as an agent communication language. CIKM 1994. · FIPA. ACL message structure specification. 2002. · Gerganov, G. ggwave. Software. · Hegazy, M. Diversity of thought elicits stronger reasoning capabilities in multi-agent debate frameworks. 2024. · Huffman, D. A method for the construction of minimum-redundancy codes. Proc. IRE, 1952. · ISO 11898-1. Road vehicles: Controller area network (CAN), Part 1. 2015. · Jiang, H. et al. LLMLingua: compressing prompts for accelerated inference of large language models. EMNLP 2023. · Kubernetes. Leases (coordination.k8s.io/v1). Documentation. · M3MAD-Bench. 2026. · Mackay. AACP. IETF Internet-Draft, 2026. · Open Robotics. ROS 2 Quality of Service settings (deadline, liveliness, durability). Documentation. · PAIRL. Software, GitHub. · Pan, Z. et al. LLMLingua-2: data distillation for efficient and faithful task-agnostic prompt compression. 2024. · Rao, R. and Ballard, D. Predictive coding in the visual cortex. Nature Neuroscience, 1999. · Schwarz, H. et al. Overview of the scalable video coding extension of the H.264/AVC standard. IEEE TCSVT, 2007. · Serapio-García, G. et al. Personality traits in large language models. 2023/2025. · Shannon, C. A mathematical theory of communication. Bell System Technical Journal, 1948. · Starkov, B. and Pidkuiko, A. GibberLink. 2025. · von Frisch, K. The dance language and orientation of bees. 1967. · Zhang et al. Stop overvaluing multi-agent debate. 2025. · Zheng, M. et al. When "a helpful assistant" is not really helpful: personas in system prompts do not improve performances of large language models. Findings of EMNLP 2024. · Zierahn et al. Personality without persons? AIES.
+- Alakuijala, J., Szabadka, Z. Brotli Compressed Data Format. RFC 7932, IETF, 2016. doi:10.17487/RFC7932
+- Amdahl, G. M. Validity of the single processor approach to achieving large scale computing capabilities. Proc. AFIPS Spring Joint Computer Conference, pp. 483–485, 1967. doi:10.1145/1465482.1465560
+- Armstrong, J. Making reliable distributed systems in the presence of software errors. PhD thesis, Royal Institute of Technology (KTH), Stockholm, 2003.
+- Banks, A., Briggs, E., Borgendale, K., Gupta, R. (eds.). MQTT Version 5.0. OASIS Standard, 2019.
+- Chang, Z., Li, J., Cao, Z. A Token-efficient Data Layer for Agentic Communication. IETF Internet-Draft draft-chang-agent-token-efficient-02, 2026 (work in progress).
+- Collet, Y., Kucherawy, M. (ed.). Zstandard Compression and the 'application/zstd' Media Type. RFC 8878, IETF, 2021. doi:10.17487/RFC8878
+- Delétang, G., Ruoss, A., Duquenne, P.-A., et al. Language Modeling Is Compression. ICLR 2024. arXiv:2309.10668
+- Du, Y., Li, S., Torralba, A., Tenenbaum, J. B., Mordatch, I. Improving Factuality and Reasoning in Language Models through Multiagent Debate. ICML 2024, PMLR 235, pp. 11733–11763. arXiv:2305.14325
+- Finin, T., Fritzson, R., McKay, D., McEntire, R. KQML as an agent communication language. Proc. CIKM '94, pp. 456–463, ACM, 1994. doi:10.1145/191246.191322
+- Foundation for Intelligent Physical Agents. FIPA ACL Message Structure Specification. SC00061G, 2002.
+- Gerganov, G. ggwave: tiny data-over-sound library. Software, https://github.com/ggerganov/ggwave (accessed November 2026).
+- Hegazy, M. Diversity of Thought Elicits Stronger Reasoning Capabilities in Multi-Agent Debate Frameworks. arXiv:2410.12853, 2024.
+- Huffman, D. A. A Method for the Construction of Minimum-Redundancy Codes. Proceedings of the IRE, 40(9), 1098–1101, 1952. doi:10.1109/JRPROC.1952.273898
+- ISO 11898-1:2015. Road vehicles — Controller area network (CAN) — Part 1: Data link layer and physical signalling. ISO, 2015.
+- Jiang, H., Wu, Q., Lin, C.-Y., Yang, Y., Qiu, L. LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models. EMNLP 2023, pp. 13358–13376. doi:10.18653/v1/2023.emnlp-main.825
+- Li, A., Zhang, J., Li, L., et al. M3MAD-Bench: multi-agent debate across domains and modalities. arXiv:2601.02854, 2026.
+- Mackay, A. Agent Action Compression Protocol (AACP). IETF Internet-Draft draft-mackay-aacp-03, 2026 (work in progress).
+- Open Robotics. Quality of Service settings. ROS 2 Documentation, https://docs.ros.org (accessed November 2026).
+- Pan, Z., Wu, Q., Jiang, H., et al. LLMLingua-2: Data Distillation for Efficient and Faithful Task-Agnostic Prompt Compression. Findings of ACL 2024, pp. 963–981. doi:10.18653/v1/2024.findings-acl.57
+- PAIRL: Protocol for Agent Intermediate Representation (Lite). Software v1.6, https://github.com/dwehrmann/pairl, 2026.
+- Rao, R. P. N., Ballard, D. H. Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects. Nature Neuroscience, 2(1), 79–87, 1999. doi:10.1038/4580
+- Schwarz, H., Marpe, D., Wiegand, T. Overview of the Scalable Video Coding Extension of the H.264/AVC Standard. IEEE TCSVT, 17(9), 1103–1120, 2007. doi:10.1109/TCSVT.2007.905532
+- Serapio-García, G., Safdari, M., Crepy, C., et al. A psychometric framework for evaluating and shaping personality traits in large language models. Nature Machine Intelligence, 7, 1954–1968, 2025. doi:10.1038/s42256-025-01115-6
+- Shannon, C. E. A Mathematical Theory of Communication. Bell System Technical Journal, 27, 379–423 and 623–656, 1948. doi:10.1002/j.1538-7305.1948.tb01338.x
+- Starkov, B., Pidkuiko, A. GibberLink. Software, https://github.com/PennyroyalTea/gibberlink, 2025.
+- The Kubernetes Authors. Leases. Kubernetes Documentation, https://kubernetes.io/docs/concepts/architecture/leases/ (accessed November 2026).
+- von Frisch, K. The Dance Language and Orientation of Bees. Transl. L. E. Chadwick. Belknap Press of Harvard University Press, 1967.
+- Zhang, H., Cui, Z., Chen, J., et al. Stop Overvaluing Multi-Agent Debate — We Must Rethink Evaluation and Embrace Model Heterogeneity. arXiv:2502.08788, 2025.
+- Zheng, M., Pei, J., Logeswaran, L., Lee, M., Jurgens, D. When "A Helpful Assistant" Is Not Really Helpful: Personas in System Prompts Do Not Improve Performances of Large Language Models. Findings of EMNLP 2024, pp. 15126–15154. doi:10.18653/v1/2024.findings-emnlp.888
+- Zierahn, K., Cachero, C., Korhonen, A., Oliver, N. Personality Without Persons? A Psychometric Critique of Big Five Testing in Large Language Models. AIES 2026, 9(4), 2898–2909. doi:10.1609/aies.v9i4.43359
+
+All references were checked against primary sources (DOI, arXiv, IETF datatracker, ACL Anthology, PMLR) on 29 November 2026.
 
 # Appendix A · Codebook {.unnumbered}
 
