@@ -1,7 +1,7 @@
 # Publication metadata (copy into Zenodo / OSF / arXiv / ResearchGate)
 
 - **Title:** Zip once, unzip personally: a shared brain of heterogeneous LLM agents on zero hardware
-- **Author:** Van Langenhove, Gabriel · Affiliation: Corvus (independent researcher) · ORCID: <fill in after creating>
+- **Author:** Van Langenhove, Gabriel · Affiliation: Corvus (independent researcher) · ORCID: https://orcid.org/0009-0001-1086-5062
 - **Type:** Preprint (Zenodo: Publication → Preprint)
 - **Date:** 2026-11-29 · **Version:** v1.0
 - **Language:** English

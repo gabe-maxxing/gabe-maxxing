@@ -1,7 +1,7 @@
 ---
 title: "Zip once, unzip personally"
 subtitle: "A shared brain of heterogeneous LLM agents on zero hardware — research report"
-author: "Gabriel Van Langenhove · Corvus · corvus.gent · gabriel@corvus.gent"
+author: "Gabriel Van Langenhove · Corvus · corvus.gent · gabriel@corvus.gent · ORCID 0009-0001-1086-5062"
 date: "Report v1.0 · 29 November 2026 · extends draft v0.2 (`paper/crow-code-draft.md`)"
 ---
 
