@@ -1,6 +1,8 @@
 # Crow Code: Tokenizer-Aware Codebooks for Cheap Messages Between Heterogeneous LLM Agents
 
 **Gabriel Van Langenhove** · Corvus · corvus.gent · gabriel@corvus.gent
+[Illustrated web edition](https://corvus.gent/crow-code) · [Full-text PDF](https://corvus.gent/crow-code-v0.3.pdf)
+
 Workshop draft v0.3 · 29 November 2026 · previous version: [`archive/crow-code-draft-v0.2.md`](archive/crow-code-draft-v0.2.md)
 
 > Every number in this draft was measured and can be traced to a file in this repository (see *Provenance* at the end). Anything not yet measured says **TODO**. No number is estimated or filled in by hand.
