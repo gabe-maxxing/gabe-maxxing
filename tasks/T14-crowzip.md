@@ -53,3 +53,10 @@ Use the same 50–200 real brain messages + 20 synthetic tasks for all. Seed 172
 | E9 | Does the language evolve? | self-play: seats rewrite codebook to cut tokens, fidelity gate τ, 20 rounds | tokens, fidelity, human-readability per round | frozen codebook | drift curve |
 | E10 | Do dialects + orchestrator beat one language for all? | same 20 tasks: (a) English to best single seat, (b) core crow code round-robin, (c) dialects + router | task success, total tokens, € | a, b | Pareto plot success vs cost |
 Human parts (E2 checks, E8): prepare forms, mark BLOCKED for Gabe to recruit 5 people.
+
+## Paper framing (Gabe, 01:44 — this is THE story, T15 must follow it)
+1. **Shared brain on limited resources**: many agents (paid seats, free models, a local model) glued together with no hardware of our own, over a free public message bus. Zero servers, €0.
+2. **Zip**: the agents learned one super-compact shared language (crow code) to talk over that bus.
+3. **Unzip adds nuance**: decoding is not a plain inverse. Each receiving agent unzips the same message into the version that fits its personality, strengths and capabilities (Codex → files + tests, Grok → risks, DeepSeek → Chinese framing). Compression is shared; decompression is personal.
+Working title idea: "Zip once, unzip personally: a shared brain of heterogeneous LLM agents on zero hardware".
+Key measurement for (3): same zipped message → personal unzip vs generic unzip per seat → task success and tokens (E10).
