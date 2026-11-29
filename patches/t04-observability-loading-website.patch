@@ -1,0 +1,287 @@
+From e934ce7fbd66330f42cfd38e88b878a62af07e65 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 29 Nov 2026 01:26:11 +0000
+Subject: [PATCH] T04: Cloudflare Web Analytics behind env vars, stats panel,
+ observability research
+
+Off when env vars are missing; no keys in code. Research in docs/OBSERVABILITY.md.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QmaTDSLoH1GyjexkiXaLmu
+---
+ api/_observability.js     | 62 +++++++++++++++++++++++++++++++++++++++
+ api/stats.js              |  1 +
+ docs/OBSERVABILITY.md     | 36 +++++++++++++++++++++++
+ js/analytics.js           |  1 +
+ js/cf-beacon.js           | 17 +++++++++++
+ js/stats-observability.js | 14 +++++++++
+ package.json              |  3 +-
+ stats/index.html          |  3 +-
+ tests/observability.mjs   | 40 +++++++++++++++++++++++++
+ 9 files changed, 175 insertions(+), 2 deletions(-)
+ create mode 100644 api/_observability.js
+ create mode 100644 js/cf-beacon.js
+ create mode 100644 js/stats-observability.js
+ create mode 100644 tests/observability.mjs
+
+diff --git a/api/_observability.js b/api/_observability.js
+new file mode 100644
+index 00000000..ba6b3622
+--- /dev/null
++++ b/api/_observability.js
+@@ -0,0 +1,62 @@
++// Cloudflare Web Analytics (cookieless RUM) read via the GraphQL Analytics API.
++// Everything is off unless the env vars are set. No token ever reaches the browser
++// except the public beacon site token, which Cloudflare designs to be public.
++import {redis,connected} from './_redis.js';
++
++const GRAPHQL='https://api.cloudflare.com/client/v4/graphql';
++const HEX32=/^[0-9a-f]{32}$/i;
++const tzDay=(d=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Brussels'}).format(d);
++
++export function cloudflareConfig(env=process.env){
++ const account=env.CF_ACCOUNT_ID,site=env.CF_WEB_ANALYTICS_SITE_TAG,token=env.CF_ANALYTICS_API_TOKEN;
++ return HEX32.test(account||'')&&HEX32.test(site||'')&&typeof token==='string'&&token.length>=20?{account,site,token}:null;
++}
++export function beaconToken(env=process.env){
++ const t=env.CF_WEB_ANALYTICS_TOKEN;return HEX32.test(t||'')?t.toLowerCase():null;
++}
++
++export const QUERY=`query($account:String!,$site:String!,$from:Date!,$to:Date!){viewer{accounts(filter:{accountTag:$account}){
++days:rumPageloadEventsAdaptiveGroups(limit:31,filter:{siteTag:$site,date_geq:$from,date_leq:$to},orderBy:[date_ASC]){count sum{visits} dimensions{date}}
++countries:rumPageloadEventsAdaptiveGroups(limit:5,filter:{siteTag:$site,date_geq:$from,date_leq:$to},orderBy:[count_DESC]){count dimensions{countryName}}
++}}}`;
++
++const int=v=>Number.isFinite(Number(v))&&Number(v)>=0?Math.round(Number(v)):0;
++// Shape provider output into a small allowlisted summary; never pass raw rows through.
++export function summarize(json,{from,to}){
++ const acct=json?.data?.viewer?.accounts?.[0];
++ if(!acct||json?.errors?.length)return null;
++ const days=(acct.days||[]).filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r?.dimensions?.date||'')).map(r=>({day:r.dimensions.date,pageviews:int(r.count),visits:int(r.sum?.visits)}));
++ const countries=(acct.countries||[]).filter(r=>/^[A-Z]{2}$/.test(r?.dimensions?.countryName||'')).map(r=>({country:r.dimensions.countryName,pageviews:int(r.count)}));
++ const total=k=>days.reduce((n,d)=>n+d[k],0);
++ return {from,to,days,countries,pageviews:total('pageviews'),visits:total('visits')};
++}
++
++export async function cloudflareSummary({env=process.env,request=fetch,now=new Date()}={}){
++ const cfg=cloudflareConfig(env);if(!cfg)return {enabled:false};
++ const to=tzDay(now),from=tzDay(new Date(now.getTime()-6*86400000));
++ const r=await request(GRAPHQL,{method:'POST',signal:AbortSignal.timeout(8000),headers:{Authorization:'Bearer '+cfg.token,'Content-Type':'application/json'},body:JSON.stringify({query:QUERY,variables:{account:cfg.account,site:cfg.site,from,to}})});
++ if(!r.ok)return {enabled:true,ok:false};
++ const s=summarize(await r.json(),{from,to});
++ return s?{enabled:true,ok:true,source:'cloudflare-web-analytics',...s}:{enabled:true,ok:false};
++}
++
++export function createObservabilityHandler({env=process.env,request=fetch,cache=redis,isConnected=connected,now=()=>new Date()}={}){
++ return async(req,res)=>{
++  res.setHeader('X-Content-Type-Options','nosniff');
++  if(req.query.observability==='beacon'){
++   res.setHeader('Cache-Control','public, max-age=300');
++   const token=beaconToken(env);return res.status(200).json(token?{enabled:true,token}:{enabled:false});
++  }
++  const grafana=typeof env.GRAFANA_METRICS_TOKEN==='string'&&env.GRAFANA_METRICS_TOKEN.length>=32;
++  if(!cloudflareConfig(env)){res.setHeader('Cache-Control','public, max-age=300');return res.status(200).json({cloudflare:{enabled:false},grafana:{enabled:grafana}});}
++  res.setHeader('Cache-Control','public, max-age=300');
++  const key='obs:cf:v1:'+tzDay(now());
++  try{
++   if(isConnected()){const hit=await cache(['GET',key]);if(hit)return res.status(200).json({cloudflare:JSON.parse(hit),grafana:{enabled:grafana}});}
++   const cloudflare=await cloudflareSummary({env,request,now:now()});
++   if(cloudflare.ok&&isConnected())await cache(['SET',key,JSON.stringify(cloudflare),'EX','600']).catch(()=>{});
++   return res.status(200).json({cloudflare,grafana:{enabled:grafana}});
++  }catch{return res.status(200).json({cloudflare:{enabled:true,ok:false},grafana:{enabled:grafana}});}
++ };
++}
++export default createObservabilityHandler();
+diff --git a/api/stats.js b/api/stats.js
+index 80f7c59e..8f452991 100644
+--- a/api/stats.js
++++ b/api/stats.js
+@@ -39,6 +39,7 @@ async function handler(req, res) {
+   if(req.query.sf === "1") return (await import("./_sf.js")).default(req,res);
+   if(req.query.hit === "1") return (await import("./_hit.js")).default(req,res);
+   if(req.query.game === "1") return (await import("./_game.js")).default(req,res);
++  if(req.query.observability) return (await import("./_observability.js")).default(req,res);
+   if(req.query.section === "coffee") return (await import("./_coffee.js")).default(req,res);
+   if(req.query.section) return sections(req,res);
+   if(req.query.page)return (await import('./_stats-snap.js')).default(req,res);
+diff --git a/docs/OBSERVABILITY.md b/docs/OBSERVABILITY.md
+index a8b1352c..33fa52b4 100644
+--- a/docs/OBSERVABILITY.md
++++ b/docs/OBSERVABILITY.md
+@@ -18,3 +18,39 @@ The exporter reads the cached `health:last` result only. It does not fan out fre
+ The website's coverage denominator includes expected five-minute slots. Gaps are unknown, never healthy. Average latency is an average of available sampled bucket means, not request-weighted end-user latency. Grafana reachability percentages describe scrape observations, not an SLA or independently verified time-based uptime.
+ 
+ Official setup: https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/integrations/metrics-endpoint-reference-setups/
++
++## T04 · Which free observability stack (research, 29 Nov 2026)
++
++Note: the task asked for `docs/observability.md`. This file already exists as `docs/OBSERVABILITY.md`; a second file differing only in case breaks checkouts on macOS, so the research lives here.
++
++Today: PostHog EU (cookieless, consent-gated) + Redis + `api/stats.js`, plus the Grafana scrape above. Budget: €0.
++
++| Option | Free tier (checked Nov 2026) | Fit for corvus.gent |
++|---|---|---|
++| Cloudflare Web Analytics | Free, no DNS change or proxy needed (JS beacon). No cookies or browser storage. Readable via the GraphQL Analytics API (`rumPageloadEventsAdaptiveGroups`). Data is sampled after ~7 days; about 6 months of history. | **Yes.** Independent second count next to PostHog, works on Vercel Hobby. |
++| Vercel Web Analytics | Hobby: 50,000 events/month, 1-month reporting window, no custom events. Collection pauses after the limit. No public read API on Hobby. | No. Short window, hard cap, can't feed `/stats`. |
++| Grafana Cloud Free | "Free forever", no card: 10k metric series, 50 GB logs, 50 GB traces, 14-day retention, 3 users, 100k synthetic API checks/month. | **Yes**, for uptime and alerting. Already wired through `/api/metrics` scrape. |
++| Vercel Drains → Grafana Loki | Drains are **Pro/Enterprise only** ($0.50/GB). Not available on Hobby. | No, as long as the site is on Hobby. |
++| AWS (CloudWatch, S3) | Accounts made after 15 Jul 2025 get a credit-based free plan (up to $200, closes after 6 months) that needs a card. Some always-free items remain (CloudWatch 10 custom metrics, 5 GB logs). | No. Nothing Grafana doesn't already cover, it costs money after 6 months, and it adds a card plus one more account. |
++
++### Pick: Cloudflare Web Analytics + Grafana Cloud Free (keep PostHog)
++
++- Cloudflare gives a cookieless second opinion on visits and page views. It can't be bought or capped by our host, and it is readable server-side for the `/stats` panel.
++- Grafana Cloud Free keeps uptime and service health with alerting. The scrape endpoint already exists, so this only needs the account.
++- Skip Vercel Analytics (it duplicates PostHog with a 1-month window), Drains/Loki (needs Pro) and AWS (adds a card and cost risk for no new signal).
++
++### What the code does (PR `night/t04-observability`)
++
++Everything is off when its env vars are missing. No keys are in the code.
++
++| Env var (Vercel → Production) | Used for |
++|---|---|
++| `CF_WEB_ANALYTICS_TOKEN` | Public beacon site token (32 hex characters). When it is set, `js/cf-beacon.js` loads `static.cloudflareinsights.com/beacon.min.js`, only after the same consent check as PostHog and only on corvus.gent hosts. |
++| `CF_ACCOUNT_ID`, `CF_WEB_ANALYTICS_SITE_TAG`, `CF_ANALYTICS_API_TOKEN` | Server-side GraphQL read of 7-day visits, page views and top countries. Cached 10 min in Redis. Shown in the "cloudflare web analytics" panel on `stats.corvus.gent`, which stays hidden otherwise. |
++| `GRAFANA_METRICS_TOKEN` | Unchanged (see above). `/api/stats?observability=1` reports only whether it is set, never its value. |
++
++Endpoints: `/api/stats?observability=1` (summary) and `/api/stats?observability=beacon` (public token or `{enabled:false}`). Tests: `npm run test:observability`.
++
++Before turning the beacon on, add Cloudflare Web Analytics to `/privacy`. The privacy browser test also expects PostHog as the only third party; that test is mocked and unaffected while the var is unset.
++
++Sources: [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/) · [Cloudflare GraphQL datasets](https://developers.cloudflare.com/analytics/graphql-api/features/data-sets/) · [Grafana Cloud free tier](https://grafana.com/products/cloud/free-tier/) · [Grafana pricing](https://grafana.com/products/cloud/pricing/) · [Vercel Drains](https://vercel.com/docs/drains) · [Vercel Web Analytics limits](https://vercel.com/docs/analytics/limits-and-pricing) · [Vercel Hobby](https://vercel.com/docs/plans/hobby) · [AWS free tier change, Jul 2025](https://aws.amazon.com/about-aws/whats-new/2025/07/aws-free-tier-credits-month-free-plan)
+diff --git a/js/analytics.js b/js/analytics.js
+index 14d9fd9f..bf58e654 100644
+--- a/js/analytics.js
++++ b/js/analytics.js
+@@ -60,6 +60,7 @@
+     start();
+   }
+   function start(){
++  import('/js/cf-beacon.js').then(m=>m.load()).catch(()=>{});
+   const attribution=questTags();
+   const x=xContext(location.pathname,arrivalSearch);
+   const catalog=x?fetch('/api/x-stats?catalog=1',{signal:AbortSignal.timeout(3000),credentials:'omit'}).then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null);
+diff --git a/js/cf-beacon.js b/js/cf-beacon.js
+new file mode 100644
+index 00000000..2ae19c7b
+--- /dev/null
++++ b/js/cf-beacon.js
+@@ -0,0 +1,17 @@
++// Cloudflare Web Analytics beacon: cookieless, no storage. Loaded only after the
++// same consent check as PostHog, and only when the server has a beacon token set.
++import {analyticsAllowed} from '/js/analytics-consent.js';
++let loaded=false;
++export async function load(){
++  if(loaded||!analyticsAllowed()||!['corvus.gent','www.corvus.gent','stats.corvus.gent'].includes(location.hostname))return false;
++  const r=await fetch('/api/stats?observability=beacon',{credentials:'omit',signal:AbortSignal.timeout(3000)}).catch(()=>null);
++  const cfg=r?.ok?await r.json().catch(()=>null):null;
++  if(!cfg?.enabled||!/^[0-9a-f]{32}$/.test(cfg.token||'')||!analyticsAllowed()||loaded)return false;
++  loaded=true;
++  const s=document.createElement('script');
++  s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';
++  s.referrerPolicy='no-referrer';
++  s.setAttribute('data-cf-beacon',JSON.stringify({token:cfg.token,spa:false}));
++  document.body.appendChild(s);
++  return true;
++}
+diff --git a/js/stats-observability.js b/js/stats-observability.js
+new file mode 100644
+index 00000000..a9490807
+--- /dev/null
++++ b/js/stats-observability.js
+@@ -0,0 +1,14 @@
++// Extra panel: Cloudflare Web Analytics totals. Stays hidden unless the server reports data.
++const panel=document.querySelector('[data-observability]');
++export function render(panel,body){
++  const cf=body?.cloudflare;
++  if(!panel||!cf?.enabled||!cf.ok||!Array.isArray(cf.days)){if(panel)panel.hidden=true;return false;}
++  const n=v=>Number.isFinite(v)?v.toLocaleString('en'):'—';
++  panel.querySelector('[data-obs-totals]').textContent=`${n(cf.visits)} visits · ${n(cf.pageviews)} page views (${cf.from} → ${cf.to})`;
++  const max=Math.max(1,...cf.days.map(d=>d.pageviews));
++  const rows=panel.querySelector('[data-obs-days]');rows.replaceChildren();
++  for(const d of cf.days){const p=document.createElement('pre');p.textContent=`${d.day}  ${'█'.repeat(Math.round(d.pageviews/max*20)).padEnd(20,' ')} ${n(d.pageviews)}`;rows.append(p);}
++  panel.querySelector('[data-obs-countries]').textContent=cf.countries?.length?'top countries: '+cf.countries.map(c=>`${c.country} ${n(c.pageviews)}`).join(' · '):'';
++  panel.hidden=false;return true;
++}
++if(panel)fetch('/api/stats?observability=1',{credentials:'omit',signal:AbortSignal.timeout(8000)}).then(r=>r.ok?r.json():null).then(b=>render(panel,b)).catch(()=>{});
+diff --git a/package.json b/package.json
+index 3e2e127f..4f07abc0 100644
+--- a/package.json
++++ b/package.json
+@@ -60,7 +60,8 @@
+     "test:entrances": "node tests/entry-calendar.mjs",
+     "test:yogipower": "node tests/yogipower-i18n.mjs",
+     "build:leads": "tsc -p lib/leads/tsconfig.json",
+-    "test:leads": "npm run build:leads && node --test tests/leads/*.test.mjs"
++    "test:leads": "npm run build:leads && node --test tests/leads/*.test.mjs",
++    "test:observability": "node tests/observability.mjs"
+   },
+   "overrides": {
+     "@vercel/cli-config": {
+diff --git a/stats/index.html b/stats/index.html
+index 07ef6e6d..df23a8e6 100644
+--- a/stats/index.html
++++ b/stats/index.html
+@@ -80,6 +80,7 @@
+         </form>
+         <p class="sub" id="guess-msg"></p>
+       </section>
++        <section class="st-sec" id="observability" data-observability hidden><h2>cloudflare web analytics · 7 days</h2><p class="sub" data-obs-totals></p><div data-obs-days></div><p class="sub" data-obs-countries></p><p class="sub">cookieless, no storage; counted by cloudflare, separate from the visitor count above.</p></section>
+       <p class="sub st-upd" id="updated" data-snapshot-age></p>
+ 
+     </div>
+@@ -89,5 +90,5 @@
+   <script type="module" src="/js/stats.js?v=20261109order1"></script>
+   <script defer src="/js/analytics.js?v=20261109ia1"></script>
+ <script type="module" src="/js/privacy.js?v=d02abbbb55c5"></script>
+-<script type="module" src="/js/stats-coffee.js?v=20261108live1"></script><script type="module" src="/js/stats-nav.js?v=20261122uptime1"></script><!-- SITE_NEXT --><footer class="site-next site-quiet-footer" data-site-shell><a href="/" aria-label="Corvus home"><img src="/public/wing/wing-still.png" width="32" height="32" alt="Corvus" style="image-rendering:pixelated"></a><a href="/map/">map</a><a href="/feedback/">feedback</a><a href="#lang-switcher">language</a><a href="/privacy/">privacy</a></footer><!-- /SITE_NEXT --></body>
++<script type="module" src="/js/stats-coffee.js?v=20261108live1"></script><script type="module" src="/js/stats-observability.js?v=20261129obs1"></script><script type="module" src="/js/stats-nav.js?v=20261122uptime1"></script><!-- SITE_NEXT --><footer class="site-next site-quiet-footer" data-site-shell><a href="/" aria-label="Corvus home"><img src="/public/wing/wing-still.png" width="32" height="32" alt="Corvus" style="image-rendering:pixelated"></a><a href="/map/">map</a><a href="/feedback/">feedback</a><a href="#lang-switcher">language</a><a href="/privacy/">privacy</a></footer><!-- /SITE_NEXT --></body>
+ </html>
+diff --git a/tests/observability.mjs b/tests/observability.mjs
+new file mode 100644
+index 00000000..67e3eceb
+--- /dev/null
++++ b/tests/observability.mjs
+@@ -0,0 +1,40 @@
++// T04: Cloudflare Web Analytics stays off without env vars and never leaks tokens.
++import assert from 'node:assert/strict';
++import {cloudflareConfig,beaconToken,summarize,createObservabilityHandler} from '../api/_observability.js';
++
++const A='a'.repeat(32),S='b'.repeat(32),SECRET='cf-test-only-not-a-real-token-xyz';
++const full={CF_ACCOUNT_ID:A,CF_WEB_ANALYTICS_SITE_TAG:S,CF_ANALYTICS_API_TOKEN:SECRET,CF_WEB_ANALYTICS_TOKEN:'c'.repeat(32)};
++const res=()=>{const r={headers:{},code:0,body:null,setHeader(k,v){r.headers[k]=v;},status(c){r.code=c;return r;},json(b){r.body=b;return r;}};return r;};
++const run=async(h,query)=>{const r=res();await h({query,headers:{}},r);return r;};
++const noCache={cache:async()=>null,isConnected:()=>false};
++
++assert.equal(cloudflareConfig({}),null);
++assert.equal(cloudflareConfig({...full,CF_ACCOUNT_ID:'nope'}),null);
++assert.equal(beaconToken({}),null);
++assert.equal(beaconToken({CF_WEB_ANALYTICS_TOKEN:'<script>'}),null);
++assert.deepEqual(cloudflareConfig(full),{account:A,site:S,token:SECRET});
++
++let called=0;
++const off=createObservabilityHandler({env:{},request:async()=>{called++;},...noCache});
++let r=await run(off,{observability:'1'});
++assert.equal(r.code,200);assert.deepEqual(r.body,{cloudflare:{enabled:false},grafana:{enabled:false}});assert.equal(called,0);
++r=await run(off,{observability:'beacon'});assert.deepEqual(r.body,{enabled:false});
++
++const rows={data:{viewer:{accounts:[{days:[{count:5,sum:{visits:3},dimensions:{date:'2026-11-28'}},{count:'x',sum:{visits:-1},dimensions:{date:'bad'}}],countries:[{count:4,dimensions:{countryName:'BE'}},{count:1,dimensions:{countryName:'<b>'}}]}]}}};
++assert.deepEqual(summarize(rows,{from:'f',to:'t'}),{from:'f',to:'t',days:[{day:'2026-11-28',pageviews:5,visits:3}],countries:[{country:'BE',pageviews:4}],pageviews:5,visits:3});
++assert.equal(summarize({errors:[{message:'x'}],data:null},{}),null);
++
++let sent;
++const on=createObservabilityHandler({env:{...full,GRAFANA_METRICS_TOKEN:'g'.repeat(32)},request:async(url,opt)=>{sent={url,opt};return {ok:true,json:async()=>rows};},...noCache,now:()=>new Date('2026-11-29T01:00:00Z')});
++r=await run(on,{observability:'1'});
++assert.equal(sent.url,'https://api.cloudflare.com/client/v4/graphql');
++assert.equal(sent.opt.headers.Authorization,'Bearer '+SECRET);
++const vars=JSON.parse(sent.opt.body).variables;assert.deepEqual(vars,{account:A,site:S,from:'2026-11-23',to:'2026-11-29'});
++assert.equal(r.body.cloudflare.ok,true);assert.equal(r.body.cloudflare.visits,3);assert.equal(r.body.grafana.enabled,true);
++assert.ok(!JSON.stringify(r.body).includes(SECRET));
++r=await run(on,{observability:'beacon'});assert.deepEqual(r.body,{enabled:true,token:'c'.repeat(32)});
++
++const failing=createObservabilityHandler({env:full,request:async()=>{throw new Error('down');},...noCache});
++r=await run(failing,{observability:'1'});assert.equal(r.code,200);assert.deepEqual(r.body.cloudflare,{enabled:true,ok:false});
++
++console.log('observability: ok');
+-- 
+2.43.0
+
