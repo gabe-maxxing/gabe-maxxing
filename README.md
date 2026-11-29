@@ -23,10 +23,10 @@ Open the console and type `help`, or tap **HELP**. The web edition shares its Ru
 ## `$ ls ~/projects`
 
 - [Corvus OS](https://github.com/gabe-maxxing/corvus-noctis) — A Rust operating system with a browser edition and a bootable ARM64 kernel.
-- [NEST](./projects/nest.md) — A planned local, read-only process viewer that explains what a process does and why it is running.
+- [NEST](https://github.com/gabe-maxxing/corvus-noctis/pull/8) — A read-only process viewer with local AI explanations, now in review for Corvus OS.
 - [The Cube](https://corvus.gent/the6cube) — A six-sided puzzle and a lab for experiments with scrambles and solvers.
 - [Council of the East](./council/) — DeepSeek, Qwen and other models read the same brief and contribute to a shared working memory.
-- [Harrie &amp; Whitney](./projects/nest.md#harrie--whitney) — Meet the Cane Corso in the NEST design and the Dogo Argentino already on watch in a macOS terminal.
+- [Harrie &amp; Whitney](./projects/nest.md#harrie--whitney) — Meet the two watchdogs hidden in NEST and see Whitney on duty in the macOS terminal.
 
 [Studio activity](https://corvus.gent/built#shipping) · [The Hackers Bay](https://corvus.gent/hackersbay)
 
