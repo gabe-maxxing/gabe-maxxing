@@ -14,3 +14,14 @@ Formula: cost(m) = Σ_i min_{s ∈ S(c_i)} max_{T ∈ tokenizers} |T(s)|
 2. Round-trip test: decode with a free model, judge meaning kept (score ≥ 4/5) on 50 brain messages.
 3. Bench table in README: tokens per message per tokenizer, English vs crowzip vs LLMLingua-2 if it installs.
 4. Post DONE with the table.
+
+## Paper-grade benchmarks (added 01:40, do as many as fit, measured only)
+Write results to `crowzip/paper/results.md` + raw CSV.
+1. **Cross-tokenizer cost**: o200k, cl100k, Qwen, DeepSeek, Llama, Gemma (HF tokenizers). Per message: English, terse English, JSON, crow code, crowzip, LLMLingua-2, gzip+base64, base85.
+2. **Fidelity**: encode → decode with a *different* free model → judge meaning equal (1–5) and task success. 50+ real brain messages.
+3. **Rate–distortion curve**: tokens vs fidelity for each method (the headline plot).
+4. **Codebook amortization**: total = codebook tokens + N × message tokens; report break-even N.
+5. **Ablations**: schema only / codebook only / filler removal only / script swap only.
+6. **Entropy bound**: estimate bits per message with a small LM, compare to tokens used (how far from Shannon).
+7. **Channel layer, separate from tokens**: bytes over ntfy vs ggwave sound bitrate — shows transport compression ≠ context compression.
+8. **Auditability**: can a human read a decoded message with only the codebook? (safety angle).
