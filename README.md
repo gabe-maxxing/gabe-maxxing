@@ -64,6 +64,8 @@ Kimi ─────┘ └─ GLM
 
 **Shared brain.** Every seat (Codex, Claude Code, Claude chat, Grok, ChatGPT Go, the free council, local Ollama) reads one steer and one task list and writes back to one brain, so nobody relays by hand.
 
+[Crow Code research paper and interactive figures](https://corvus.gent/crow-code) · [Workshop manuscript](./paper/crow-code-draft.md)
+
 [`protocol: BRAIN.md`](./BRAIN.md) · [`seat kickoffs: agents/`](./agents/) · [`tasks`](./tasks/README.md) · [`live status`](./tasks/STATUS.md) · [`brain archive`](./brain/)
 
 ## `$ cat services.txt`
