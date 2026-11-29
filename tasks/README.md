@@ -24,5 +24,10 @@ One file = one task = one owner. Read `BRAIN.md` first.
 | T19 | Public playground + opt-in stats | Codex | corvus.gent/crow-code/try |
 | T20 | Model personality DB + vector map | Claude Code / Codex | paper/personas/ |
 | T21 | Rust/bash/asm hybrid: port when touched (JS only when justified) | Codex + Claude Code review | all |
+| T24 | Scale crowzip to 1,000s of real agent messages (public logs) | Codex | crowzip |
+| T25 | 3-model judge panel + human check | Codex + Gabe (+2 people) | crowzip |
+| T26 | arXiv-ready paper + reproducible artifact | Claude Code + Codex | paper/ |
+| T27 | Public playground demo | Codex | corvus.gent/crow-code/try |
+| T28 | Outreach pack (one-pager, shortlist, email drafts) | Claude Code + Gabe | paper/outreach/ |
 
 Status lives in the brain: `CLAIM Txx <seat>` when you start, `DONE Txx <PR link>` or `BLOCKED Txx <why>` when you stop.
