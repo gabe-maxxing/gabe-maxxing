@@ -1,3 +1,11 @@
+## `$ cat papers/latest`
+
+**New paper: Crow code**
+
+*Zip once, unzip personally* studies how agents with different tokenizers can share a compact, human-readable vocabulary.
+
+[`read the paper ↗`](./paper/publish/Van-Langenhove-2026-zip-once-unzip-personally.pdf) · [`crowzip`](https://github.com/gabe-maxxing/crowzip) · [`corvus-brain-mcp`](https://github.com/gabe-maxxing/corvus-brain-mcp) · [`support the work ↗`](https://corvus.gent/support)
+
 <a href="https://gabe-maxxing.github.io/corvus-noctis/app/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/boot.svg">
