@@ -8,6 +8,7 @@ const P = [
   { name: 'nvidia', key: 'NVIDIA_API_KEY', base: 'https://integrate.api.nvidia.com/v1' },
   { name: 'sambanova', key: 'SAMBANOVA_API_KEY', base: 'https://api.sambanova.ai/v1' },
   { name: 'cohere', key: 'COHERE_API_KEY', base: 'https://api.cohere.ai/compatibility/v1' },
+  { name: 'cerebras', key: 'CEREBRAS_API_KEY', base: 'https://api.cerebras.ai/v1' },
   { name: 'ollama', key: null, base: process.env.OLLAMA_URL ? process.env.OLLAMA_URL.replace(/\/$/, '') + '/v1' : null },   // Gabe's M1, only when reachable
 ];
 // asian open models first, then strong free fallbacks. ids change often, so we pick from each live catalogue.

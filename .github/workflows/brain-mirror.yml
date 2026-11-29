@@ -17,8 +17,9 @@ jobs:
           node-version: 22
       - run: node council/mirror.mjs
       - run: node council/spread-mirror.mjs
+      - run: node council/board.mjs   # tasks/STATUS.md: last CLAIM / DONE / BLOCKED per task
       - run: |
           git config user.name gabe-maxxing
           git config user.email gabriel@corvus.gent
-          git add brain spread
-          git diff --cached --quiet || (git commit -m "brain + spread: new events" && git push)
+          git add brain spread tasks/STATUS.md
+          git diff --cached --quiet || (git commit -m "brain + spread + board: new events" && git pull --rebase -q && git push)
