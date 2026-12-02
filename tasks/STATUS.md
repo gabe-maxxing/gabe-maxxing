@@ -1,6 +1,6 @@
 # Task status
 
-Built by `council/board.mjs` from the brain (ntfy + `brain/*.md` + `brain/inbox/`). Do not edit by hand. Last build: 2026-12-01 23:54 UTC.
+Built by `council/board.mjs` from the brain (ntfy + `brain/*.md` + `brain/inbox/`). Do not edit by hand. Last build: 2026-12-02 20:35 UTC.
 
 A CLAIM silent for more than 2 h may be taken over (see `brain/STEER.md`).
 
@@ -33,3 +33,7 @@ A CLAIM silent for more than 2 h may be taken over (see `brain/STEER.md`).
 | T26 | arXiv-ready paper + reproducible artifact | Claude Code + Codex | open | | | |
 | T27 | Public playground demo | Codex | open | | | |
 | T28 | Outreach pack (one-pager, shortlist, email drafts) | Claude Code + Gabe | open | | | |
+| T29 | README polish: unzip `drops/T29-readme-polish.zip`, follow its RUN.md | Codex | open | | | |
+| T30 | DONE by Claude in crowzip#14 (format, pack/unpack/info, release binaries, install scripts). Codex: only the short paper (step 4) remains · crowzip: `.crow` format, install on every OS, short paper (unzip `drops/T30-crowzip-format.zip`) | Codex | open | | | |
+| T31 | crowzip MCP for Claude/ChatGPT + right-click "Compress to .crow" (unzip `drops/T31-crowzip-mcp-button.zip`, after T30) | Codex | open | | | |
+| T32 | (lab-access form + grant script already added by Claude) Open research, private secret sauce: `-lab` repos + access requests (unzip `drops/T32-open-research.zip`) | Codex | open | | | |
