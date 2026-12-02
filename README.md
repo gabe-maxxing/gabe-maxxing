@@ -124,6 +124,32 @@ Kimi ─────┘ └─ GLM
 <a id="stats"></a>
 ## `$ htop`
 
+<samp><b>669,865 lines pushed · 153,672 real code</b> · gabe-maxxing + Corvus-gent · 25 aug – 1 dec 2026</samp>
+
+<a href="https://stats.corvus.gent/code">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/lines.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/lines-light.svg">
+    <img src="./assets/lines-light.svg" width="900" alt="Real code per week: nine weeks of zero from late August to late October, then 12k, 37k, 7.6k, 34k, 47k and 17k lines. Of 669,865 lines pushed, 153,672 are real code; the rest is data, docs, lockfiles and copied snapshots.">
+  </picture>
+</a>
+
+<details>
+<summary><code>where do 669k lines come from?</code></summary>
+
+| Kind | Merged | Pushed, not merged | Total |
+|---|--:|--:|--:|
+| **Real code** | 133,712 | 19,960 | **153,672** |
+| Docs / text | 16,266 | 3,408 | 19,674 |
+| Data & generated (json, svg, csv) | 172,592 | 21,368 | 193,960 |
+| Lockfiles | 18,556 | 3,787 | 22,343 |
+| Copied in (one site snapshot) | 279,903 | 313 | 280,216 |
+| **Total** | 621,029 | 48,836 | **669,865** |
+
+48,836 lines sit on 74 branches that never hit main, mostly night agents (`night/…`, `forge/…`) that push and wait. Full breakdown: [`stats.corvus.gent/code ↗`](https://stats.corvus.gent/code)
+
+</details>
+
 <samp><b>380 commits / 14 days</b> · Corvus main · all contributors · 07–20 nov 2026 · Brussels time</samp>
 
 <picture>
