@@ -30,8 +30,8 @@ One file = one task = one owner. Read `BRAIN.md` first.
 | T27 | Public playground demo | Codex | corvus.gent/crow-code/try |
 | T28 | Outreach pack (one-pager, shortlist, email drafts) | Claude Code + Gabe | paper/outreach/ |
 | T29 | README polish: unzip `drops/T29-readme-polish.zip`, follow its RUN.md | Codex | gabe-maxxing/gabe-maxxing |
-| T30 | crowzip: `.crow` format, install on every OS, short paper (unzip `drops/T30-crowzip-format.zip`) | Codex | gabe-maxxing/crowzip |
+| T30 | DONE by Claude in crowzip#14 (format, pack/unpack/info, release binaries, install scripts). Codex: only the short paper (step 4) remains · crowzip: `.crow` format, install on every OS, short paper (unzip `drops/T30-crowzip-format.zip`) | Codex | gabe-maxxing/crowzip |
 | T31 | crowzip MCP for Claude/ChatGPT + right-click "Compress to .crow" (unzip `drops/T31-crowzip-mcp-button.zip`, after T30) | Codex | gabe-maxxing/crowzip |
-| T32 | Open research, private secret sauce: `-lab` repos + access requests (unzip `drops/T32-open-research.zip`) | Codex | crowzip, gabe-maxxing, ctrl-f-bible |
+| T32 | (lab-access form + grant script already added by Claude) Open research, private secret sauce: `-lab` repos + access requests (unzip `drops/T32-open-research.zip`) | Codex | crowzip, gabe-maxxing, ctrl-f-bible |
 
 Status lives in the brain: `CLAIM Txx <seat>` when you start, `DONE Txx <PR link>` or `BLOCKED Txx <why>` when you stop.

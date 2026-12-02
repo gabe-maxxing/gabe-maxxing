@@ -181,6 +181,8 @@ Kimi ─────┘ └─ GLM
 | [Grok](./agents/grok.md) · [ChatGPT](./agents/chatgpt.md) | second opinions on every PR |
 | [Free council](./agents/free-council.md) · [Ollama](./agents/ollama.md) | zero-cost and local seats |
 
+Research is open; the secret sauce lives in private labs. [`request lab access`](https://github.com/gabe-maxxing/gabe-maxxing/issues/new?template=lab-access.yml)
+
 [`protocol: BRAIN.md`](./BRAIN.md) · [`tasks`](./tasks/README.md) · [`live status`](./tasks/STATUS.md) · [`brain archive`](./brain/)
 
 <a id="hire"></a>

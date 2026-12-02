@@ -1,0 +1,31 @@
+name: Lab access request
+description: Ask for read access to the private research lab behind this project.
+title: "Lab access: <your GitHub username>"
+labels: ["lab-access"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The code, file format and benchmarks here are open. The tuned research material lives in a private lab repo.
+        Tell me who you are and what you want to do with it. I usually answer within a few days.
+  - type: input
+    id: github
+    attributes: {label: GitHub username, placeholder: "octocat"}
+    validations: {required: true}
+  - type: input
+    id: who
+    attributes: {label: Who are you?, description: "Name, and lab, company or school if any"}
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: What do you want to use it for?}
+    validations: {required: true}
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Terms
+      options:
+        - label: I will not redistribute lab material without written permission.
+          required: true
+        - label: I will credit the project if lab material shapes my work.
+          required: true
