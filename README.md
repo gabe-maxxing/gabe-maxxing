@@ -36,7 +36,7 @@ founder of Corvus studio</samp>
   &nbsp;
   <a href="https://gabe-maxxing.github.io/corvus-noctis/app/"><code>boot my OS ↗</code></a>
   &nbsp;
-  <a href="https://revolut.me/gabe6maxxing"><code>sudo support corvus · goal €1,000</code></a>
+  <a href="https://revolut.me/gabe6maxxing"><code>&gt; sudo support corvus  // goal: €1,000</code></a>
 </p>
 
 <samp><b>cd</b> &nbsp;
