@@ -127,13 +127,22 @@ Sixteen pixel characters live in the Corvus Court. Each one guards something I b
 <p align="center"><a href="https://corvus.gent/court"><b><code>enter the court ↗</code></b></a></p>
 
 <a id="studio"></a>
-## `$ ./edit --before --after`
+## `$ ./edit --render`
 
-My own AI video pipeline turns a raw screen capture into a finished short. Same clip, before and after:
+Two shorts cut by my own AI video pipeline, from raw screen capture to finished clip.
 
-<p align="center">
-  <img src="./assets/ai-pipeline.gif" width="520" alt="Before: raw capture of Captain Squawk scanning for crewmates. After: the edited version with a found crewmate card and caption.">
-</p>
+<table align="center">
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://corvus.gent/hackersbay"><img src="./assets/ai-edit-after.gif" width="300" alt="Captain Squawk scans a radar and finds a crewmate. Caption: Captain Squawk finds three people."></a><br>
+      <sub><b>Find your crew</b> · Captain Squawk</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://corvus.gent/hackersbay"><img src="./assets/luma-sinks.gif" width="300" alt="Pixel pirate ship under full sail. Title: Luma is sinking. The Hackers Bay is coming."></a><br>
+      <sub><b>Luma is sinking</b> · The Hackers Bay</sub>
+    </td>
+  </tr>
+</table>
 
 <a id="council"></a>
 ## `$ council --status`
