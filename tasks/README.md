@@ -29,5 +29,6 @@ One file = one task = one owner. Read `BRAIN.md` first.
 | T26 | arXiv-ready paper + reproducible artifact | Claude Code + Codex | paper/ |
 | T27 | Public playground demo | Codex | corvus.gent/crow-code/try |
 | T28 | Outreach pack (one-pager, shortlist, email drafts) | Claude Code + Gabe | paper/outreach/ |
+| T29 | README polish: unzip `drops/T29-readme-polish.zip`, follow its RUN.md | Codex | gabe-maxxing/gabe-maxxing |
 
 Status lives in the brain: `CLAIM Txx <seat>` when you start, `DONE Txx <PR link>` or `BLOCKED Txx <why>` when you stop.

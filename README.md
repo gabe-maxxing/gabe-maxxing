@@ -12,14 +12,42 @@ Gabriel / 盖博 · Ghent<br>
 AI forward deployed engineer<br>
 founder of Corvus studio</samp>
 
-[`> sudo support corvus  // goal: €1,000`](https://revolut.me/gabe6maxxing)
+<p>
+  <a href="https://www.fiverr.com/gabe_maxxing"><b><code>hire me · websites in 48h ↗</code></b></a>
+  &nbsp;
+  <a href="https://gabe-maxxing.github.io/corvus-noctis/app/"><code>boot my OS ↗</code></a>
+  &nbsp;
+  <a href="https://revolut.me/gabe6maxxing"><code>sudo support corvus · goal €1,000</code></a>
+</p>
 
-[**Enter Corvus Noctis ↗**](https://gabe-maxxing.github.io/corvus-noctis/app/) · My ARM64 kernel has a little WebAssembly shell you can visit.
+<samp><b>cd</b> &nbsp;
+<a href="#start">~/start</a> ·
+<a href="#projects">~/projects</a> ·
+<a href="#council">~/council</a> ·
+<a href="#brain">~/brain</a> ·
+<a href="#hire">~/hire</a> ·
+<a href="#stats">~/stats</a> ·
+<a href="#pets">~/pets</a> ·
+<a href="#contact">~/contact</a></samp>
+
+---
+
+<a id="start"></a>
+## `$ cat start-here.txt`
+
+New here? Pick one, each takes under a minute.
+
+| # | Do this | What you get |
+|:-:|---|---|
+| 1 | [**Boot Corvus Noctis ↗**](https://gabe-maxxing.github.io/corvus-noctis/app/) | My ARM64 Rust kernel, running in your browser through a small WebAssembly shell |
+| 2 | [**Play the Cube ↗**](https://corvus.gent/the6cube) | A Rubik's-cube math explainer you can actually turn |
+| 3 | [**Meet Whitney ↗**](https://github.com/gabe-maxxing/stayawake/releases/tag/v1.2.0) | A Dogo Argentino who keeps your Mac awake from the terminal · [17 s film](https://github.com/user-attachments/assets/30608a34-13cb-48af-8264-e16592a7aa1f) |
+| 4 | [**Hire me ↗**](https://www.fiverr.com/gabe_maxxing) | A website in 48 hours: short call, same-day demo, ship |
 
 <details>
-<summary>Lift the jar.</summary>
+<summary><code>lift the jar</code></summary>
 
-The lamp is lit at noon. In the shell, type:
+The lamp is lit at noon. In the Corvus shell, type:
 
 ```text
 dio what good is a crown to a dog?
@@ -27,46 +55,34 @@ dio what good is a crown to a dog?
 
 </details>
 
-[**Meet Whitney**](https://github.com/gabe-maxxing/stayawake/releases/tag/v1.2.0) · A real Dogo Argentino keeps watch in my terminal while the Mac stays awake. [17-second film ↗](https://github.com/user-attachments/assets/30608a34-13cb-48af-8264-e16592a7aa1f)  
-[**Inside FlowSOM**](https://github.com/gabe-maxxing/FlowSOM/blob/main/src/benchmark.py) · A look at how I benchmark self-organizing maps on flow cytometry data.  
-[**Shipped at Dwengo**](https://github.com/SELab-2/Dwengo-1/pull/190) · Teacher invitations, from the UI to the controller tests.
-
-**[`hire me on Fiverr ↗`](https://www.fiverr.com/gabe_maxxing)** · `websites in 48h`
-
-[`corvus.gent`](https://corvus.gent) · [`linkedin`](https://www.linkedin.com/in/francisco-gabriel-van-langenhove) · [`x`](https://x.com/gabe_maxxing) · [`raven insignia`](https://corvus.gent/logo)<br>
-`/usr/bin` · [`claude`](https://claude.ai/) · [`codex`](https://openai.com/codex/) · [`grok`](https://grok.com/)
-
+<a id="projects"></a>
 ## `$ ls ~/projects`
 
-<samp>mode&nbsp;size&nbsp;date&nbsp;&nbsp;name<br>
-0555&nbsp;722K&nbsp;24nov <a href="https://github.com/gabe-maxxing/corvus-noctis">corvus-noctis</a><br>
-0555&nbsp;&nbsp;38K&nbsp;26nov <a href="https://github.com/Corvus-gent/loading-website/pull/161">the-cube</a><br>
-0555&nbsp;2.0M&nbsp;19nov <a href="https://github.com/gabe-maxxing/stayawake">stayawake</a><br>
-0555&nbsp;&nbsp;24M&nbsp;21nov <a href="https://github.com/Corvus-gent/the-hackers-bay">the-hackers-bay</a><br>
-0555&nbsp;&nbsp;&nbsp;5K&nbsp;13nov <a href="https://github.com/gabe-maxxing/nightjar-mcp">nightjar-mcp</a><br>
-0555&nbsp;&nbsp;17M&nbsp;28aug <a href="https://github.com/gabe-maxxing/FlowSOM">FlowSOM</a><br>
-0555&nbsp;&nbsp;57K&nbsp;07nov <a href="https://github.com/gabe-maxxing/AD3">AD3</a></samp>
+| Project | What it is | Try it |
+|---|---|---|
+| [**corvus-noctis**](https://github.com/gabe-maxxing/corvus-noctis) | TempleOS-inspired operating system in Rust, on bare-metal ARM64 | [boot in browser ↗](https://gabe-maxxing.github.io/corvus-noctis/) |
+| [**the-cube**](https://github.com/Corvus-gent/loading-website/pull/161) | Rubik's-cube group theory as a game | [play ↗](https://corvus.gent/the6cube) |
+| [**stayawake**](https://github.com/gabe-maxxing/stayawake) | Keep-awake CLI with Whitney, the terminal dog | [release ↗](https://github.com/gabe-maxxing/stayawake/releases/tag/v1.2.0) |
+| [**the-hackers-bay**](https://github.com/Corvus-gent/the-hackers-bay) | Pixel-art hacker harbour, home of Captain Squawk | [visit ↗](https://corvus.gent/hackersbay) |
+| [**nightjar-mcp**](https://github.com/gabe-maxxing/nightjar-mcp) | Small MCP server | [source ↗](https://github.com/gabe-maxxing/nightjar-mcp) |
+| [**FlowSOM**](https://github.com/gabe-maxxing/FlowSOM) | Benchmarking self-organizing maps on flow cytometry data | [benchmark ↗](https://github.com/gabe-maxxing/FlowSOM/blob/main/src/benchmark.py) |
+| [**AD3**](https://github.com/gabe-maxxing/AD3) | Algorithms and data structures | [source ↗](https://github.com/gabe-maxxing/AD3) |
 
-`corvus-noctis` · `TempleOS-inspired Rust on bare metal.`<br>
-[`boot in browser ↗`](https://gabe-maxxing.github.io/corvus-noctis/) · [`play the cube ↗`](https://corvus.gent/the6cube)
+**Shipped elsewhere** · [Dwengo PR #190](https://github.com/SELab-2/Dwengo-1/pull/190): teacher invitations, from the UI to the controller tests.
 
+<a id="council"></a>
 ## `$ council --status`
 
 <samp><b>东方议会 // COUNCIL OF THE EAST</b><br>
 免费模型，共用一个大脑。<br>
 Free Asian models share one working memory.</samp>
 
-<pre>node      state   rtt
-DeepSeek  ONLINE   84ms
-  谋士 / strategy
-Qwen      ONLINE   72ms
-  译者 / language
-Kimi      ONLINE  118ms
-  读者 / long reads
-GLM       ONLINE   96ms
-  审码 / code + math</pre>
-
-`demo snapshot · sample latencies`
+| Seat | Role | State |
+|---|---|---|
+| DeepSeek | 谋士 · strategy | `ONLINE` |
+| Qwen | 译者 · language | `ONLINE` |
+| Kimi | 读者 · long reads | `ONLINE` |
+| GLM | 审码 · code + math | `ONLINE` |
 
 ```text
 DeepSeek ─┐ ┌─ Qwen
@@ -76,31 +92,39 @@ DeepSeek ─┐ ┌─ Qwen
 Kimi ─────┘ └─ GLM
 ```
 
-[`read the council brief`](./council/council.txt) · `候补 / waitlist` · [`hello@corvus.gent`](mailto:hello@corvus.gent)<br>
-[`lend API capacity ↗`](https://corvus.gent/the6cube/brein) · `API-key lending > donations`
+`demo snapshot` · [read the council brief](./council/council.txt) · waitlist [hello@corvus.gent](mailto:hello@corvus.gent) · [lend API capacity ↗](https://corvus.gent/the6cube/brein) (API keys beat donations)
 
+<a id="brain"></a>
 ## `$ cat brain/README`
 
-**Shared brain.** Every seat (Codex, Claude Code, Claude chat, Grok, ChatGPT Go, the free council, local Ollama) reads one steer and one task list and writes back to one brain, so nobody relays by hand.
+**One shared brain.** Every seat reads one steer and one task list, and writes back to one brain. Nobody relays by hand.
 
-[`protocol: BRAIN.md`](./BRAIN.md) · [`seat kickoffs: agents/`](./agents/) · [`tasks`](./tasks/README.md) · [`live status`](./tasks/STATUS.md) · [`brain archive`](./brain/)
+| Seat | Job |
+|---|---|
+| [Codex](./agents/codex.md) | builder: one task, one branch, one PR |
+| [Claude Code](./agents/claude-code.md) | reviewer, research, reports |
+| [Claude chat](./agents/claude-chat.md) | steer and drafts |
+| [Grok](./agents/grok.md) · [ChatGPT](./agents/chatgpt.md) | second opinions on every PR |
+| [Free council](./agents/free-council.md) · [Ollama](./agents/ollama.md) | zero-cost and local seats |
 
+[`protocol: BRAIN.md`](./BRAIN.md) · [`tasks`](./tasks/README.md) · [`live status`](./tasks/STATUS.md) · [`brain archive`](./brain/)
+
+<a id="hire"></a>
 ## `$ cat services.txt`
 
-```text
-websites in 48h
-short call
-same-day demo
-ship
-```
+| Step | You get |
+|:-:|---|
+| 1 | a short call |
+| 2 | a working demo the same day |
+| 3 | fast iterations, built with AI |
+| 4 | your site live within 48 hours |
 
 **[`hire me on Fiverr ↗`](https://www.fiverr.com/gabe_maxxing)**
 
+<a id="stats"></a>
 ## `$ htop`
 
-<samp><b>380 commits / 14 days</b><br>
-Corvus main · all contributors<br>
-07–20 nov 2026 · Brussels time</samp>
+<samp><b>380 commits / 14 days</b> · Corvus main · all contributors · 07–20 nov 2026 · Brussels time</samp>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/htop.svg">
@@ -108,15 +132,41 @@ Corvus main · all contributors<br>
   <img src="./assets/htop-light.svg" width="900" alt="Daily commits for 7–20 November. Peak 62 on 8 November.">
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gabe-maxxing/gabe-maxxing/output/github-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gabe-maxxing/gabe-maxxing/output/github-snake.svg">
+  <img src="https://raw.githubusercontent.com/gabe-maxxing/gabe-maxxing/output/github-snake.svg" width="900" alt="A snake eating my GitHub contribution graph">
+</picture>
+
 [`open coding stats ↗`](https://corvus.gent/built#shipping) · [`original chart`](./assets/coding-obsession.svg)
 
+<a id="pets"></a>
 ## `$ ps aux | grep pets`
 
-`pid 01` · [`Whitney / stayawake`](https://github.com/gabe-maxxing/stayawake)<br>
-<a href="https://github.com/gabe-maxxing/stayawake"><img src="./assets/whitney-terminal.gif" width="380" alt="Whitney animating inside the stayawake terminal"></a>
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/gabe-maxxing/stayawake"><img src="./assets/whitney-terminal.gif" width="300" alt="Whitney animating inside the stayawake terminal"></a><br>
+      <code>pid 01</code> · <a href="https://github.com/gabe-maxxing/stayawake">Whitney / stayawake</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://corvus.gent/hackersbay"><img src="./assets/captain-squawk.gif" width="160" alt="Captain Squawk typing and squawking in pixel art"></a><br>
+      <code>pid 02</code> · <a href="https://corvus.gent/hackersbay">Captain Squawk / The Hackers Bay</a>
+    </td>
+  </tr>
+</table>
 
-`pid 02` · [`Captain Squawk / The Hackers Bay`](https://corvus.gent/hackersbay)<br>
-<a href="https://corvus.gent/hackersbay"><img src="./assets/captain-squawk.gif" width="160" alt="Captain Squawk typing and squawking in pixel art"></a>
+<a id="contact"></a>
+## `$ ls /usr/bin/contact`
+
+| Where | Link |
+|---|---|
+| Studio | [corvus.gent](https://corvus.gent) · [raven insignia](https://corvus.gent/logo) |
+| Hire | [Fiverr](https://www.fiverr.com/gabe_maxxing) |
+| Social | [LinkedIn](https://www.linkedin.com/in/francisco-gabriel-van-langenhove) · [X](https://x.com/gabe_maxxing) |
+| Mail | [hello@corvus.gent](mailto:hello@corvus.gent) |
+| Support | [Revolut · goal €1,000](https://revolut.me/gabe6maxxing) |
+| Built with | [Claude](https://claude.ai/) · [Codex](https://openai.com/codex/) · [Grok](https://grok.com/) |
 
 ---
 
