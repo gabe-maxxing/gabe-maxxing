@@ -12,6 +12,25 @@ Gabriel / 盖博 · Ghent<br>
 AI forward deployed engineer<br>
 founder of Corvus studio</samp>
 
+<p align="center">
+  <a href="https://corvus.gent/court"><img src="./assets/court/corvus.png" height="36" alt="Corvus" title="Corvus"></a>
+  <a href="https://corvus.gent/court"><img src="./assets/court/jester.png" height="36" alt="Jester" title="Jester"></a>
+  <a href="https://corvus.gent/court"><img src="./assets/court/diogenes.png" height="36" alt="Diogenes" title="Diogenes"></a>
+  <a href="https://corvus.gent/court"><img src="./assets/court/squawk.png" height="36" alt="Squawk" title="Squawk"></a>
+  <a href="https://corvus.gent/court"><img src="./assets/court/whitney.png" height="36" alt="Whitney" title="Whitney"></a>
+  <a href="https://corvus.gent/court"><img src="./assets/court/harrie.png" height="36" alt="Harrie" title="Harrie"></a>
+  <a href="https://corvus.gent/court"><img src="./assets/court/cubie.png" height="36" alt="Cubie" title="Cubie"></a>
+  <a href="https://corvus.gent/court"><img src="./assets/court/hex.png" height="36" alt="Hex" title="Hex"></a>
+  <a href="https://corvus.gent/court"><img src="./assets/court/moth.png" height="36" alt="Moth" title="Moth"></a>
+  <a href="https://corvus.gent/court"><img src="./assets/court/hoot.png" height="36" alt="Hoot" title="Hoot"></a>
+  <a href="https://corvus.gent/court"><img src="./assets/court/daemon.png" height="36" alt="Daemon" title="Daemon"></a>
+  <a href="https://corvus.gent/court"><img src="./assets/court/herald.png" height="36" alt="Herald" title="Herald"></a>
+  <a href="https://corvus.gent/court"><img src="./assets/court/rook.png" height="36" alt="Rook" title="Rook"></a>
+  <a href="https://corvus.gent/court"><img src="./assets/court/wisp.png" height="36" alt="Wisp" title="Wisp"></a>
+  <a href="https://corvus.gent/court"><img src="./assets/court/pip.png" height="36" alt="Pip" title="Pip"></a>
+  <a href="https://corvus.gent/court"><img src="./assets/court/gargoyle.png" height="36" alt="Gargoyle" title="Gargoyle"></a>
+</p>
+
 <p>
   <a href="https://www.fiverr.com/gabe_maxxing"><b><code>hire me · websites in 48h ↗</code></b></a>
   &nbsp;
@@ -23,6 +42,8 @@ founder of Corvus studio</samp>
 <samp><b>cd</b> &nbsp;
 <a href="#start">~/start</a> ·
 <a href="#projects">~/projects</a> ·
+<a href="#court">~/court</a> ·
+<a href="#studio">~/studio</a> ·
 <a href="#council">~/council</a> ·
 <a href="#brain">~/brain</a> ·
 <a href="#hire">~/hire</a> ·
@@ -68,7 +89,51 @@ dio what good is a crown to a dog?
 | [**FlowSOM**](https://github.com/gabe-maxxing/FlowSOM) | Benchmarking self-organizing maps on flow cytometry data | [benchmark ↗](https://github.com/gabe-maxxing/FlowSOM/blob/main/src/benchmark.py) |
 | [**AD3**](https://github.com/gabe-maxxing/AD3) | Algorithms and data structures | [source ↗](https://github.com/gabe-maxxing/AD3) |
 
+<p align="center">
+  <a href="https://gabe-maxxing.github.io/corvus-noctis/"><img src="./assets/corvus-os-boot.gif" width="560" alt="Corvus Noctis booting: the raven appears and the shell starts"></a><br>
+  <sub><code>corvus-noctis</code> booting on aarch64 · <a href="https://gabe-maxxing.github.io/corvus-noctis/">try it yourself ↗</a></sub>
+</p>
+
 **Shipped elsewhere** · [Dwengo PR #190](https://github.com/SELab-2/Dwengo-1/pull/190): teacher invitations, from the UI to the controller tests.
+
+<a id="court"></a>
+## `$ ls /court`
+
+Sixteen pixel characters live in the Corvus Court. Each one guards something I build.
+
+<table align="center">
+  <tr>
+    <td align="center"><a href="https://corvus.gent/court#corvus"><img src="./assets/court/corvus.png" width="88" alt="Corvus"></a><br><sub><b>Corvus</b></sub></td>
+    <td align="center"><a href="https://corvus.gent/court#jester"><img src="./assets/court/jester.png" width="88" alt="Jester"></a><br><sub><b>Jester</b></sub></td>
+    <td align="center"><a href="https://corvus.gent/court#diogenes"><img src="./assets/court/diogenes.png" width="88" alt="Diogenes"></a><br><sub><b>Diogenes</b></sub></td>
+    <td align="center"><a href="https://corvus.gent/court#squawk"><img src="./assets/court/squawk.png" width="88" alt="Squawk"></a><br><sub><b>Squawk</b></sub></td>
+    <td align="center"><a href="https://corvus.gent/court#whitney"><img src="./assets/court/whitney.png" width="88" alt="Whitney"></a><br><sub><b>Whitney</b></sub></td>
+    <td align="center"><a href="https://corvus.gent/court#harrie"><img src="./assets/court/harrie.png" width="88" alt="Harrie"></a><br><sub><b>Harrie</b></sub></td>
+    <td align="center"><a href="https://corvus.gent/court#cubie"><img src="./assets/court/cubie.png" width="88" alt="Cubie"></a><br><sub><b>Cubie</b></sub></td>
+    <td align="center"><a href="https://corvus.gent/court#hex"><img src="./assets/court/hex.png" width="88" alt="Hex"></a><br><sub><b>Hex</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://corvus.gent/court#moth"><img src="./assets/court/moth.png" width="88" alt="Moth"></a><br><sub><b>Moth</b></sub></td>
+    <td align="center"><a href="https://corvus.gent/court#hoot"><img src="./assets/court/hoot.png" width="88" alt="Hoot"></a><br><sub><b>Hoot</b></sub></td>
+    <td align="center"><a href="https://corvus.gent/court#daemon"><img src="./assets/court/daemon.png" width="88" alt="Daemon"></a><br><sub><b>Daemon</b></sub></td>
+    <td align="center"><a href="https://corvus.gent/court#herald"><img src="./assets/court/herald.png" width="88" alt="Herald"></a><br><sub><b>Herald</b></sub></td>
+    <td align="center"><a href="https://corvus.gent/court#rook"><img src="./assets/court/rook.png" width="88" alt="Rook"></a><br><sub><b>Rook</b></sub></td>
+    <td align="center"><a href="https://corvus.gent/court#wisp"><img src="./assets/court/wisp.png" width="88" alt="Wisp"></a><br><sub><b>Wisp</b></sub></td>
+    <td align="center"><a href="https://corvus.gent/court#pip"><img src="./assets/court/pip.png" width="88" alt="Pip"></a><br><sub><b>Pip</b></sub></td>
+    <td align="center"><a href="https://corvus.gent/court#gargoyle"><img src="./assets/court/gargoyle.png" width="88" alt="Gargoyle"></a><br><sub><b>Gargoyle</b></sub></td>
+  </tr>
+</table>
+
+<p align="center"><a href="https://corvus.gent/court"><b><code>enter the court ↗</code></b></a></p>
+
+<a id="studio"></a>
+## `$ ./edit --before --after`
+
+My own AI video pipeline turns a raw screen capture into a finished short. Same clip, before and after:
+
+<p align="center">
+  <img src="./assets/ai-pipeline.gif" width="520" alt="Before: raw capture of Captain Squawk scanning for crewmates. After: the edited version with a found crewmate card and caption.">
+</p>
 
 <a id="council"></a>
 ## `$ council --status`
@@ -167,6 +232,14 @@ Kimi ─────┘ └─ GLM
 | Mail | [hello@corvus.gent](mailto:hello@corvus.gent) |
 | Support | [Revolut · goal €1,000](https://revolut.me/gabe6maxxing) |
 | Built with | [Claude](https://claude.ai/) · [Codex](https://openai.com/codex/) · [Grok](https://grok.com/) |
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/corvus-flight-dark.gif">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/corvus-flight-light.gif">
+    <img src="./assets/corvus-flight-light.gif" width="96" alt="The Corvus raven flapping its wings">
+  </picture>
+</p>
 
 ---
 

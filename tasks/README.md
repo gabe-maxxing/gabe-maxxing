@@ -31,5 +31,6 @@ One file = one task = one owner. Read `BRAIN.md` first.
 | T28 | Outreach pack (one-pager, shortlist, email drafts) | Claude Code + Gabe | paper/outreach/ |
 | T29 | README polish: unzip `drops/T29-readme-polish.zip`, follow its RUN.md | Codex | gabe-maxxing/gabe-maxxing |
 | T30 | crowzip: private, `.crow` format, install on every OS, short paper (unzip `drops/T30-crowzip-format.zip`) | Codex | gabe-maxxing/crowzip |
+| T31 | crowzip MCP for Claude/ChatGPT + right-click "Compress to .crow" (unzip `drops/T31-crowzip-mcp-button.zip`, after T30) | Codex | gabe-maxxing/crowzip |
 
 Status lives in the brain: `CLAIM Txx <seat>` when you start, `DONE Txx <PR link>` or `BLOCKED Txx <why>` when you stop.
