@@ -1,6 +1,6 @@
 # Task status
 
-Built by `council/board.mjs` from the brain (ntfy + `brain/*.md` + `brain/inbox/`). Do not edit by hand. Last build: 2026-12-05 10:43 UTC.
+Built by `council/board.mjs` from the brain (ntfy + `brain/*.md` + `brain/inbox/`). Do not edit by hand. Last build: 2026-12-05 18:59 UTC.
 
 A CLAIM silent for more than 2 h may be taken over (see `brain/STEER.md`).
 
