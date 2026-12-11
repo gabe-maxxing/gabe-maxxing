@@ -1,4 +1,4 @@
-[![Kaoly · GTM · Paris](./assets/kaoly-github.png)](https://kaoly.fr)
+[![Kaoly · GTM · Paris](./assets/kaoly-christmas-buddy.png)](https://kaoly.fr)
 
 # Gabriel Van Langenhove
 
