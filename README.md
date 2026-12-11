@@ -1,3 +1,18 @@
+[![Kaoly · GTM · Paris](./assets/kaoly.png)](https://kaoly.fr)
+
+# Gabriel Van Langenhove
+
+I work on go-to-market at Kaoly in Paris. Here are a few things I’ve built.
+
+- **[Corvus Noctis](https://github.com/gabe-maxxing/corvus-noctis)** — An operating system written in Rust for bare-metal ARM64. [Try the browser demo](https://gabe-maxxing.github.io/corvus-noctis/app/).
+- **[FlowSOM](https://github.com/gabe-maxxing/FlowSOM/blob/main/src/benchmark.py)** — Benchmarks for self-organizing maps on flow cytometry data.
+- **[The Cube](https://corvus.gent/the6cube)** — An interactive guide to group theory. Turn a Rubik’s cube to explore how sequences of moves combine.
+
+[Kaoly](https://kaoly.fr) · [LinkedIn](https://www.linkedin.com/in/gabe-maxxing/) · [gabriel@kaoly.fr](mailto:gabriel@kaoly.fr)
+
+<details>
+<summary>Corvus studio archive</summary>
+
 <a href="https://gabe-maxxing.github.io/corvus-noctis/app/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/boot.svg">
@@ -281,3 +296,5 @@ Research is open; the secret sauce lives in private labs. [`request lab access`]
 ---
 
 <code>[PROCESS EXITED]</code> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cursor.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/cursor-light.svg"><img src="./assets/cursor-light.svg" width="16" height="20" alt="Blinking terminal cursor"></picture>
+
+</details>
