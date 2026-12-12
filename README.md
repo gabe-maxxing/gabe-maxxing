@@ -1,4 +1,4 @@
-[![Kaoly · GTM · Paris](./assets/kaoly-shoulder-buddy.png)](https://kaoly.fr)
+[![Kaoly · GTM · Paris](./assets/kaoly-buddy-mini.png)](https://kaoly.fr)
 
 # Gabriel Van Langenhove
 
