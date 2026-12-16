@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Burger Bits · 262,144 burgers in 18 bits | Corvus</title>
+<meta name="description" content="Turn a hex code or a username into a burger. Explore 262,144 combinations in an independent 18-bit experiment inspired by Five Guys Paris République.">
+<meta name="author" content="gabe maxxing">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Burger Bits · Would you order 0xBEEF or 0xC0DE?">
+<meta property="og:description" content="Pick a burger, enter a username or flip 18 bits. An independent experiment by gabe maxxing in Paris.">
+<meta property="og:image" content="https://corvus-burger-bits.vercel.app/share.png">
+<meta property="og:image:alt" content="0xBEEF with 12 toppings versus 0xC0DE with 7 toppings. Which burger would you order?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fff4da">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f6ee;color:#201f19;font:16px Arial,Helvetica,sans-serif}
+body,button,input{-webkit-font-smoothing:antialiased}
+button,a,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,input{border-radius:0;-webkit-appearance:none;appearance:none}
+button{cursor:pointer;background:transparent;border:0;padding:0;font-weight:bold}
+button:focus,input:focus,a:focus{outline:3px solid #3475ce;outline-offset:3px}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+button:hover{filter:brightness(.93)}button:active{transform:translateY(1px)}
+[hidden]{display:none!important}
+.wrap{width:93%;max-width:1080px;margin:0 auto}
+.top,.brand,.head,.row,.foot,.topright,.meta,.cardactions,.shortcuts,.decoder,.export,.field,.bar{display:flex;align-items:center}
+.top,.head,.foot,.meta,.bar{justify-content:space-between}
+.top{height:61px;border-bottom:2px solid #201f19}
+.brand{font-size:20px;letter-spacing:-1px;font-weight:1000}
+#crow{width:39px;height:30px;margin-right:8px;image-rendering:pixelated}
+.mono,.tiny,.label,code,.chip,.half,.num,.field,input,#snack{font-family:Menlo,Consolas,'Courier New',monospace}
+.tiny,.label,.half{font-weight:bold;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.half,.topright span{display:inline-block}
+.half{border-left:1px solid #969186;margin-left:20px;padding:4px 0 4px 19px}
+.dot{display:inline-block;width:8px;height:8px;background:#368152;border-radius:50%;margin:0 6px 1px 0}
+#lang{cursor:pointer;background:#fffdf6;font:700 13px Arial,sans-serif;color:#201f19;margin-left:12px;border:1px solid #201f19;border-radius:4px;font-size:12px;padding:5px 8px}
+.head{padding:21px 0 20px}
+h1{font-size:62px;font-size:min(6.5vw,78px);font-weight:1000;line-height:.98;letter-spacing:-.06em;word-spacing:.04em;margin:0}
+h1 i{font-style:normal;color:#e74521}
+.head p{margin:8px 0 0;font:14px Menlo,Consolas,'Courier New',monospace;letter-spacing:-.4px}
+.export{justify-content:center;border:2px solid #201f19;border-radius:7px;min-height:44px;padding:0 16px;font-size:14px;letter-spacing:-.2px;background:#f8f6ee}
+.export svg,#random svg{width:18px;height:18px;flex-shrink:0;margin-right:8px}
+#duel{align-self:flex-end;margin-bottom:2px}
+.main{display:flex;border:2px solid #201f19;border-radius:15px;overflow:hidden;background:#fffdf6;box-shadow:0 4px 0 #201f19}
+.preview{display:-webkit-flex;display:flex;flex-direction:column;justify-content:space-between;position:relative;width:45%;background:#fff4da;background-image:radial-gradient(#e9d8b5 .95px,transparent 1px);background-size:13px 13px;border-right:2px solid #201f19;padding:24px 24px 19px}
+.meta{position:relative;z-index:1;align-items:flex-start}
+.meta .tiny{max-width:100%;overflow-wrap:anywhere;font-size:11px;letter-spacing:1.2px;display:inline-block}
+#code{font-size:52px;font-weight:1000;letter-spacing:-.065em;line-height:1.08;display:block;margin-left:-3px}
+.seal{background:#ffcf48;border:2px solid #201f19;border-radius:50%;width:67px;height:67px;text-align:center;transform:rotate(11deg);padding:10px 0;font-weight:900;line-height:.93;box-shadow:2px 2px 0 #201f19}
+.seal b{font-size:28px;display:block;letter-spacing:-1px}.seal span{font-size:12px;font-weight:900;letter-spacing:.5px}
+.artbox{position:relative;flex:1;min-height:240px}
+#art{position:absolute;width:100%;height:100%;left:0;top:0;object-fit:contain;image-rendering:pixelated}
+.caption{text-align:center;padding:8px 0 1px}
+#title{font-size:25px;letter-spacing:-1px;line-height:1.05;font-weight:900}
+#title small{display:block;margin-top:8px;letter-spacing:0;font:13px Menlo,Consolas,'Courier New',monospace}
+#bits{display:flex;margin:18px auto 0;border:1px solid #201f19;border-radius:5px;max-width:388px;overflow:hidden}
+#bits span{flex:1;font:bold 13px/25px Menlo,Consolas,monospace;border-right:1px solid #201f19;color:#625b4b;background:#fffaed}
+#bits span:last-child{border:0}#bits .on{background:#201f19;color:#fff4da}
+.panel{padding:24px 26px;width:55%}
+.shortcuts button{flex:1;font-size:14px;border:1.5px solid #201f19;border-radius:6px;min-height:37px;margin-left:7px;background:#fffdf6}
+.shortcuts button:first-child{margin:0}
+.chip[aria-pressed=true]{background:#201f19;color:#fffdf6}
+#random{display:flex;align-items:center;justify-content:center;flex:1.1}
+#random svg{width:16px}
+.field{margin:10px 0 19px;border:1px solid #a6a197;background:#fffdf6;border-radius:6px;overflow:hidden}
+.field:focus-within{box-shadow:0 0 0 2px #3475ce}
+.field input{border:0;min-width:0;background:none;flex:1;line-height:23px;padding:8px 10px;font-size:14px}
+.field input:focus{outline:none}
+.field button{font:700 13px Arial,sans-serif;padding:0 14px;height:39px;border-left:1px solid #b9b3a5;background:#f5f0e5}
+.field button span{font-size:16px;margin-left:5px}
+.label{font-size:11px;color:#625c53;letter-spacing:1.4px}
+.bar button{font:12px Arial,sans-serif;text-decoration:underline;text-underline-offset:2px}
+.grid{display:flex;flex-wrap:wrap;margin:5px -3px 11px}
+.grid button{position:relative;display:flex;align-items:center;text-align:left;width:calc(33.333% - 6px);margin:3px;padding:8px;border:1px solid #cbc6b9;border-radius:6px;font-size:14px;letter-spacing:-.3px;background:#fffdf6;min-height:38px;line-height:1.1}
+.grid button[aria-pressed=true]{border-color:#201f19;background:#ffe5d9;color:#241c18}
+.num{margin-right:8px;flex-shrink:0;text-align:center;display:inline-block;background:#eae7dc;color:#686459;border-radius:3px;font-size:11px;font-weight:bold;width:20px;line-height:19px}
+[aria-pressed=true] .num{background:#c0330f;color:white}
+.cardactions{margin-top:16px}
+.cardactions button{flex:1}.cardactions .export{background:#fffdf6;padding:0 5px}
+.cardactions .primary{background:#fa6034;color:#1b130f;margin-left:10px;font-weight:900}
+.foot{align-items:flex-start;font-size:12px;line-height:1.5;margin:20px 0;color:#575449}
+.foot a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.foot button{font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.overlay{position:fixed;inset:0;top:0;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;background:rgba(23,21,15,.64);padding:15px;z-index:8}
+.sheet{max-width:530px;width:100%;max-height:92vh;overflow:auto;background:#fffaf0;border:2px solid #201f19;box-shadow:4px 4px 0 #201f19;border-radius:12px;padding:25px}
+.sheet h2{margin:0;font-size:26px;letter-spacing:-1px}
+.sheet p{line-height:1.5;font-size:16px;margin:14px 0}.sheet p.order{font-size:21px;line-height:1.42;font-weight:bold;letter-spacing:-.6px}
+.sheet .note{font-size:13px;color:#5a5448}
+#close{font-size:25px;padding:0 4px;line-height:1.3}
+#snack{position:fixed;left:50%;bottom:22px;z-index:10;transform:translateX(-50%);background:#201f19;color:#fffaf0;border-radius:8px;font-size:14px;padding:12px 19px;max-width:95%;text-align:center}
+@media(min-width:950px) and (max-height:810px){.top{height:49px}.head{padding:14px 0}h1{font-size:58px}.panel{padding:18px 22px}.grid button{min-height:34px;padding:6px}.field{margin-bottom:13px}.grid{margin-bottom:8px}.cardactions{margin-top:11px}.foot{margin-top:15px}.artbox{min-height:220px}}
+@media(max-width:1000px){.wrap{width:95%}.panel{padding:19px 16px;width:57%}.preview{padding:18px;width:43%}.grid button{font-size:13px;padding:7px 5px}.num{margin-right:5px}#code{font-size:43px}.seal{width:59px;height:59px;padding:8px 0}.seal b{font-size:24px}.export{font-size:13px}}
+@media(max-width:800px){.wrap{width:93%;max-width:590px}.top{height:50px}.half{display:none}.brand{font-size:18px}.tiny{font-size:10px}.head{padding:17px 0 14px;align-items:center}h1{font-size:45px}.head p{font-size:11px;letter-spacing:-.45px}.main{display:block}.preview,.panel{width:100%}.preview{border:0;border-bottom:2px solid #201f19;padding:13px 15px 15px}.artbox{min-height:215px;height:215px;flex:auto}.panel{padding:16px 13px}.seal{width:48px;height:48px;padding-top:6px}.seal b{font-size:19px}.seal span{font-size:10px}#code{font-size:34px}.meta .tiny{font-size:10px}.caption{padding:0}#title{font-size:21px}#title small{margin-top:5px;font-size:12px}#bits{margin-top:11px}#bits span{line-height:20px;font-size:12px}.foot{display:block}.foot button{margin-top:7px}.shortcuts button{font-size:13px}.grid button{font-size:13px;min-height:44px}.field input{font-size:16px}#duel{padding:0 10px;font-size:12px;min-height:35px;align-self:center}#duel svg{width:15px;margin-right:4px}}
+@media(max-width:369px){#code{font-size:28px}.seal{display:none}.export svg{display:none}.head p{letter-spacing:-.7px}.head #duel{font-size:10px;padding:0 6px}}@media(max-width:490px){h1{font-size:38px}.head p{font-size:10px}.wide{display:none}#random svg{display:none}.grid button{font-size:12px;padding:5px 3px}.num{font-size:10px;width:17px;line-height:17px;margin-right:4px}.shortcuts button{margin-left:4px;font-size:12px}.export svg{width:15px;margin-right:4px}.field input{font-size:14px}.sheet{padding:18px}.foot{font-size:11px}}
+
+.lab{margin-top:19px;border-bottom:1px solid #cdc9be;padding:2px 0 15px;display:flex;align-items:center;justify-content:space-between;font-size:13px}
+.labgroup{display:flex;align-items:center}.labgroup>*+*{margin-left:12px}.miniaction{font-size:13px;border:1px solid #201f19;border-radius:5px;padding:8px 12px}.miniaction:hover{background:#ffcf48}.miniaction:disabled{opacity:.65}.miniaction:disabled:hover{cursor:default;background:transparent}
+#scorehint{color:#655e54}.foot{margin-top:13px}.labgroup b{white-space:nowrap}html[lang=zh-Hans] .grid button{font-size:15px}
+@media(max-width:800px){.lab{display:block}.labgroup{justify-content:center}.labgroup+.labgroup{margin-top:12px}.miniaction{font-size:12px;padding:8px 10px}.labgroup>*+*{margin-left:8px}.lab{font-size:12px}.foot{line-height:1.75}.foot button{display:block}}
+@media(max-width:405px){.topright .tiny{font-size:9px;letter-spacing:0}#lang{padding:5px 3px;margin-left:6px}.grid button{overflow-wrap:anywhere}.head p{letter-spacing:-.65px}.top .brand{font-size:16px}#crow{height:24px;width:31px}}
+@media(max-width:369px){.topright .tiny{display:none}.head h1{font-size:31px}.labgroup{flex-wrap:wrap}.miniaction{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="brand"><canvas id="crow" width="39" height="30" aria-hidden="true"></canvas>CORVUS<span class="half">Paris · République</span></div>
+<div class="topright"><span class="tiny"><i class="dot"></i><span id="local">Offline ready</span></span><select id="lang" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="nl">NL</option><option value="zh">中文</option></select></div>
+</header>
+<div class="head"><div><h1>Burger Bits<i>.</i></h1><p id="subtitle">8 burgers × 2¹⁵ = 262,144 combos</p></div>
+<button class="export" id="duel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg><span id="duellabel">BEEF vs C0DE<span class="wide"> · PNG</span></span></button></div>
+<main class="main">
+<section class="preview">
+<div class="meta"><div><div class="tiny" id="idlabel">Burger ID</div><div class="row"><strong id="code" class="mono">0xBEEF</strong><button id="link" aria-label="Copy burger link" title="Copy burger link" style="margin-left:9px;padding:5px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg></button></div></div><div class="seal"><b>18</b><span>BITS</span></div></div>
+<div class="artbox"><canvas id="art" width="860" height="620" role="img" aria-label="Burger"></canvas></div>
+<div class="caption"><div id="title" aria-live="polite"></div><div id="bits" class="mono" aria-hidden="true"></div></div>
+</section>
+<section class="panel">
+<div class="shortcuts">
+<button class="chip" data-value="48879">0xBEEF</button><button class="chip" data-value="49374">0xC0DE</button><button class="chip" data-value="51966">0xCAFE</button>
+<button id="random"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path d="M2 6h3c6 0 8 12 13 12h4m-4-4 4 4-4 4M2 18h3c2 0 3-2 5-4m4-5c1-2 3-3 5-3h3m-4-4 4 4-4 4"/></svg><span id="rnd">Shuffle</span></button>
+</div>
+<div class="field"><input id="entry" type="text" autocomplete="off" spellcheck="false" maxlength="64" placeholder="@handle or 0x00000–0x3FFFF" aria-label="Handle or hex code"><button id="go"><b id="compile">Compile</b> <span>↵</span></button></div>
+<div class="bar"><span class="label" id="basecaption">Base · 3 bits</span><button id="reset">Clear all</button></div>
+<div id="bases" class="grid"></div>
+<div class="bar"><span id="topcaption" class="label">Toppings · 15 bits</span><button id="all">Select all</button></div>
+<div id="items" class="grid"></div>
+<div class="cardactions">
+<button class="export" id="ticket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM8 8h8m-8 4h8"/></svg><span id="ordertext">Say it in French</span></button>
+<button class="export primary" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg><span id="savetext">Save card · PNG</span></button>
+</div>
+</section>
+</main>
+<section class="lab"><div class="labgroup"><b id="score" class="mono" aria-live="polite"></b><span id="scorehint"></span></div>
+<div class="labgroup"><button id="challenge" class="miniaction">BEEF vs C0DE</button><button id="ping" class="miniaction mono" title="Corvus · HTTP">Ping → Pong</button></div></section>
+<noscript><p>Each of the eight burger bases can be paired with 15 optional toppings. With on/off choices, that makes 262,144 combinations. Enable JavaScript to try the burger builder.</p></noscript>
+<footer class="foot"><div><span id="credits">Independent Five Guys fan project</span> · Built by <a href="https://www.linkedin.com/in/gabe-maxxing/" target="_blank" rel="noopener noreferrer">gabe maxxing</a> · <a href="https://corvus.gent" target="_blank" rel="noopener noreferrer">corvus.gent</a> · <a href="https://github.com/gabe-maxxing/gabe-maxxing/tree/codex/burger-bits/burger-bits" target="_blank" rel="noopener noreferrer">GitHub</a> · <a id="kiosk" href="screen.html">Screen OS</a></div><button id="help">How do the bits work?</button></footer>
+</div>
+<div class="overlay" id="dialog" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalheading"><div class="bar"><h2 id="modalheading"></h2><button id="close" aria-label="Close">×</button></div><div id="content"></div></div></div>
+<div id="snack" role="status" hidden></div>
+<script>
+(function(){
+"use strict";
+function $(s){return document.getElementById(s)}
+function drawBurger(ctx, x, y, w, h, value) {
+  var tile = document.createElement('canvas');
+  tile.width = 72;
+  tile.height = 120;
+  var g = tile.getContext('2d'), ink = '#351823', t = 111, i, j;
+  function on(bit) { return (value & (1 << bit)) !== 0; }
+  function box(a, b, c, d, color) {
+    g.fillStyle = color;
+    g.fillRect(a, t + b, c, d);
+  }
+  function line(a, b, c, color) { box(a,b,c,1,color); }
+  function oval(a,b,c,d,color) {
+    box(a+2,b,c-4,d,color);
+    box(a,b+1,c,d-2,color);
+  }
+  function rim(widths,base,color) {
+    for(var r=0;r<widths.length;r++) line(widths[r],base+r,72-2*widths[r],color);
+  }
+  // Toasted heel
+  rim([9,5,4,4,4,5,5,6,8,11,16,22],-5,ink);
+  rim([8,6,6,6,7,9,12,17,23],-4,'#a63c23');
+  rim([8,6,6,7,9,12,17],-4,'#ec7925');
+  box(6,-3,50,2,'#ffb93d');
+  box(8,-1,42,2,'#ffb93d');
+  box(10,0,15,2,'#ffd965');
+  line(15,2,6,'#ffd965');
+  box(55,-2,4,2,'#e4651e');
+  line(27,1,3,'#ffcf4f');
+  t -= 4;
+  function patty(n) {
+    t -= 9;
+    rim([9,5,3,2,2,1,1,2,3,6,10,19],0,ink);
+    rim([7,5,4,4,3,3,5,9,18],1,'#682633');
+    rim([8,5,4,4,5,10],1,'#993c28');
+    for (var k=0;k<12;k++) {
+      var a=5+k*5, b=(k*7+n)%4;
+      box(a,4+b,3,2,'#4c1b27');
+      line(a+1,4+b,3,'#73242a');
+      box(a-1,2+b%3,3,2,k%3===0?'#ec7032':'#c75429');
+      line(a,2+b%3,2,k%3===0?'#ff9b48':'#e66627');
+      if(k%2===0) line(a+2,7,2,'#b64425');
+    }
+    line(22,9,12,'#471927');
+    line(45,8,9,'#471927');
+  }
+  if(on(17)) patty(1);
+  patty(0);
+  if(on(15)) {
+    t-=3;
+    for(i=3;i<69;i++){
+      var drop=Math.max(0,7-Math.floor(Math.abs(22-i)/2),4-Math.floor(Math.abs(53-i)/2));
+      if(i<7||i>64) drop=-1;
+      box(i,0,1,5+drop,ink);
+      box(i,0,1,4+drop,'#f0820b');
+      box(i,0,1,3+drop,'#ffcc11');
+      if(i<46) box(i,1,1,1+Math.floor(drop*0.6),'#ffed59');
+    }
+    line(13,3,5,'#fff8a0');
+    line(18,4,3,'#fff8a0');
+  }
+  if(on(16)) {
+    t-=4;
+    for(i=1;i<71;i++) {
+      j=[1,0,0,1,2,2,1,0,0,1,2,2][Math.floor(i/6)];
+      box(i,j,1,6,ink);
+      if(i>1 && i<70) {
+        box(i,j+1,1,4,'#ba2531');
+        line(i,j+2,1,'#ff9c77');
+        line(i,j+1,1,'#ff5545');
+      }
+    }
+  }
+  if(on(6)||on(7)){
+    t-=4;
+    for(i=0;i<6;i++) {
+      var p=4+i*10, r=i%2;
+      if(on(7) && (!on(6)||!r)){
+        oval(p,r,13,6,ink);
+        oval(p+1,r+1,11,4,'#a9614e');
+        line(p+3,r+1,7,'#efb884');
+        box(p+4,r+3,4,2,'#6a3040');
+      }else{
+        oval(p,0,13,6,ink);
+        oval(p+1,0,11,5,'#b54a21');
+        line(p+2,3,8,'#ff9227');
+        line(p+4,2,6,'#ffd55b');
+      }
+    }
+  }
+  var sauces = ['#a7c521','#fd3032','#ffd410','#8c3424','#ff5120','#61232a','#fff3cf'], active=[];
+  for(i=0;i<7;i++) if(on(i+8)) active.push(sauces[i]);
+  if(active.length) {
+    t-=2;
+    for(i=0;i<7;i++){
+      var a=3+i*9, b=[3,1,2,5,2,4,2][i];
+      oval(a-1,0,14,4,ink);
+      oval(a+1,0,6,4+b,ink);
+      oval(a,0,12,3,active[i%active.length]);
+      box(a+2,1,4,b+2,active[i%active.length]);
+      line(a+3,b+2,2,'#ffffff');
+    }
+  }
+  if(on(1)) {
+    t-=5;
+    oval(2,0,38,7,ink);
+    oval(3,1,36,5,'#c71d35');
+    box(4,1,31,3,'#ff4933');
+    line(7,2,11,'#ff9461');
+    box(21,2,3,2,'#ff7651');
+    oval(33,-1,37,8,ink);
+    oval(34,0,35,6,'#bc1934');
+    box(35,0,28,4,'#f33531');
+    line(39,2,8,'#ff8257');
+  }
+  if(on(2)) {
+    t-=3;
+    oval(4,0,64,5,ink);
+    oval(5,0,62,4,'#a13e80');
+    line(6,1,60,'#ff9bcf');
+    line(8,2,13,'#ffe8da');
+    line(24,2,4,'#ffe8da');
+    line(37,2,19,'#ffdcf1');
+    box(33,1,2,3,'#913673');
+  }
+  var greens=[];
+  if(on(3)) greens.push(['#638815','#cde635']);
+  if(on(4)) greens.push(['#03733b','#55d54b']);
+  if(on(5)) greens.push(['#005338','#35b943']);
+  if(greens.length){
+    t-=4;
+    for(i=0;i<6;i++){
+      var col=greens[i%greens.length], u=4+10*i;
+      oval(u,0,14,6,ink);
+      oval(u+1,0,12,5,col[0]);
+      box(u+2,1,9,2,col[1]);
+      line(u+4,2,3,'#efff8d');
+      line(u+7,3,2,col[1]);
+    }
+  }
+  if(on(0)) {
+    t-=5;
+    for(i=0;i<72;i++) {
+      j=[1,2,1,0,0,1,3,3,1,0,1,1,2,2,1,0,0,2,3,2,0,1,1,2][Math.floor(i/3)];
+      box(i,j,1,6,ink);
+      if(i>0 && i<71) {
+        box(i,j+1,1,4,'#167330');
+        box(i,j+1,1,3,'#6bc51c');
+        box(i,j+1,1,2,'#c0f23e');
+      }
+    }
+  }
+  // Brioche crown
+  t-=20;
+  rim([25,19,15,12,10,8,7,6,5,4,4,3,3,2,2,2,2,2,2,3,4,6,11],0,ink);
+  rim([25,19,15,12,10,9,8,7,6,6,5,5,4,4,4,4,4,5,6,10],1,'#ad4125');
+  rim([25,19,15,12,10,9,8,7,6,6,5,5,4,4,4,4,5,7],1,'#f37e22');
+  var topL=[25,19,15,12,10,9,8,7,6,6,5,5,4,4,4,5,9],
+      topR=[46,50,53,55,57,58,59,60,61,61,60,59,57,54,49,42,28];
+  for(i=0;i<topL.length;i++) line(topL[i],i+1,topR[i]-topL[i],'#ffb333');
+  var shine=[25,19,15,12,11,10,9,8,8,8];
+  for(i=0;i<shine.length;i++) line(shine[i],i+1,[45,49,45,38,29,25,21,18,14,11][i]-shine[i],'#ffda66');
+  line(7,16,16,'#ffd254');
+  line(26,16,6,'#ffd254');
+  line(57,18,4,'#ffab2f');
+  box(61,14,2,2,'#cf5321');
+  box(51,16,3,1,'#e26521');
+  var seeds=[[12,9,1],[18,6,0],[24,4,1],[32,3,0],[42,4,-1],[49,6,1],[54,9,-1],[59,12,0],[44,10,1],[36,7,-1],[27,8,0],[20,12,-1],[10,13,0],[33,12,1],[49,13,0]];
+  for(i=0;i<seeds.length;i++){
+    var s=seeds[i], z=s[2];
+    line(s[0],s[1]+1,3,'#c85b1f');
+    line(s[0],s[1],3,'#fff1b1');
+    line(s[0]+(z>0?1:0),s[1]-(z?1:0),2,'#fffbd9');
+  }
+  var H=118-t, W=Math.min(w,h*72/Math.max(58,H)), D=Math.min(h,W*Math.max(H,58)/72);
+  ctx.save();
+  ctx.imageSmoothingEnabled=false;
+  ctx.webkitImageSmoothingEnabled=false;
+  ctx.drawImage(tile,0,t,72,H,Math.round(x+(w-W)/2),Math.round(y+(h-D)/2),Math.round(W),Math.round(D));
+  ctx.restore();
+}
+
+var requestedLang=/(?:^|[?&])lang=(en|fr|nl|zh)(?:-Hans)?(?:&|$)/i.exec(location.search);
+var lang=requestedLang?requestedLang[1].toLowerCase():'en';
+var cjk='"PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Heiti SC", sans-serif';
+var value=0xBEEF, handle='', buttons=[], last, timer;
+var eng=['Lettuce','Tomatoes','Onions','Pickles','Green peppers','Jalapeños','Grilled onions','Mushrooms','Relish','Ketchup','Mustard','BBQ sauce','Hot sauce','Steak sauce','Mayo','Cheese','Bacon','Double patty'];
+var fra=['Salade','Tomates','Oignons','Cornichons','Poivrons verts','Jalapeños','Oignons grillés','Champignons','Relish','Ketchup','Moutarde','Sauce BBQ','Sauce piquante','Sauce steak','Mayonnaise','Fromage','Bacon','Double steak'];
+var nld=['Sla','Tomaat','Ui','Augurken','Groene paprika','Jalapeños','Gegrilde ui','Champignons','Relish','Ketchup','Mosterd','BBQ-saus','Pikante saus','Steaksaus','Mayonaise','Kaas','Bacon','Dubbel vlees'];
+var zho=['生菜','番茄','洋葱','酸黄瓜','青椒','墨西哥辣椒','烤洋葱','烤蘑菇','酸黄瓜酱','番茄酱','黄芥末酱','烧烤酱','辣椒酱','牛排酱','蛋黄酱','芝士','培根','双层肉饼'];
+var spoken=['de la salade','des tomates','des oignons crus','des cornichons','des poivrons verts','des jalapeños','des oignons grillés','des champignons grillés','du relish','du ketchup','de la moutarde','de la sauce barbecue','de la sauce piquante','de la sauce steak','de la mayonnaise'];
+function T(en,f,nl,zh){return lang==='zh'?zh:lang==='nl'?nl:lang==='fr'?f:en}
+function namesForLang(){return T(eng,fra,nld,zho)}
+function languageUrl(){
+ var query=location.search.replace(/([?&])lang=[^&]*/ig,'$1').replace(/&+/g,'&').replace(/^\?&/,'?').replace(/[?&]$/,'');
+ return query+(lang==='en'?'':(query?'&':'?')+'lang='+lang)
+}
+function set(id,t){$(id).textContent=t}
+function crow(ctx,x,y,s,c){
+ var rows=['     ####    ','    ######   ','    #### ### ','    #########','   ######    ','  #######    ',' #######     ','#######      ','##  # #      ','    ## ##    '];
+ ctx.fillStyle=c;
+ for(var r=0;r<rows.length;r++)for(var i=0;i<rows[r].length;i++)if(rows[r].charAt(i)==='#')ctx.fillRect(x+i*s,y+r*s,s,s);
+}
+crow($('crow').getContext('2d'),0,0,3,'#201f19');
+function hex(n){var h=n.toString(16).toUpperCase();return '0x'+('0000'+h).slice(-Math.max(4,h.length))}
+function binary(n){return ('000000000000000000'+n.toString(2)).slice(-18)}
+function menuBase(n){return (n&131072?'':'Little ')+(n&65536?'Bacon ':'')+(n&32768?'Cheeseburger':n&65536?'Burger':'Hamburger')}
+function base(n){
+ var doublePatty=n&131072,bacon=n&65536,cheese=n&32768;
+ if(lang==='zh')return (doublePatty?'双层':'单层')+(bacon?'培根':'')+(cheese?'芝士':'')+'牛肉堡';
+ if(lang==='nl')return (doublePatty?'Dubbele ':'Enkele ')+(bacon?'bacon':'')+(cheese?'cheeseburger':bacon?'burger':'hamburger');
+ if(lang==='fr')return (cheese?'Cheeseburger':'Hamburger')+(doublePatty?' double':' simple')+(bacon?' au bacon':'');
+ return menuBase(n)
+}
+function toppings(n,arr){var a=[];for(var i=0;i<15;i++)if(n&(1<<i))a.push(arr[i]);return a}
+function count(n){var k=toppings(n,eng).length;return lang==='zh'?k+' 种配料':k+' '+(lang==='fr'?'garniture':'topping')+(k===1||lang==='fr'&&!k?'':'s')}
+function notify(msg){clearTimeout(timer);set('snack',msg);$('snack').hidden=false;timer=setTimeout(function(){$('snack').hidden=true},2900)}
+function buildBit(i){
+ var b=document.createElement('button');b.innerHTML='<span class="num">'+('0'+i).slice(-2)+'</span><span></span>';
+ b.onclick=function(){update(value^(1<<i))};buttons[i]=b;$(i>14?'bases':'items').appendChild(b);
+}
+for(var i=17;i>=15;i--)buildBit(i);
+for(i=0;i<15;i++)buildBit(i);
+var presets=document.querySelectorAll('.chip');
+for(i=0;i<presets.length;i++)presets[i].onclick=function(){update(+this.getAttribute('data-value'))};
+function update(n,name){value=n;handle=name||'';$('entry').value='';render();
+ if(location.protocol==='https:'||location.protocol==='http:'){try{history.replaceState(null,'','#'+hex(n))}catch(ignore){}}
+}
+var seen={},visits=0;
+function refreshLab(){
+ $('kiosk').href='screen.html?lang='+lang;
+ if(!seen[value]){seen[value]=true;visits++}
+ set('score',visits+' / '+T('262,144','262 144','262.144','262,144'));
+ set('scorehint',T('recipes explored this session','recettes vues cette session','recepten in deze sessie','本次已探索的配方'));
+ set('challenge',T('Copy the challenge','Copier le défi','Kopieer de challenge','复制挑战'));
+ $('ping').title=T('One HTTP request to Corvus','Une requête HTTP vers Corvus','Eén HTTP-verzoek aan Corvus','向 Corvus 发送一次 HTTP 请求');
+ $('ping').hidden=location.protocol!=='https:'&&location.hostname!=='127.0.0.1';
+}
+$('ping').onclick=function(){
+ var p=this;if(p.disabled||p.hidden)return;
+ p.disabled=true;set('ping','PING…');
+ var started=performance.now();
+ function end(t){set('ping',t);setTimeout(function(){p.disabled=false},4000)}
+ function fail(){end(T('Offline','Hors ligne','Offline','离线'))}
+ if(!window.fetch){fail();return}
+ fetch('/pong.txt',{cache:'no-store',mode:'same-origin',credentials:'omit',redirect:'error'}).then(function(r){if(!r.ok)throw Error();return r.text()}).then(function(response){
+  if(response.trim()!=='PONG')throw Error();
+  end('PONG · '+Math.round(performance.now()-started)+' ms')
+ }).catch(fail)
+};
+$('challenge').onclick=function(){
+ var host=location.protocol==='https:'?location.origin+location.pathname:'https://corvus-burger-bits.vercel.app/';
+ var prompt=T('Paris, pick my next burger. 0xBEEF has 12 toppings. 0xC0DE has 7. Which would you order?','Paris, tu choisis mon prochain burger ? 0xBEEF avec 12 garnitures ou 0xC0DE avec 7 ?','Parijs, kies mijn volgende burger. 0xBEEF met 12 toppings of 0xC0DE met 7?','巴黎，帮我选下一个汉堡吧！你会选有 12 种配料的 0xBEEF，还是有 7 种的 0xC0DE？');
+ var msg=prompt+'\n'+host+(lang==='en'?'':'?lang='+lang);
+ function alt(){window.prompt(T('Copy this text','Copiez ce texte','Kopieer deze tekst','复制这段文字'),msg)}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msg).then(function(){notify(T('Challenge copied','Défi copié','Challenge gekopieerd','挑战已复制'))},alt);else alt()
+};
+
+function render(){
+ refreshLab();
+ var v=value,b=binary(v),names=namesForLang(),h=hex(v);
+ document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
+ document.body.style.fontFamily=lang==='zh'?'Arial, '+cjk:'';
+ document.title=T('Burger Bits · 262,144 burgers in 18 bits','Burger Bits · 262 144 burgers en 18 bits','Burger Bits · 262.144 burgers in 18 bits','Burger Bits · 用 18 位编码组合出 262,144 种汉堡')+' | Corvus';
+ $('lang').value=lang;$('lang').setAttribute('aria-label',T('Language','Langue','Taal','语言'));
+ $('close').setAttribute('aria-label',T('Close','Fermer','Sluiten','关闭'));
+ $('duel').setAttribute('aria-label',T('Save BEEF vs C0DE card','Enregistrer la carte BEEF vs C0DE','Kaart BEEF vs C0DE opslaan','保存 BEEF 与 C0DE 对比卡'));
+ var seal=document.querySelector('.seal span');if(seal)seal.textContent=lang==='zh'?'位':'BITS';
+ $('link').title=T('Copy burger link','Copier le lien','Burgerlink kopiëren','复制汉堡链接');$('link').setAttribute('aria-label',$('link').title);set('local',T('Runs locally','Calcul local','Werkt lokaal','本地运行'));set('subtitle',T('8 burgers × 2¹⁵ = 262,144 combos','8 burgers × 2¹⁵ = 262 144 choix','8 burgers × 2¹⁵ = 262.144 keuzes','8 款汉堡 × 2¹⁵ = 262,144 种组合'));
+ set('idlabel',handle?handle.slice(0,23):T('Burger ID','Code burger','Burgercode','汉堡编号'));set('code',h);
+ set('title',base(v));var sub=document.createElement('small');sub.textContent=count(v);$('title').appendChild(sub);
+ var buf='';for(var k=0;k<18;k++){
+  var bit=(v>>k)&1;
+  buttons[k].setAttribute('aria-pressed',bit?'true':'false');buttons[k].lastChild.textContent=names[k];
+  buttons[k].title=(lang==='zh'?'第 '+k+' 位':'Bit '+k)+' · '+names[k]+' · '+hex(1<<k);
+  buf+='<span class="'+(b[k]==='1'?'on':'')+'">'+b[k]+'</span>';
+ }
+ $('bits').innerHTML=buf;
+ for(k=0;k<3;k++)presets[k].setAttribute('aria-pressed',+presets[k].getAttribute('data-value')===v?'true':'false');
+ set('rnd',T('Shuffle','Hasard','Verras me','随机'));set('compile',T('Compile','Compiler','Maak','生成'));
+ $('entry').placeholder=T('@handle or 0x00000–0x3FFFF','@pseudo ou 0x00000–0x3FFFF','@naam of 0x00000–0x3FFFF','@用户名 或 0x00000–0x3FFFF');
+ $('entry').setAttribute('aria-label',$('entry').placeholder);
+ set('basecaption',T('Base · 3 bits','Base · 3 bits','Basis · 3 bits','基础汉堡 · 3 位'));set('reset',T('Clear all','Réinitialiser','Alles wissen','全部清空'));set('topcaption',T('Toppings · 15 bits','Garnitures · 15 bits','Toppings · 15 bits','配料 · 15 位'));
+ set('all',(v&32767)===32767?T('Deselect all','Tout retirer','Alles uit','取消全选'):T('Select all','Tout ajouter','Alles aan','全选'));
+ set('ordertext',T('Say it in French','Ma commande','Zeg het in het Frans','用法语点餐'));set('savetext',T('Save card · PNG','Ma carte · PNG','Opslaan · PNG','保存卡片 · PNG'));
+ set('credits',T('Independent Five Guys fan project','Projet indépendant de fans de Five Guys','Onafhankelijk fanproject over Five Guys','Five Guys 粉丝独立项目'));set('help',T('How do the bits work?','Comment ça marche ?','Hoe werken de bits?','这些二进制位怎么用？'));
+ var canvas=$('art'),ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);
+ drawBurger(ctx,12,16,836,588,v);canvas.setAttribute('aria-label',base(v)+' · '+toppings(v,names).join(', '));
+}
+$('lang').onchange=function(){
+ lang=this.value;render();
+ if(location.protocol==='https:'||location.protocol==='http:'){try{history.replaceState(null,'',location.pathname+languageUrl()+location.hash)}catch(ignore){}}
+};
+$('all').onclick=function(){update((value&32767)===32767?value&~32767:value|32767)};
+$('reset').onclick=function(){update(0)};
+$('random').onclick=function(){var n;do{n=Math.floor(Math.random()*262144)}while(n===value);update(n)};
+function compile(){
+ var raw=$('entry').value.trim(),key=raw.replace(/^@/,'').toLowerCase();
+ if(/^(0x)?[0-9a-f]{1,5}$/i.test(raw)&&parseInt(raw,16)<=0x3ffff){update(parseInt(raw,16));return}
+ if(!/^0x/i.test(raw)&&!/^\d+$/.test(raw)&&/^[a-z0-9_.\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u017f\u3400-\u9fff-]{1,38}$/.test(key)&&!(/^[a-f0-9]+$/i.test(raw))){
+  var n=5381;for(var j=0;j<key.length;j++)n=((n*33)^key.charCodeAt(j))&262143;
+  update(n,'@'+key);return
+ }
+ notify(T('Enter 0x00000–0x3FFFF or @handle','Entrez 0x00000–0x3FFFF ou @pseudo','Vul 0x00000–0x3FFFF of @naam in','请输入 0x00000–0x3FFFF 或 @用户名'));$('entry').focus()
+}
+$('go').onclick=compile;$('entry').onkeydown=function(e){if(e.keyCode===13)compile()};
+function show(title,html){
+ last=document.activeElement;set('modalheading',title);$('content').innerHTML=html;$('dialog').hidden=false;$('close').focus()
+}
+function hide(){$('dialog').hidden=true;if(last)last.focus()}
+$('close').onclick=hide;$('dialog').onclick=function(e){if(e.target===this)hide()};
+document.addEventListener('keydown',function(e){
+ if($('dialog').hidden)return;
+ if(e.keyCode===27){hide();return}
+ if(e.keyCode===9){var focus=$('dialog').querySelectorAll('button,a'),a=focus[0],z=focus[focus.length-1];
+ if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+});
+$('ticket').onclick=function(){
+ var a=toppings(value,spoken),s=a.length?' avec '+(a.length===1?a[0]:a.slice(0,-1).join(', ')+' et '+a[a.length-1]):' sans garniture supplémentaire';
+ show(hex(value)+' · '+T('In French','En français','In het Frans','法语点餐'),'<p class="order" lang="fr">Bonjour, je voudrais un '+menuBase(value)+s+', s’il vous plaît.</p><p class="note">'+T('A phrase for the counter. This demo never places orders.','À montrer au comptoir. Cette démo ne passe aucune commande.','Toon dit aan de kassa. Deze demo plaatst geen bestellingen.','可以把这句话给店员看。此演示不会实际下单。')+'</p>')
+};
+$('help').onclick=function(){
+ show(T('One bit per choice','Un bit par choix','Eén bit per keuze','每一位代表一个选项'),
+ '<p>'+T('One patty by default. Switch on a second patty, bacon or cheese with bits 17, 16 and 15. Bits 0 to 14 follow the French toppings list, starting with lettuce.','Un steak par défaut. Les bits 17, 16 et 15 ajoutent un deuxième steak, du bacon et du fromage. Les bits 0 à 14 suivent la liste française des garnitures, à partir de la salade.','Je begint met één stuk vlees. Met bit 17, 16 en 15 voeg je respectievelijk een tweede stuk vlees, bacon en kaas toe. Bits 0 tot en met 14 volgen de Franse lijst met toppings, te beginnen met sla.','默认有一块牛肉饼。打开第 17、16、15 位，分别加一块肉饼、培根和芝士。第 0 至 14 位按法国菜单的顺序排列，从生菜开始。')+'</p>'+
+ '<p>'+T('The first binary digit on the left is bit 17. Try 0x0000 for a plain Little Hamburger or 0x3FFFF for everything.','Le premier chiffre à gauche représente le bit 17. Essayez 0x0000 pour un Little Hamburger nature ou 0x3FFFF pour tout ajouter.','Het eerste cijfer links is bit 17. Probeer 0x0000 voor een eenvoudige hamburger of 0x3FFFF voor alles erop en eraan.','最左边是第 17 位。输入 0x0000 试试原味单层牛肉堡，或输入 0x3FFFF 加上所有配料。')+'</p>'+
+ '<p>'+T('Our model counts 8 × 2¹⁵ = 262,144 recipes, assuming each choice is independent and either on or off. Portions and preparation are excluded. This is an independent interpretation of the menu.','Notre modèle donne 8 × 2¹⁵ = 262 144 recettes si les choix sont indépendants et binaires. Portions et cuisson sont exclues. Notre interprétation du menu est indépendante.','Als elke keuze los van de andere aan of uit kan, zijn er 8 × 2¹⁵ = 262.144 combinaties. Portiegrootte en bereiding tellen niet mee. Dit is onze eigen interpretatie van het menu.','假设每个选项都可以独立开启或关闭，一共就有 8 × 2¹⁵ = 262,144 种组合。份量和烹饪方式不计在内。这是我们对菜单的独立解读。')+'</p>'+
+ '<p>'+T('Type @handle to generate a repeatable recipe from the letters alone. No account lookup. The handle appears on your saved card.','Tapez @pseudo pour obtenir une recette à partir du texte seul. Aucun compte n’est consulté. Le pseudo figure sur votre carte.','Typ @naam in. Dezelfde tekst geeft altijd dezelfde burger. We zoeken geen account op. Je gebruikersnaam verschijnt op de kaart die je opslaat.','输入 @用户名 即可生成汉堡。同一段文字总会生成相同的组合。我们不会查询账号。用户名会显示在你保存的卡片上。')+'</p>'+
+ '<p class="note">Five Guys France · <a target="_blank" rel="noopener noreferrer" href="https://www.fiveguys.fr/menu/menu-burger-hamburgers-cheeseburgers-et-plus-encore/">'+T('Burgers','Burgers','Burgers','汉堡')+'</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.fiveguys.fr/menu/garnitures-des-burgers-hot-dogs-et-sandwichs/">'+T('Toppings','Garnitures','Toppings','配料')+'</a></p>')
+};
+function makeCard(duel){
+ var c=document.createElement('canvas'),W=c.width=duel?1600:1200,H=c.height=duel?1000:1200,g=c.getContext('2d'),
+ ink='#201f19',cream='#fff4da',orange='#ec4722',yellow='#ffcf48';
+ function box(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
+ function txt(t,x,y,size,align,col,mono,max){
+  g.fillStyle=col||ink;g.textAlign=align||'center';g.font=(mono?'bold ':'900 ')+size+'px '+(mono?'Menlo, "Courier New", '+(lang==='zh'?cjk:'monospace'):lang==='zh'?'Arial, '+cjk:'Arial, Helvetica, sans-serif');
+  g.fillText(t,x,y,max||W-110)
+ }
+ box(0,0,W,H,cream);
+ if(duel)box(W/2,211,W/2,694,'#ffdea8');
+ for(var ix=10;ix<W;ix+=22)for(var iy=224;iy<((duel?905:984));iy+=22)box(ix,iy,2,2,'rgba(61,32,12,.14)');
+ crow(g,48,30,4,ink);txt('CORVUS',112,62,34,'left');txt('PARIS  /  RÉPUBLIQUE',W-48,60,25,'right',ink,true);
+ box(48,86,W-96,4,ink);
+ if(duel){
+  txt(T('Which burger would you order?','Tu commandes lequel ?','Welke burger zou jij bestellen?','你会点哪个汉堡？'),W/2,177,80);
+  box(0,206,W,5,ink);box(W/2-2,211,4,694,ink);
+  for(var j=0;j<2;j++){
+   var v=j?0xC0DE:0xBEEF,cx=400+800*j;
+   drawBurger(g,cx-300,242,600,413,v);
+   txt(hex(v),cx,766,112,'center',ink,true);
+   txt(base(v)+'  +  '+count(v),cx,821,33,'center',ink,false,735);
+   txt(binary(v),cx,867,26,'center',ink,true)
+  }
+  g.beginPath();g.arc(800,475,65,0,Math.PI*2);g.fillStyle=orange;g.fill();g.lineWidth=5;g.strokeStyle=ink;g.stroke();
+  txt('VS',800,491,47,'center',ink);
+ }else{
+  txt(handle||'BURGER BITS',W/2,178,65,'center',ink,true);
+  box(0,206,W,5,ink);
+  drawBurger(g,160,240,880,485,value);
+  txt(hex(value),W/2,852,130,'center',ink,true);
+  txt(base(value)+'  +  '+count(value),W/2,912,43);
+  txt(binary(value),W/2,960,29,'center',ink,true);
+  box(0,983,W,125,yellow);box(0,983,W,4,ink);
+  var a=toppings(value,namesForLang()),line=Math.ceil(a.length/2);
+  if(a.length>7){txt(a.slice(0,line).join(' · '),W/2,1034,27);txt(a.slice(line).join(' · '),W/2,1077,27)}
+  else txt(a.length?a.join(' · '):T('Plain and simple','Nature','Zonder toppings','不加配料'),W/2,1055,31)
+ }
+ box(0,H-95,W,95,ink);txt(lang==='zh'?'BURGER BITS  /  18 位':'BURGER BITS  /  18 BITS',46,H-37,26,'left',yellow,true);
+ txt('Built by gabe maxxing  ·  corvus.gent',W-46,H-37,26,'right',cream,true);
+ return c
+}
+$('link').onclick=function(){
+ var online=location.protocol==='https:'||location.protocol==='http:';
+ var url=(online?location.origin+location.pathname:'https://corvus-burger-bits.vercel.app/')+(lang==='en'?'':'?lang='+lang)+'#'+hex(value);
+ function alt(){window.prompt(T('Copy your burger link','Copiez ce lien','Kopieer je burgerlink','复制你的汉堡链接'),url)}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(function(){notify(T('Burger link copied','Lien copié','Burgerlink gekopieerd','已复制汉堡链接'))},alt);else alt()
+};
+window.addEventListener('hashchange',function(){var raw=location.hash.slice(1);if(/^(0x)?[0-9a-f]{1,5}$/i.test(raw)&&parseInt(raw,16)<=262143)update(parseInt(raw,16))});
+function download(duel){
+ var canvas=makeCard(duel),a=document.createElement('a'),url=canvas.toDataURL('image/png');
+ if('download' in a){
+  a.download=duel?'BEEF-vs-C0DE.png':'Burger-'+hex(value)+'.png';a.href=url;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+ }else{
+  show('PNG','<p>'+T('Right-click to save the image.','Clic droit pour enregistrer l’image.','Klik rechts of houd de afbeelding ingedrukt om ze op te slaan.','右键点击或长按图片即可保存。')+'</p><img style="width:100%" alt="Burger Bits">');
+  $('content').querySelector('img').src=url
+ }
+}
+$('save').onclick=function(){download(false)};$('duel').onclick=function(){download(true)};
+if(/^#(0x)?[0-9a-f]{1,5}$/i.test(location.hash)&&parseInt(location.hash.slice(1),16)<=262143)value=parseInt(location.hash.slice(1),16);
+render();
+}());
+</script>
+</body></html>

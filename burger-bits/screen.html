@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#c92221">
+<title>Burger Bits · Corvus</title>
+<style>
+*{box-sizing:border-box}
+:root{--red:#c92221;--cream:#fff2d6;--ink:#281915;--hi:#ffcd39;--space:5vw;--mono:'SFMono-Regular',Consolas,'Liberation Mono','Courier New',monospace;--check:clamp(7px,1vw,18px)}
+body{margin:0;color:var(--ink);background:var(--cream);font-family:Arial,Helvetica,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+button,select{cursor:pointer;border:none;background:none;color:inherit;font:inherit;touch-action:manipulation}
+button{display:inline-grid;place-items:center;min-height:42px;min-width:42px;padding:0}
+button:focus-visible,select:focus-visible{outline:3px solid #009ddd;outline-offset:4px}
+button:active{transform:translateY(1px)}
+button:hover,select:hover{opacity:.82}
+[hidden]{display:none!important}
+svg{display:block;width:1em;height:1em}
+#screen{min-height:100vh;min-height:100svh;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header,footer{display:flex;justify-content:space-between;align-items:center;color:var(--cream);background:var(--red);padding:0 var(--space)}
+header{padding-top:env(safe-area-inset-top);min-height:clamp(60px,11vh,148px)}
+.wordmark{display:flex;align-items:center;gap:1.75vw}
+.logo{margin:0;font:italic 1000 clamp(32px,3.8vw,95px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.07em}
+.logo b{color:#ffdc63}
+.tag,.seq,footer a,#author{font:700 clamp(13px,1.14vw,34px)/1.2 var(--mono);letter-spacing:.04em}
+.tag{border-left:1px solid #ffd9bf;padding-left:1.75vw;text-transform:uppercase}
+.tools{display:flex;align-items:center;gap:1vw;font-size:clamp(14px,1.15vw,36px);font-weight:bold}
+.seq{margin-right:1vw;font-size:1.1em}
+#number{color:#ffdc63}
+#lang{padding:0 .6em;border:1px solid currentColor;border-radius:6px;min-height:2.55em;background-color:var(--red)}
+#lang option{background:var(--cream);color:var(--ink)}
+#full{font-size:1.6em}
+.checks{height:calc(var(--check) * 2);background:conic-gradient(var(--red) 25%,var(--cream) 0 50%,var(--red) 0 75%,var(--cream) 0) 0 0/calc(var(--check) * 2) calc(var(--check) * 2)}
+main{flex:1;display:grid;grid-template-columns:47% 53%;align-items:center;position:relative;width:min(100%,186vh);margin:auto;padding:3.4vh var(--space) 2.4vh}
+#info{position:relative;z-index:1;min-width:0}
+#badge{display:inline-block;font-size:min(2.4vw,4.35vh);font-weight:1000;line-height:1;text-transform:uppercase;letter-spacing:-.025em;padding:.35em .76em .4em;border:.09em solid var(--ink);box-shadow:.1em .13em 0 var(--ink);background:var(--hi);transform:rotate(-3deg);border-radius:.18em}
+#hex{margin:3.5vh 0 1.1vh -.048em;color:var(--red);font:1000 min(10.3vw,18.3vh)/.99 var(--mono);letter-spacing:-.069em;-webkit-text-stroke:.022em}
+#base{font:1000 min(3.8vw,6.6vh)/1.02 Arial,Helvetica,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:-.059em;max-width:100%;margin:1vh 0 1.7vh}
+#count{font-size:min(2.25vw,4vh);font-weight:700;letter-spacing:-.035em}
+#binary{margin-top:3vh;display:flex;gap:.22em;font:700 min(1.95vw,3.35vh)/1 var(--mono);align-items:center}
+#binary span{display:inline-flex;align-items:center;justify-content:center;width:.96em;height:1.45em;color:var(--ink);background:#f1ddba;border-radius:.13em}
+#binary span.on{background:var(--ink);color:var(--cream)}
+#binary span:nth-child(3n){margin-right:.17em}
+#visual{position:relative;width:100%;height:100%;min-height:42vh;isolation:isolate}
+#visual:before{content:'';position:absolute;inset:-6% -5%;z-index:-1;background:radial-gradient(circle,#d29b5d 13%,transparent 15%) 0 0 / clamp(11px,1.3vw,32px) clamp(11px,1.3vw,32px);opacity:.65;-webkit-mask-image:radial-gradient(ellipse,#000 22%,transparent 70%);mask-image:radial-gradient(ellipse,#000 22%,transparent 70%)}
+#art{position:absolute;left:2%;top:0;width:98%;height:98%;object-fit:contain;image-rendering:pixelated}
+.spark{position:absolute;color:var(--red);width:7%;height:auto;left:6%;top:10%;transform:rotate(-8deg)}
+.spark.right{width:5.7%;left:92%;top:77%;transform:rotate(12deg)}
+.controls{display:flex;align-items:center;justify-content:center;gap:1vw;padding:1vh 4vw 3.2vh;font-size:clamp(14px,1.45vw,38px)}
+.switches{display:flex;gap:.4em;align-items:center}
+.switches button{border-radius:50%;min-height:2.4em;min-width:2.4em;width:2.4em;height:2.4em;font-size:1.25em;border:1.5px solid var(--ink)}
+#toggle{color:var(--cream);background:var(--red);border-color:var(--red)}
+.picks{display:flex;gap:.64em;align-items:center;margin-left:.7em}
+.pick{font:700 1em var(--mono);min-height:max(42px,2.95em);padding:0 1em;border-radius:.4em;color:#514038;border:1.5px solid #bea582;position:relative;overflow:hidden}
+.pick[aria-current="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.pick span{position:absolute;bottom:0;left:0;right:0;height:.25em;background:#ffcd39;transform-origin:left;transform:scaleX(0)}
+footer{min-height:clamp(54px,8vh,115px);padding-top:1.3vh;padding-bottom:calc(1.3vh + env(safe-area-inset-bottom));gap:2vw}
+#author{letter-spacing:-.025em;white-space:nowrap;font-size:clamp(14px,1.3vw,39px)}
+#note{font-size:clamp(12px,1.15vw,30px);text-align:right;font-weight:600;line-height:1.3}
+@media(min-aspect-ratio:2/1){:root{--space:4vw}main{width:min(100%,200vh)}}
+@media(max-aspect-ratio:11/10){
+ :root{--space:5vw}
+ .tag{display:none}
+ header{min-height:clamp(52px,8.2vh,100px)}
+ .logo{font-size:clamp(27px,6.9vw,66px)}
+ .tools{gap:1.5vw;font-size:clamp(12px,2.75vw,24px)}
+ .seq{margin-right:1.15vw}
+ #full{min-width:32px}
+ main{grid-template-columns:1fr;grid-template-rows:auto minmax(27vh,1fr);padding:2.5vh 4vw 1vh;text-align:center;align-content:center}
+ #info{display:flex;flex-direction:column;align-items:center}
+ #badge{font-size:clamp(15px,min(5.2vw,2.8vh),39px)}
+ #hex{font-size:min(18.3vw,10.45vh);margin:1.65vh 0 .45vh}
+ #base{font-size:min(6.7vw,3.55vh);margin:.1vh 0 .75vh}
+ #base br{display:none}
+ #count{font-size:min(4.6vw,2.55vh)}
+ #binary{font-size:min(3.5vw,2.05vh);margin-top:1.45vh}
+ #visual{min-height:0;height:100%;max-height:87vw;margin-top:.7vh}
+ #art{left:1%;top:2%;height:96%}
+ .spark{width:6%;left:4%}.spark.right{width:4%;left:89%}
+ .controls{gap:2.6vw;padding:1vh 2vw 2vh;font-size:clamp(12px,2.6vw,23px)}
+ .switches,.picks{gap:1vw}
+ .picks{margin:0}
+ .switches button{min-width:40px;min-height:40px}
+ .pick{font-size:1em;padding:0 1.45vw;letter-spacing:-.04em}
+ footer{flex-direction:column;gap:.6vh;justify-content:center;padding:1.45vh 2vw calc(1.45vh + env(safe-area-inset-bottom))}
+ #note{text-align:center;font-size:clamp(11px,2.4vw,20px)}
+ #author{font-size:clamp(13px,3.3vw,24px)}
+}
+@media(max-width:365px){#full{min-width:28px}.seq{font-size:1em}.pick{padding:0 .7vw;font-size:.95em}.controls{gap:1.5vw}.switches button{min-height:36px;min-width:36px}.logo{font-size:25px}}
+@media(max-height:520px) and (min-aspect-ratio:11/10){header{min-height:45px}.logo{font-size:27px}.tag,.seq,#lang{font-size:12px}#full{font-size:19px}.controls{padding:.8vh 1vw 1.6vh;font-size:12px}.switches button,.pick{min-height:36px}.pick{height:36px}.checks{height:12px;--check:6px}footer{min-height:32px}#author,#note{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.pick span{display:none}}
+</style>
+</head>
+<body>
+<div id="screen">
+<header>
+<div class="wordmark"><h1 class="logo">Burger Bits<b>.</b></h1><span class="tag">Corvus &nbsp; / &nbsp; <span id="demo">Demo</span></span></div>
+<div class="tools">
+<span class="seq" aria-hidden="true"><span id="number">01</span> / 03</span>
+<select id="lang" aria-label="Language"><option lang="en" value="en">EN</option><option lang="fr" value="fr">FR</option><option lang="nl" value="nl">NL</option><option lang="zh-Hans" value="zh">中文</option></select>
+<button id="full" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+</div>
+</header>
+<div class="checks"></div>
+<main>
+<section id="info" aria-live="off" aria-atomic="true">
+<div id="badge">Hot Stack</div>
+<h2 id="hex">0xBEEF</h2>
+<div id="base">Little Cheeseburger</div>
+<div id="count">12 toppings</div>
+<div id="binary" aria-hidden="true"></div>
+</section>
+<div id="visual">
+<canvas id="art" width="1152" height="1008" role="img" aria-label="Hot Stack"></canvas>
+<svg class="spark" viewBox="0 0 46 58" fill="currentColor" aria-hidden="true"><path d="M23 0Q26 26 46 29Q26 31 23 58Q20 31 0 29Q20 26 23 0"/></svg>
+<svg class="spark right" viewBox="0 0 46 58" fill="currentColor" aria-hidden="true"><path d="M23 0Q26 26 46 29Q26 31 23 58Q20 31 0 29Q20 26 23 0"/></svg>
+</div>
+</main>
+<nav class="controls" id="controls" aria-label="Playback">
+<div class="switches">
+<button id="prev" aria-keyshortcuts="ArrowLeft" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+<button id="toggle" aria-keyshortcuts="Space" aria-label="Pause"><svg id="pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg><svg id="play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg></button>
+<button id="next" aria-keyshortcuts="ArrowRight" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</div>
+<div class="picks">
+<button class="pick" aria-keyshortcuts="1">0xBEEF<span></span></button>
+<button class="pick" aria-keyshortcuts="2">0xC0DE<span></span></button>
+<button class="pick" aria-keyshortcuts="3">0x3FFFF<span></span></button>
+</div>
+</nav>
+<div class="checks"></div>
+<footer><span id="author">Built by gabe maxxing</span><span id="note">Independent fan concept · No Five Guys affiliation or ordering</span></footer>
+</div>
+<script>
+(function(){
+'use strict';
+function drawBurger(ctx, x, y, w, h, value) {
+  var tile = document.createElement('canvas');
+  tile.width = 72;
+  tile.height = 120;
+  var g = tile.getContext('2d'), ink = '#351823', t = 111, i, j;
+  function on(bit) { return (value & (1 << bit)) !== 0; }
+  function box(a, b, c, d, color) {
+    g.fillStyle = color;
+    g.fillRect(a, t + b, c, d);
+  }
+  function line(a, b, c, color) { box(a,b,c,1,color); }
+  function oval(a,b,c,d,color) {
+    box(a+2,b,c-4,d,color);
+    box(a,b+1,c,d-2,color);
+  }
+  function rim(widths,base,color) {
+    for(var r=0;r<widths.length;r++) line(widths[r],base+r,72-2*widths[r],color);
+  }
+  // Toasted heel
+  rim([9,5,4,4,4,5,5,6,8,11,16,22],-5,ink);
+  rim([8,6,6,6,7,9,12,17,23],-4,'#a63c23');
+  rim([8,6,6,7,9,12,17],-4,'#ec7925');
+  box(6,-3,50,2,'#ffb93d');
+  box(8,-1,42,2,'#ffb93d');
+  box(10,0,15,2,'#ffd965');
+  line(15,2,6,'#ffd965');
+  box(55,-2,4,2,'#e4651e');
+  line(27,1,3,'#ffcf4f');
+  t -= 4;
+  function patty(n) {
+    t -= 9;
+    rim([9,5,3,2,2,1,1,2,3,6,10,19],0,ink);
+    rim([7,5,4,4,3,3,5,9,18],1,'#682633');
+    rim([8,5,4,4,5,10],1,'#993c28');
+    for (var k=0;k<12;k++) {
+      var a=5+k*5, b=(k*7+n)%4;
+      box(a,4+b,3,2,'#4c1b27');
+      line(a+1,4+b,3,'#73242a');
+      box(a-1,2+b%3,3,2,k%3===0?'#ec7032':'#c75429');
+      line(a,2+b%3,2,k%3===0?'#ff9b48':'#e66627');
+      if(k%2===0) line(a+2,7,2,'#b64425');
+    }
+    line(22,9,12,'#471927');
+    line(45,8,9,'#471927');
+  }
+  if(on(17)) patty(1);
+  patty(0);
+  if(on(15)) {
+    t-=3;
+    for(i=3;i<69;i++){
+      var drop=Math.max(0,7-Math.floor(Math.abs(22-i)/2),4-Math.floor(Math.abs(53-i)/2));
+      if(i<7||i>64) drop=-1;
+      box(i,0,1,5+drop,ink);
+      box(i,0,1,4+drop,'#f0820b');
+      box(i,0,1,3+drop,'#ffcc11');
+      if(i<46) box(i,1,1,1+Math.floor(drop*0.6),'#ffed59');
+    }
+    line(13,3,5,'#fff8a0');
+    line(18,4,3,'#fff8a0');
+  }
+  if(on(16)) {
+    t-=4;
+    for(i=1;i<71;i++) {
+      j=[1,0,0,1,2,2,1,0,0,1,2,2][Math.floor(i/6)];
+      box(i,j,1,6,ink);
+      if(i>1 && i<70) {
+        box(i,j+1,1,4,'#ba2531');
+        line(i,j+2,1,'#ff9c77');
+        line(i,j+1,1,'#ff5545');
+      }
+    }
+  }
+  if(on(6)||on(7)){
+    t-=4;
+    for(i=0;i<6;i++) {
+      var p=4+i*10, r=i%2;
+      if(on(7) && (!on(6)||!r)){
+        oval(p,r,13,6,ink);
+        oval(p+1,r+1,11,4,'#a9614e');
+        line(p+3,r+1,7,'#efb884');
+        box(p+4,r+3,4,2,'#6a3040');
+      }else{
+        oval(p,0,13,6,ink);
+        oval(p+1,0,11,5,'#b54a21');
+        line(p+2,3,8,'#ff9227');
+        line(p+4,2,6,'#ffd55b');
+      }
+    }
+  }
+  var sauces = ['#a7c521','#fd3032','#ffd410','#8c3424','#ff5120','#61232a','#fff3cf'], active=[];
+  for(i=0;i<7;i++) if(on(i+8)) active.push(sauces[i]);
+  if(active.length) {
+    t-=2;
+    for(i=0;i<7;i++){
+      var a=3+i*9, b=[3,1,2,5,2,4,2][i];
+      oval(a-1,0,14,4,ink);
+      oval(a+1,0,6,4+b,ink);
+      oval(a,0,12,3,active[i%active.length]);
+      box(a+2,1,4,b+2,active[i%active.length]);
+      line(a+3,b+2,2,'#ffffff');
+    }
+  }
+  if(on(1)) {
+    t-=5;
+    oval(2,0,38,7,ink);
+    oval(3,1,36,5,'#c71d35');
+    box(4,1,31,3,'#ff4933');
+    line(7,2,11,'#ff9461');
+    box(21,2,3,2,'#ff7651');
+    oval(33,-1,37,8,ink);
+    oval(34,0,35,6,'#bc1934');
+    box(35,0,28,4,'#f33531');
+    line(39,2,8,'#ff8257');
+  }
+  if(on(2)) {
+    t-=3;
+    oval(4,0,64,5,ink);
+    oval(5,0,62,4,'#a13e80');
+    line(6,1,60,'#ff9bcf');
+    line(8,2,13,'#ffe8da');
+    line(24,2,4,'#ffe8da');
+    line(37,2,19,'#ffdcf1');
+    box(33,1,2,3,'#913673');
+  }
+  var greens=[];
+  if(on(3)) greens.push(['#638815','#cde635']);
+  if(on(4)) greens.push(['#03733b','#55d54b']);
+  if(on(5)) greens.push(['#005338','#35b943']);
+  if(greens.length){
+    t-=4;
+    for(i=0;i<6;i++){
+      var col=greens[i%greens.length], u=4+10*i;
+      oval(u,0,14,6,ink);
+      oval(u+1,0,12,5,col[0]);
+      box(u+2,1,9,2,col[1]);
+      line(u+4,2,3,'#efff8d');
+      line(u+7,3,2,col[1]);
+    }
+  }
+  if(on(0)) {
+    t-=5;
+    for(i=0;i<72;i++) {
+      j=[1,2,1,0,0,1,3,3,1,0,1,1,2,2,1,0,0,2,3,2,0,1,1,2][Math.floor(i/3)];
+      box(i,j,1,6,ink);
+      if(i>0 && i<71) {
+        box(i,j+1,1,4,'#167330');
+        box(i,j+1,1,3,'#6bc51c');
+        box(i,j+1,1,2,'#c0f23e');
+      }
+    }
+  }
+  // Brioche crown
+  t-=20;
+  rim([25,19,15,12,10,8,7,6,5,4,4,3,3,2,2,2,2,2,2,3,4,6,11],0,ink);
+  rim([25,19,15,12,10,9,8,7,6,6,5,5,4,4,4,4,4,5,6,10],1,'#ad4125');
+  rim([25,19,15,12,10,9,8,7,6,6,5,5,4,4,4,4,5,7],1,'#f37e22');
+  var topL=[25,19,15,12,10,9,8,7,6,6,5,5,4,4,4,5,9],
+      topR=[46,50,53,55,57,58,59,60,61,61,60,59,57,54,49,42,28];
+  for(i=0;i<topL.length;i++) line(topL[i],i+1,topR[i]-topL[i],'#ffb333');
+  var shine=[25,19,15,12,11,10,9,8,8,8];
+  for(i=0;i<shine.length;i++) line(shine[i],i+1,[45,49,45,38,29,25,21,18,14,11][i]-shine[i],'#ffda66');
+  line(7,16,16,'#ffd254');
+  line(26,16,6,'#ffd254');
+  line(57,18,4,'#ffab2f');
+  box(61,14,2,2,'#cf5321');
+  box(51,16,3,1,'#e26521');
+  var seeds=[[12,9,1],[18,6,0],[24,4,1],[32,3,0],[42,4,-1],[49,6,1],[54,9,-1],[59,12,0],[44,10,1],[36,7,-1],[27,8,0],[20,12,-1],[10,13,0],[33,12,1],[49,13,0]];
+  for(i=0;i<seeds.length;i++){
+    var s=seeds[i], z=s[2];
+    line(s[0],s[1]+1,3,'#c85b1f');
+    line(s[0],s[1],3,'#fff1b1');
+    line(s[0]+(z>0?1:0),s[1]-(z?1:0),2,'#fffbd9');
+  }
+  var H=118-t, W=Math.min(w,h*72/Math.max(58,H)), D=Math.min(h,W*Math.max(H,58)/72);
+  ctx.save();
+  ctx.imageSmoothingEnabled=false;
+  ctx.webkitImageSmoothingEnabled=false;
+  ctx.drawImage(tile,0,t,72,H,Math.round(x+(w-W)/2),Math.round(y+(h-D)/2),Math.round(W),Math.round(D));
+  ctx.restore();
+}
+var words={
+ en:['Demo','Little Cheeseburger','Double Bacon Cheeseburger',' toppings','Independent concept · Unaffiliated with Five Guys · No ordering','Language','Full screen','Exit full screen','Playback','Previous','Next','Pause','Play'],
+ fr:['Démo','Petit cheeseburger','Double cheeseburger au bacon',' garnitures','Concept indépendant · Sans lien avec Five Guys · Pas de commande','Langue','Plein écran','Quitter le plein écran','Lecture','Précédent','Suivant','Pause','Lire'],
+ nl:['Demo','Enkele cheeseburger','Dubbele baconcheeseburger',' toppings','Onafhankelijk concept · Geen band met Five Guys · Bestellen is niet mogelijk','Taal','Volledig scherm','Volledig scherm verlaten','Afspelen','Vorige','Volgende','Pauzeren','Afspelen'],
+ zh:['演示','单层芝士牛肉堡','双层培根芝士牛肉堡',' 种配料','独立概念演示 · 与 Five Guys 无关联 · 不提供点餐服务','语言','全屏','退出全屏','播放控制','上一个','下一个','暂停','播放']
+};
+function $(id){return document.getElementById(id)}
+function label(id,str){$(id).title=str;$(id).setAttribute('aria-label',str)}
+var parsed=/(?:^|[?&])lang=(en|fr|nl|zh)(?:-Hans)?(?:&|$)/i.exec(location.search);
+var lang=parsed?parsed[1].toLowerCase():'en',text=words[lang];
+var recipes=[
+ ['Hot Stack',0xBEEF,'#ff8154'],
+ ['Garden Mix',0xC0DE,'#b5d96a'],
+ ['All In',0x3FFFF,'#ffcf41']
+];
+var buttons=document.querySelectorAll('.pick'),art=$('art'),g=art.getContext('2d');
+var media=window.matchMedia('(prefers-reduced-motion: reduce)'),playing=!media.matches;
+var index=0,elapsed=0,stamp=0,interval=8000,frame=null;
+function refreshPlay(){
+ $('pause').style.display=playing?'block':'none';
+ $('play').style.display=playing?'none':'block';
+ $('info').setAttribute('aria-live',playing?'off':'polite');
+ label('toggle',text[playing?11:12]);
+}
+function fillProgress(){
+ buttons[index].firstElementChild.style.transform='scaleX('+Math.min(1,elapsed/interval)+')';
+}
+function render(){
+ var rec=recipes[index],v=rec[1],code='0x'+v.toString(16).toUpperCase();
+ var bits=('000000000000000000'+v.toString(2)).slice(-18),total=0;
+ var base=text[v&131072?2:1],html='';
+ for(var i=0;i<18;i++){
+  if(i>=3&&bits.charAt(i)==='1')total++;
+  html+='<span'+(bits.charAt(i)==='1'?' class="on"':'')+'>'+bits.charAt(i)+'</span>';
+ }
+ $('binary').innerHTML=html;
+ $('number').textContent='0'+(index+1);
+ $('badge').textContent=rec[0];$('badge').style.backgroundColor=rec[2];
+ $('hex').textContent=code;
+ $('hex').style.fontSize=index===2?'min(8.9vw,15.8vh)':'';
+ if(index===2&&window.matchMedia('(max-aspect-ratio: 11/10)').matches)$('hex').style.fontSize='min(16.7vw,10.45vh)';
+ $('base').textContent=base;
+ $('count').textContent=total+text[3];
+ art.setAttribute('aria-label',rec[0]+' · '+base+' · '+total+text[3]);
+ g.clearRect(0,0,art.width,art.height);
+ drawBurger(g,0,0,art.width,art.height,v);
+ for(i=0;i<buttons.length;i++){
+  buttons[i].setAttribute('aria-current',i===index?'true':'false');
+  buttons[i].firstElementChild.style.transform='scaleX(0)';
+  buttons[i].title=(i+1)+' · '+recipes[i][0];
+ }
+ fillProgress();
+}
+function updateFull(){label('full',text[document.fullscreenElement||document.webkitFullscreenElement?7:6])}
+function localize(){
+ text=words[lang];$('lang').value=lang;document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
+ $('demo').textContent=text[0];$('note').textContent=text[4];
+ label('lang',text[5]);label('controls',text[8]);label('prev',text[9]);label('next',text[10]);
+ updateFull();refreshPlay();render();
+}
+function go(next){
+ index=(next+3)%3;elapsed=0;stamp=0;render();
+}
+function loop(t){
+ frame=null;
+ if(!playing||document.hidden)return;
+ if(stamp)elapsed+=t-stamp;
+ stamp=t;
+ if(elapsed>=interval)go(index+1);
+ else if(!media.matches)fillProgress();
+ frame=requestAnimationFrame(loop);
+}
+function resume(){
+ if(frame!==null)cancelAnimationFrame(frame);
+ stamp=0;frame=null;
+ if(playing&&!document.hidden)frame=requestAnimationFrame(loop);
+}
+function setPlaying(next){playing=next;refreshPlay();resume()}
+$('prev').onclick=function(){go(index-1)};
+$('next').onclick=function(){go(index+1)};
+$('toggle').onclick=function(){setPlaying(!playing)};
+for(var j=0;j<buttons.length;j++)(function(n){buttons[n].onclick=function(){go(n)}})(j);
+$('lang').onchange=function(){lang=this.value;localize()};
+document.addEventListener('keydown',function(e){
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target===$('lang'))return;
+ var k=e.key;
+ if(k==='ArrowLeft')go(index-1);
+ else if(k==='ArrowRight')go(index+1);
+ else if(k==='1'||k==='2'||k==='3')go(+k-1);
+ else if(k===' '||k==='Spacebar'||k==='p'||k==='P'){
+  if(k!=='p'&&k!=='P'&&e.target.tagName==='BUTTON')return;
+  if(!e.repeat)setPlaying(!playing);
+ }else return;
+ e.preventDefault();
+});
+document.addEventListener('visibilitychange',resume);
+function adjustMotion(){if(media.matches)setPlaying(false)}
+if(media.addEventListener)media.addEventListener('change',adjustMotion);
+else if(media.addListener)media.addListener(adjustMotion);
+var root=document.documentElement;
+if((root.requestFullscreen&&document.fullscreenEnabled)||(root.webkitRequestFullscreen&&document.webkitFullscreenEnabled)){
+ $('full').hidden=false;
+ $('full').onclick=function(){
+  var isFull=document.fullscreenElement||document.webkitFullscreenElement;
+  var fn=isFull?document.exitFullscreen||document.webkitExitFullscreen:root.requestFullscreen||root.webkitRequestFullscreen;
+  try{var call=fn.call(isFull?document:root);if(call&&call.catch)call.catch(updateFull)}catch(ignore){updateFull()}
+ };
+ document.addEventListener('fullscreenchange',updateFull);
+ document.addEventListener('webkitfullscreenchange',updateFull);
+}
+window.addEventListener('resize',function(){if(index===2)render()});
+localize();resume();
+}());
+</script>
+</body>
+</html>

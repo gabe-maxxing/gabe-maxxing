@@ -1,0 +1,15 @@
+CORVUS / BURGER BITS                           PARIS 01
+Choose one burger. Which would you actually eat?
+
+1   0xBEEF    Little Cheeseburger, jalapeños, five sauces
+2   0xC0DE    Little Cheeseburger, vegetables, mushrooms, mayo
+3   0xCAFE    Little Cheeseburger, jalapeños, BBQ, mayo
+4   0x1B65    Little Hamburger, onions, relish, BBQ, hot sauce
+5   0x38000   Bacon Cheeseburger, no additional toppings
+
+Try your pick at https://corvus-burger-bits.vercel.app/
+FR   Tu commandes lequel ?
+NL   Welke bestel jij?
+中文  你会点哪个汉堡？
+
+Built by gabe maxxing · Independent fan project
