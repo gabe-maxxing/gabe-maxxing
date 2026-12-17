@@ -1,0 +1,98 @@
+{
+  "name": "Burger Bits",
+  "url": "https://gb18bits.vercel.app/",
+  "creator": "gabe maxxing",
+  "description": "Burger Bits is an independent fan project by gabe maxxing inspired by Five Guys at 13 Place de la République in Paris. It has no affiliation with Five Guys and does not take orders.",
+  "languages": [
+    "en",
+    "fr",
+    "nl",
+    "zh",
+    "ar",
+    "ru"
+  ],
+  "pages": [
+    {
+      "title": "Burger Bits | Build one of 262,144 burgers in 18 bits",
+      "url": "https://gb18bits.vercel.app/",
+      "description": "Turn a username or hex code into a burger, switch toppings and check the worldwide totals. An independent fan project inspired by Five Guys Paris République.",
+      "alternates": {
+        "en": "https://gb18bits.vercel.app/?lang=en",
+        "fr": "https://gb18bits.vercel.app/?lang=fr",
+        "nl": "https://gb18bits.vercel.app/?lang=nl",
+        "zh": "https://gb18bits.vercel.app/?lang=zh",
+        "ar": "https://gb18bits.vercel.app/?lang=ar",
+        "ru": "https://gb18bits.vercel.app/?lang=ru",
+        "x-default": "https://gb18bits.vercel.app/"
+      }
+    },
+    {
+      "title": "Burger Bits | Fullscreen burger slideshow",
+      "url": "https://gb18bits.vercel.app/screen.html",
+      "description": "Watch pixel burgers rotate on screen. Pause on a favorite to see its hex code, 18 bits and topping count, or check the worldwide discovery total.",
+      "alternates": {
+        "en": "https://gb18bits.vercel.app/screen.html?lang=en",
+        "fr": "https://gb18bits.vercel.app/screen.html?lang=fr",
+        "nl": "https://gb18bits.vercel.app/screen.html?lang=nl",
+        "zh": "https://gb18bits.vercel.app/screen.html?lang=zh",
+        "ar": "https://gb18bits.vercel.app/screen.html?lang=ar",
+        "ru": "https://gb18bits.vercel.app/screen.html?lang=ru",
+        "x-default": "https://gb18bits.vercel.app/screen.html"
+      }
+    },
+    {
+      "title": "Burger Bits Atlas | Find a Five Guys in Paris",
+      "url": "https://gb18bits.vercel.app/atlas.html",
+      "description": "Explore the Burger Bits Atlas and find the nearest of 11 Five Guys restaurants in Paris. Open directions in Google Maps, Apple Maps, Waze or AMap.",
+      "alternates": {
+        "en": "https://gb18bits.vercel.app/atlas.html?lang=en",
+        "fr": "https://gb18bits.vercel.app/atlas.html?lang=fr",
+        "nl": "https://gb18bits.vercel.app/atlas.html?lang=nl",
+        "zh": "https://gb18bits.vercel.app/atlas.html?lang=zh",
+        "ar": "https://gb18bits.vercel.app/atlas.html?lang=ar",
+        "ru": "https://gb18bits.vercel.app/atlas.html?lang=ru",
+        "x-default": "https://gb18bits.vercel.app/atlas.html"
+      }
+    },
+    {
+      "title": "Genghis Gabe | The Burger Bits signature fan recipe",
+      "url": "https://gb18bits.vercel.app/genghis.html",
+      "description": "Meet Genghis Gabe, a four-patty fan recipe with bacon, double cheese, a fried egg and all 15 toppings. Pick a base and save a recipe card.",
+      "alternates": {
+        "en": "https://gb18bits.vercel.app/genghis.html?lang=en",
+        "fr": "https://gb18bits.vercel.app/genghis.html?lang=fr",
+        "nl": "https://gb18bits.vercel.app/genghis.html?lang=nl",
+        "zh": "https://gb18bits.vercel.app/genghis.html?lang=zh",
+        "ar": "https://gb18bits.vercel.app/genghis.html?lang=ar",
+        "ru": "https://gb18bits.vercel.app/genghis.html?lang=ru",
+        "x-default": "https://gb18bits.vercel.app/genghis.html"
+      }
+    }
+  ],
+  "encoding": {
+    "bits": 18,
+    "bases": 8,
+    "toppings": 15,
+    "combinations": 262144,
+    "description": "Three bits select one of eight burger bases. Fifteen more switch individual toppings on or off. Together they give 262,144 possible 18-bit codes."
+  },
+  "totals": "The interactive scoreboard tracks unique combinations and submissions. Offline, the builder counts combinations seen in the current session.",
+  "signature": {
+    "name": "Genghis Gabe",
+    "description": "Genghis Gabe is a signature fan recipe outside the 18-bit total. It has four beef patties, bacon, double cheese, a fried egg and all 15 toppings.",
+    "url": "https://gb18bits.vercel.app/genghis.html",
+    "includedInTotal": false
+  },
+  "locator": {
+    "url": "https://gb18bits.vercel.app/atlas.html#near",
+    "city": "Paris, France",
+    "locations": 11,
+    "directions": [
+      "Google Maps",
+      "Apple Maps",
+      "Waze",
+      "AMap"
+    ],
+    "description": "Find the nearest of 11 Five Guys locations in Paris by straight-line distance. Open directions in Google Maps, Apple Maps, Waze or AMap."
+  }
+}

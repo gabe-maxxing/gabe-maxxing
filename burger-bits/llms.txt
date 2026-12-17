@@ -1,0 +1,24 @@
+# Burger Bits
+
+> Burger Bits is an independent fan project by gabe maxxing inspired by Five Guys at 13 Place de la République in Paris. It has no affiliation with Five Guys and does not take orders.
+
+Three bits select one of eight burger bases. Fifteen more switch individual toppings on or off. Together they give 262,144 possible 18-bit codes.
+
+The interactive scoreboard tracks unique combinations and submissions. Offline, the builder counts combinations seen in the current session.
+
+Genghis Gabe is a signature fan recipe outside the 18-bit total. It has four beef patties, bacon, double cheese, a fried egg and all 15 toppings.
+
+Available in English, French, Dutch, Simplified Chinese, Arabic and Russian.
+
+## Explore
+
+- [Burger Bits | Build one of 262,144 burgers in 18 bits](https://gb18bits.vercel.app/) — Turn a username or hex code into a burger, switch toppings and check the worldwide totals. An independent fan project inspired by Five Guys Paris République.
+- [Burger Bits | Fullscreen burger slideshow](https://gb18bits.vercel.app/screen.html) — Watch pixel burgers rotate on screen. Pause on a favorite to see its hex code, 18 bits and topping count, or check the worldwide discovery total.
+- [Burger Bits Atlas | Find a Five Guys in Paris](https://gb18bits.vercel.app/atlas.html) — Explore the Burger Bits Atlas and find the nearest of 11 Five Guys restaurants in Paris. Open directions in Google Maps, Apple Maps, Waze or AMap.
+- [Genghis Gabe | The Burger Bits signature fan recipe](https://gb18bits.vercel.app/genghis.html) — Meet Genghis Gabe, a four-patty fan recipe with bacon, double cheese, a fried egg and all 15 toppings. Pick a base and save a recipe card.
+- [Paris restaurant locator](https://gb18bits.vercel.app/atlas.html#near) — Find the nearest of 11 Five Guys locations in Paris by straight-line distance. Open directions in Google Maps, Apple Maps, Waze or AMap.
+
+## Site data
+
+- [Site index](https://gb18bits.vercel.app/site-index.json)
+- [Sitemap](https://gb18bits.vercel.app/sitemap.xml)

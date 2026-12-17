@@ -1,0 +1,16 @@
+{
+  "name": "burger-bits-quality",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "serve": "node server.js",
+    "test": "playwright test",
+    "test:list": "playwright test --list",
+    "test:accessibility": "playwright test accessibility.spec.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "axe-core": "4.14.0"
+  }
+}

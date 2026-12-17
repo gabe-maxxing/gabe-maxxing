@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://gb18bits.vercel.app/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gb18bits.vercel.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gb18bits.vercel.app/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://gb18bits.vercel.app/?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://gb18bits.vercel.app/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gb18bits.vercel.app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gb18bits.vercel.app/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gb18bits.vercel.app/" />
+  </url>
+  <url>
+    <loc>https://gb18bits.vercel.app/screen.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gb18bits.vercel.app/screen.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gb18bits.vercel.app/screen.html?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://gb18bits.vercel.app/screen.html?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://gb18bits.vercel.app/screen.html?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gb18bits.vercel.app/screen.html?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gb18bits.vercel.app/screen.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gb18bits.vercel.app/screen.html" />
+  </url>
+  <url>
+    <loc>https://gb18bits.vercel.app/atlas.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gb18bits.vercel.app/atlas.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gb18bits.vercel.app/atlas.html?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://gb18bits.vercel.app/atlas.html?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://gb18bits.vercel.app/atlas.html?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gb18bits.vercel.app/atlas.html?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gb18bits.vercel.app/atlas.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gb18bits.vercel.app/atlas.html" />
+  </url>
+  <url>
+    <loc>https://gb18bits.vercel.app/genghis.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gb18bits.vercel.app/genghis.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gb18bits.vercel.app/genghis.html?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://gb18bits.vercel.app/genghis.html?lang=nl" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://gb18bits.vercel.app/genghis.html?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gb18bits.vercel.app/genghis.html?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gb18bits.vercel.app/genghis.html?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gb18bits.vercel.app/genghis.html" />
+  </url>
+</urlset>

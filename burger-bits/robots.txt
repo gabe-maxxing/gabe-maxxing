@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://gb18bits.vercel.app/sitemap.xml

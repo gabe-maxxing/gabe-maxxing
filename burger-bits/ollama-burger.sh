@@ -3,7 +3,7 @@
 set -eu
 set -f
 usage() {
-    printf '%s\n' 'Usage: sh ollama-burger.sh [auto|MODEL] [en|nl|fr|zh]' \
+    printf '%s\n' 'Usage: sh ollama-burger.sh [auto|MODEL] [en|nl|fr|zh|ar|ru]' \
         'Examples: sh ollama-burger.sh auto nl' \
         '          sh ollama-burger.sh mistral:7b fr' \
         'Defaults to the smallest compatible installed model. No model downloads.'
@@ -18,6 +18,10 @@ case "${2-en}" in
         chosen='Lokale keuze'; fallback='Geen bruikbaar lokaal antwoord. Vaste keuze zonder AI.' ;;
     fr) ask='Quel burger est le mieux équilibré en goût ? Réponds par un chiffre de 1 à 5.'
         chosen='Choix local'; fallback='Pas de réponse locale utilisable. Choix fixe sans IA.' ;;
+    ar) ask='أي برغر يتميز بأفضل توازن في النكهات؟ أجب برقم واحد فقط من 1 إلى 5.'
+        chosen='اختيار النموذج المحلي'; fallback='تعذر الحصول على إجابة محلية. اختيار ثابت من دون ذكاء اصطناعي.' ;;
+    ru) ask='У какого бургера самый сбалансированный вкус? Ответь одной цифрой от 1 до 5.'
+        chosen='Выбор локальной модели'; fallback='Нет подходящего ответа. Фиксированный вариант без ИИ.' ;;
     zh) ask='哪个汉堡的口味最均衡？请只回答一个从 1 到 5 的数字。'
         chosen='本地模型选择'; fallback='没有可用的本地回答。使用固定的备选汉堡，未采用 AI 推荐。' ;;
     *) usage >&2; exit 2 ;;

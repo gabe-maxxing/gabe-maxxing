@@ -3,9 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self' https://burger-stats.lithenoodle8.chatgpt.site; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#c92221">
-<title>Burger Bits · Corvus</title>
+<!-- Burger Bits metadata -->
+<title>Burger Bits | Fullscreen burger slideshow</title>
+<meta name="description" content="Watch pixel burgers rotate on screen. Pause on a favorite to see its hex code, 18 bits and topping count, or check the worldwide discovery total.">
+<meta name="author" content="gabe maxxing">
+<link rel="canonical" href="https://gb18bits.vercel.app/screen.html">
+<link rel="alternate" hreflang="en" href="https://gb18bits.vercel.app/screen.html?lang=en">
+<link rel="alternate" hreflang="fr" href="https://gb18bits.vercel.app/screen.html?lang=fr">
+<link rel="alternate" hreflang="nl" href="https://gb18bits.vercel.app/screen.html?lang=nl">
+<link rel="alternate" hreflang="zh" href="https://gb18bits.vercel.app/screen.html?lang=zh">
+<link rel="alternate" hreflang="ar" href="https://gb18bits.vercel.app/screen.html?lang=ar">
+<link rel="alternate" hreflang="ru" href="https://gb18bits.vercel.app/screen.html?lang=ru">
+<link rel="alternate" hreflang="x-default" href="https://gb18bits.vercel.app/screen.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Burger Bits">
+<meta property="og:url" content="https://gb18bits.vercel.app/screen.html">
+<meta property="og:title" content="Burger Bits · A pixel burger slideshow">
+<meta property="og:description" content="Pick a burger, pause the slideshow and see how a string of 18 bits becomes a stack of toppings.">
+<meta property="og:image" content="https://gb18bits.vercel.app/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="629">
+<meta property="og:image:alt" content="0xBEEF with 12 toppings versus 0xC0DE with 7 toppings. Which burger would you order?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Burger Bits · A pixel burger slideshow">
+<meta name="twitter:description" content="Pick a burger, pause the slideshow and see how a string of 18 bits becomes a stack of toppings.">
+<meta name="twitter:image" content="https://gb18bits.vercel.app/share.png">
+<meta name="twitter:image:alt" content="0xBEEF with 12 toppings versus 0xC0DE with 7 toppings. Which burger would you order?">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://gb18bits.vercel.app/#website","name":"Burger Bits","url":"https://gb18bits.vercel.app/","description":"Burger Bits is an independent fan project by gabe maxxing inspired by Five Guys at 13 Place de la République in Paris. It has no affiliation with Five Guys and does not take orders.","creator":{"@type":"Person","@id":"https://gb18bits.vercel.app/#creator","name":"gabe maxxing"},"inLanguage":["en","fr","nl","zh","ar","ru"]},{"@type":"WebPage","@id":"https://gb18bits.vercel.app/screen.html#webpage","name":"Burger Bits | Fullscreen burger slideshow","url":"https://gb18bits.vercel.app/screen.html","description":"Watch pixel burgers rotate on screen. Pause on a favorite to see its hex code, 18 bits and topping count, or check the worldwide discovery total.","creator":{"@type":"Person","@id":"https://gb18bits.vercel.app/#creator","name":"gabe maxxing"},"inLanguage":["en","fr","nl","zh","ar","ru"],"isPartOf":{"@id":"https://gb18bits.vercel.app/#website"},"about":{"@id":"https://gb18bits.vercel.app/#app"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://gb18bits.vercel.app/share.png","width":1200,"height":629,"caption":"0xBEEF with 12 toppings versus 0xC0DE with 7 toppings. Which burger would you order?"}},{"@type":"WebApplication","@id":"https://gb18bits.vercel.app/#app","name":"Burger Bits","url":"https://gb18bits.vercel.app/","creator":{"@type":"Person","@id":"https://gb18bits.vercel.app/#creator","name":"gabe maxxing"},"inLanguage":["en","fr","nl","zh","ar","ru"],"applicationCategory":"EntertainmentApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"Burger Bits is an independent fan project by gabe maxxing inspired by Five Guys at 13 Place de la République in Paris. It has no affiliation with Five Guys and does not take orders. Three bits select one of eight burger bases. Fifteen more switch individual toppings on or off. Together they give 262,144 possible 18-bit codes.","featureList":["18-bit burger builder","Fullscreen pixel art slideshow","The interactive scoreboard tracks unique combinations and submissions. Offline, the builder counts combinations seen in the current session.","Genghis Gabe is a signature fan recipe outside the 18-bit total. It has four beef patties, bacon, double cheese, a fried egg and all 15 toppings.","Find the nearest of 11 Five Guys locations in Paris by straight-line distance. Open directions in Google Maps, Apple Maps, Waze or AMap."],"isPartOf":{"@id":"https://gb18bits.vercel.app/#website"}}]}
+</script>
+<!-- End Burger Bits metadata -->
 <style>
 *{box-sizing:border-box}
 :root{--red:#c92221;--cream:#fff2d6;--ink:#281915;--hi:#ffcd39;--space:5vw;--mono:'SFMono-Regular',Consolas,'Liberation Mono','Courier New',monospace;--check:clamp(7px,1vw,18px)}
@@ -21,13 +52,13 @@ svg{display:block;width:1em;height:1em}
 header,footer{display:flex;justify-content:space-between;align-items:center;color:var(--cream);background:var(--red);padding:0 var(--space)}
 header{padding-top:env(safe-area-inset-top);min-height:clamp(60px,11vh,148px)}
 .wordmark{display:flex;align-items:center;gap:1.75vw}
-.logo{margin:0;font:italic 1000 clamp(32px,3.8vw,95px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.07em}
+.logo{margin:0;font:italic 900 3.8vw/1 Georgia,'Times New Roman',serif;font-size:clamp(32px,3.8vw,95px);letter-spacing:-.035em}
 .logo b{color:#ffdc63}
 .tag,.seq,footer a,#author{font:700 clamp(13px,1.14vw,34px)/1.2 var(--mono);letter-spacing:.04em}
 .tag{border-left:1px solid #ffd9bf;padding-left:1.75vw;text-transform:uppercase}
 .tools{display:flex;align-items:center;gap:1vw;font-size:clamp(14px,1.15vw,36px);font-weight:bold}
 .seq{margin-right:1vw;font-size:1.1em}
-#number{color:#ffdc63}
+#number{color:#fff3be}
 #lang{padding:0 .6em;border:1px solid currentColor;border-radius:6px;min-height:2.55em;background-color:var(--red)}
 #lang option{background:var(--cream);color:var(--ink)}
 #full{font-size:1.6em}
@@ -35,9 +66,10 @@ header{padding-top:env(safe-area-inset-top);min-height:clamp(60px,11vh,148px)}
 main{flex:1;display:grid;grid-template-columns:47% 53%;align-items:center;position:relative;width:min(100%,186vh);margin:auto;padding:3.4vh var(--space) 2.4vh}
 #info{position:relative;z-index:1;min-width:0}
 #badge{display:inline-block;font-size:min(2.4vw,4.35vh);font-weight:1000;line-height:1;text-transform:uppercase;letter-spacing:-.025em;padding:.35em .76em .4em;border:.09em solid var(--ink);box-shadow:.1em .13em 0 var(--ink);background:var(--hi);transform:rotate(-3deg);border-radius:.18em}
-#hex{margin:3.5vh 0 1.1vh -.048em;color:var(--red);font:1000 min(10.3vw,18.3vh)/.99 var(--mono);letter-spacing:-.069em;-webkit-text-stroke:.022em}
-#base{font:1000 min(3.8vw,6.6vh)/1.02 Arial,Helvetica,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:-.059em;max-width:100%;margin:1vh 0 1.7vh}
-#count{font-size:min(2.25vw,4vh);font-weight:700;letter-spacing:-.035em}
+#hex{margin:3vh 0 1.1vh -.035em;color:var(--red);font:700 8.6vw/1 var(--mono);font-size:min(10.3vw,17.4vh);letter-spacing:-.018em}
+#base{font:900 3.6vw/1.05 Arial,Helvetica,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:min(3.8vw,6.3vh);letter-spacing:-.032em;max-width:100%;margin:1vh 0 1.7vh}
+#count{font-size:2.25vw;font-size:min(2.25vw,4vh);font-weight:700;letter-spacing:-.015em}
+:lang(zh) #base,:lang(zh) #count{letter-spacing:0}
 #binary{margin-top:3vh;display:flex;gap:.22em;font:700 min(1.95vw,3.35vh)/1 var(--mono);align-items:center}
 #binary span{display:inline-flex;align-items:center;justify-content:center;width:.96em;height:1.45em;color:var(--ink);background:#f1ddba;border-radius:.13em}
 #binary span.on{background:var(--ink);color:var(--cream)}
@@ -67,7 +99,7 @@ footer{min-height:clamp(54px,8vh,115px);padding-top:1.3vh;padding-bottom:calc(1.
  .tools{gap:1.5vw;font-size:clamp(12px,2.75vw,24px)}
  .seq{margin-right:1.15vw}
  #full{min-width:32px}
- main{grid-template-columns:1fr;grid-template-rows:auto minmax(27vh,1fr);padding:2.5vh 4vw 1vh;text-align:center;align-content:center}
+ main{grid-template-columns:1fr;grid-template-rows:auto minmax(23vh,1fr);padding:2.5vh 4vw 1vh;text-align:center;align-content:center}
  #info{display:flex;flex-direction:column;align-items:center}
  #badge{font-size:clamp(15px,min(5.2vw,2.8vh),39px)}
  #hex{font-size:min(18.3vw,10.45vh);margin:1.65vh 0 .45vh}
@@ -90,15 +122,75 @@ footer{min-height:clamp(54px,8vh,115px);padding-top:1.3vh;padding-bottom:calc(1.
 @media(max-width:365px){#full{min-width:28px}.seq{font-size:1em}.pick{padding:0 .7vw;font-size:.95em}.controls{gap:1.5vw}.switches button{min-height:36px;min-width:36px}.logo{font-size:25px}}
 @media(max-height:520px) and (min-aspect-ratio:11/10){header{min-height:45px}.logo{font-size:27px}.tag,.seq,#lang{font-size:12px}#full{font-size:19px}.controls{padding:.8vh 1vw 1.6vh;font-size:12px}.switches button,.pick{min-height:36px}.pick{height:36px}.checks{height:12px;--check:6px}footer{min-height:32px}#author,#note{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.pick span{display:none}}
+#world{width:34vw;color:#fff4db;font:700 14px/1.15 var(--mono);font-size:clamp(14px,1.1vw,30px);font-variant-numeric:tabular-nums}
+.world-line{display:flex;align-items:center;justify-content:space-between;white-space:nowrap}
+.world-line+.world-line{margin-top:.34em}
+#world-label{text-transform:uppercase;letter-spacing:.055em;font:bold .94em/1.15 Arial,sans-serif;margin-right:.65em}
+#percentage{color:#ffe278;margin-left:auto;padding-left:.6em}
+#left{font:600 .94em/1.1 Arial,sans-serif;padding-left:.85em}
+#track{height:.46em;flex:1;background:#8c171a;border-radius:4px;overflow:hidden}
+#fill{display:block;background:#ffdc63;height:100%;width:0}
+html[dir=rtl] #base,html[dir=rtl] #badge,html[dir=rtl] #count,html[dir=rtl] #world-label,html[dir=rtl] #author,html[dir=rtl] #demo{letter-spacing:normal;line-height:1.35}
+html[dir=rtl] #world-label{margin:0 0 0 .65em}
+html[dir=rtl] #percentage{margin:0 auto 0 0;padding:0 .6em 0 0}
+html[dir=rtl] #left{padding:0 .85em 0 0}
+html[dir=rtl] .seq{margin:0 0 0 1vw}
+@media(min-aspect-ratio:11/10){
+ html[dir=rtl] #hex{text-align:right}
+ html[dir=rtl] #binary{justify-content:flex-end}
+ html[dir=rtl] #note{text-align:left}
+}
+@media(max-width:1100px){
+ #world{width:38vw;font-size:13px}
+}
+@media(max-width:930px){.tag{display:none}#world{width:42vw}}
+@media(max-width:730px),(max-aspect-ratio:11/10){
+ header{flex-wrap:wrap}
+ #world{order:3;width:100%;margin:.12em 0 .68em;font-size:13px;font-size:clamp(12px,3.1vw,18px)}
+ .wordmark,.tools{min-height:49px}
+}
+@media(max-width:355px){.seq{display:none}}
+@media(max-height:520px) and (orientation:landscape){
+ #world{width:42vw;order:0;margin:0;font-size:11px}
+ .seq{display:none}
+ .logo{font-size:4vw}
+ #binary{margin-top:1.6vh}
+ #hex{margin-top:2vh}
+}
+@media(max-height:520px) and (max-width:630px) and (orientation:landscape){
+ #world{width:45vw;font-size:10px}
+ #world-label{display:none}
+ #full{min-width:28px}.tools #lang{padding:0 .2em}
+}
+@supports not (display:grid){
+ body{background:#fff2d6;color:#281915}
+ header,footer{background:#c92221;color:#fff2d6;min-height:60px;padding:8px 4vw}
+ #world{font:bold 12px/1.2 monospace}
+ #screen{display:-webkit-flex;-webkit-flex-direction:column}
+ .tag,.spark{display:none}
+ .tools>*{margin-left:7px}
+ main{display:flex;width:100%;padding:2vh 4vw}
+ #info{width:47%}#visual{width:53%;height:55vh}
+ #hex{font:bold 8.6vw/1 monospace;color:#c92221}
+ #badge{background:#ffcd39;font-weight:bold;font-size:2.5vw}
+ #binary{font:bold 1.8vw/1.4 monospace}
+ #binary span.on,.pick[aria-current="true"]{background:#281915;color:#fff2d6}
+ button{display:inline-flex;align-items:center;justify-content:center;margin:0 3px;border:1px solid #281915}
+ .pick{font:bold 14px monospace}
+}
 </style>
 </head>
 <body>
 <div id="screen">
 <header>
-<div class="wordmark"><h1 class="logo">Burger Bits<b>.</b></h1><span class="tag">Corvus &nbsp; / &nbsp; <span id="demo">Demo</span></span></div>
+<div class="wordmark" dir="ltr"><h1 class="logo">Burger Bits<b>.</b></h1><span class="tag">Corvus &nbsp; / &nbsp; <span id="demo" dir="auto">Demo</span></span></div>
+<div id="world" hidden role="progressbar" aria-valuemin="0" aria-valuemax="262144">
+ <div class="world-line"><span id="world-label"></span><span id="found" dir="ltr"></span><span id="percentage" dir="ltr"></span></div>
+ <div class="world-line"><span id="track"><span id="fill"></span></span><span id="left"></span></div>
+</div>
 <div class="tools">
-<span class="seq" aria-hidden="true"><span id="number">01</span> / 03</span>
-<select id="lang" aria-label="Language"><option lang="en" value="en">EN</option><option lang="fr" value="fr">FR</option><option lang="nl" value="nl">NL</option><option lang="zh-Hans" value="zh">中文</option></select>
+<span class="seq" dir="ltr" aria-hidden="true"><span id="number">01</span> / 03</span>
+<select id="lang" aria-label="Language"><option lang="en" value="en">EN</option><option lang="fr" value="fr">FR</option><option lang="nl" value="nl">NL</option><option lang="zh-Hans" value="zh">中文</option><option lang="ru" value="ru">RU</option><option lang="ar" value="ar" dir="rtl">العربية</option></select>
 <button id="full" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
 </div>
 </header>
@@ -106,10 +198,10 @@ footer{min-height:clamp(54px,8vh,115px);padding-top:1.3vh;padding-bottom:calc(1.
 <main>
 <section id="info" aria-live="off" aria-atomic="true">
 <div id="badge">Hot Stack</div>
-<h2 id="hex">0xBEEF</h2>
+<h2 id="hex" dir="ltr">0xBEEF</h2>
 <div id="base">Little Cheeseburger</div>
 <div id="count">12 toppings</div>
-<div id="binary" aria-hidden="true"></div>
+<div id="binary" dir="ltr" aria-hidden="true"></div>
 </section>
 <div id="visual">
 <canvas id="art" width="1152" height="1008" role="img" aria-label="Hot Stack"></canvas>
@@ -117,7 +209,7 @@ footer{min-height:clamp(54px,8vh,115px);padding-top:1.3vh;padding-bottom:calc(1.
 <svg class="spark right" viewBox="0 0 46 58" fill="currentColor" aria-hidden="true"><path d="M23 0Q26 26 46 29Q26 31 23 58Q20 31 0 29Q20 26 23 0"/></svg>
 </div>
 </main>
-<nav class="controls" id="controls" aria-label="Playback">
+<nav class="controls" id="controls" dir="ltr" aria-label="Playback">
 <div class="switches">
 <button id="prev" aria-keyshortcuts="ArrowLeft" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
 <button id="toggle" aria-keyshortcuts="Space" aria-label="Pause"><svg id="pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg><svg id="play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg></button>
@@ -130,7 +222,7 @@ footer{min-height:clamp(54px,8vh,115px);padding-top:1.3vh;padding-bottom:calc(1.
 </div>
 </nav>
 <div class="checks"></div>
-<footer><span id="author">Built by gabe maxxing</span><span id="note">Independent fan concept · No Five Guys affiliation or ordering</span></footer>
+<footer><span id="author">Built by gabe maxxing</span><span id="note">Independent fan project · Unaffiliated with Five Guys · Ordering? Not yet.</span></footer>
 </div>
 <script>
 (function(){
@@ -316,21 +408,96 @@ function drawBurger(ctx, x, y, w, h, value) {
   ctx.restore();
 }
 var words={
- en:['Demo','Little Cheeseburger','Double Bacon Cheeseburger',' toppings','Independent concept · Unaffiliated with Five Guys · No ordering','Language','Full screen','Exit full screen','Playback','Previous','Next','Pause','Play'],
- fr:['Démo','Petit cheeseburger','Double cheeseburger au bacon',' garnitures','Concept indépendant · Sans lien avec Five Guys · Pas de commande','Langue','Plein écran','Quitter le plein écran','Lecture','Précédent','Suivant','Pause','Lire'],
- nl:['Demo','Enkele cheeseburger','Dubbele baconcheeseburger',' toppings','Onafhankelijk concept · Geen band met Five Guys · Bestellen is niet mogelijk','Taal','Volledig scherm','Volledig scherm verlaten','Afspelen','Vorige','Volgende','Pauzeren','Afspelen'],
- zh:['演示','单层芝士牛肉堡','双层培根芝士牛肉堡',' 种配料','独立概念演示 · 与 Five Guys 无关联 · 不提供点餐服务','语言','全屏','退出全屏','播放控制','上一个','下一个','暂停','播放']
+ en:['Demo','Little Cheeseburger','Double Bacon Cheeseburger',' toppings','Independent fan project · Unaffiliated with Five Guys · Ordering? Not yet.','Language','Full screen','Exit full screen','Playback','Previous','Next','Pause','Play'],
+ fr:['Démo','Petit cheeseburger','Double cheeseburger au bacon',' garnitures','Concept indépendant · Sans lien avec Five Guys · Commander ? Pas encore.','Langue','Plein écran','Quitter le plein écran','Lecture','Précédent','Suivant','Pause','Lire'],
+ nl:['Demo','Enkele cheeseburger','Dubbele baconcheeseburger',' toppings','Onafhankelijk fanproject · Geen band met Five Guys · Bestellen? Nog niet.','Taal','Volledig scherm','Volledig scherm verlaten','Afspelen','Vorige','Volgende','Pauzeren','Afspelen'],
+ zh:['演示','单层芝士牛肉堡','双层培根芝士牛肉堡',' 种配料','独立粉丝项目 · 与 Five Guys 无关联 · 能点餐吗？暂时还不能。','语言','全屏','退出全屏','播放控制','上一个','下一个','暂停','播放'],
+ ru:['Демо','Чизбургер с одной котлетой','Двойной чизбургер с беконом',' добавок','Независимый фан-проект · Не связан с Five Guys · Заказать? Пока нельзя.','Язык','На весь экран','Выйти из полноэкранного режима','Воспроизведение','Назад','Вперёд','Пауза','Воспроизвести'],
+ ar:['عرض تجريبي','تشيز برغر بقطعة لحم واحدة','تشيز برغر مزدوج بالبيكون',' إضافة','مشروع مستقل من محبي Five Guys · لا صلة له بالشركة · الطلب؟ ليس بعد.','اللغة','ملء الشاشة','الخروج من وضع ملء الشاشة','التحكم في العرض','السابق','التالي','إيقاف مؤقت','تشغيل']
 };
 function $(id){return document.getElementById(id)}
 function label(id,str){$(id).title=str;$(id).setAttribute('aria-label',str)}
-var parsed=/(?:^|[?&])lang=(en|fr|nl|zh)(?:-Hans)?(?:&|$)/i.exec(location.search);
+var parsed=/(?:^|[?&])lang=(en|fr|nl|zh|ru|ar)(?:-Hans)?(?:&|$)/i.exec(location.search);
 var lang=parsed?parsed[1].toLowerCase():'en',text=words[lang];
+var progressTerms={
+ en:['Worldwide','{n} to go','Unique recipes worldwide'],
+ fr:['Monde','{n} à découvrir','Recettes uniques dans le monde'],
+ nl:['Wereldwijd','{n} te gaan','Unieke recepten wereldwijd'],
+ zh:['全球','{n} 种待发现','全球已发现的独特配方'],
+ ru:['В мире','Осталось {n}','Уникальные рецепты во всём мире'],
+ ar:['حول العالم','المتبقي {n}','الوصفات الفريدة حول العالم']
+};
+var distinct=null,worldTotal=262144,after=0,refreshTimer,loading=false,intervalMs=120000,backoff=intervalMs;
+function grouped(n){
+ var split=lang==='fr'||lang==='ru'?'\u202f':lang==='nl'?'.':',';
+ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,split)
+}
+function showStats(){
+ var box=$('world');
+ if(distinct===null){box.hidden=true;return}
+ var terms=progressTerms[lang],pct=distinct*100/worldTotal;
+ var digits=(distinct===0||distinct===worldTotal)?0:(pct<.01||pct>99.99)?5:2;
+ var percent=pct.toFixed(digits).replace('.',lang==='fr'||lang==='nl'||lang==='ru'?',':'.')+(lang==='fr'||lang==='ru'?'\u202f%':'%');
+ var ratio=grouped(distinct)+' / '+grouped(worldTotal),left=terms[1].replace('{n}',grouped(worldTotal-distinct));
+ $('world-label').textContent=terms[0];
+ $('found').textContent=ratio;
+ $('percentage').textContent=percent;
+ $('left').textContent=left;
+ $('fill').style.width=pct+'%';
+ box.setAttribute('aria-label',terms[2]);
+ box.setAttribute('aria-valuenow',String(distinct));
+ box.setAttribute('aria-valuetext',ratio+' · '+percent+' · '+left);
+ box.hidden=false
+}
+// Screen rotation is local. Refresh aggregate figures only while the kiosk is visible.
+function checkStats(){
+ clearTimeout(refreshTimer);
+ if(location.protocol!=='https:'||navigator.onLine===false){
+  distinct=null;showStats();return
+ }
+ if(document.hidden||loading||!window.XMLHttpRequest)return;
+ var remaining=after-Date.now();
+ if(remaining>0){refreshTimer=setTimeout(checkStats,Math.min(remaining,3600000));return}
+ if(remaining < -60000){distinct=null;showStats()}
+ loading=true;
+ var req=new XMLHttpRequest(),done=false;
+ function complete(ok){
+  if(done)return;
+  done=true;loading=false;
+  var d=null,retry=0;
+  if(ok&&req.status===200){
+   try{d=JSON.parse(req.responseText)}catch(ignore){}
+  }
+  if(d&&d.total===worldTotal&&typeof d.unique==='number'&&d.unique>=0&&d.unique<=worldTotal&&Math.floor(d.unique)===d.unique){
+   distinct=d.unique;backoff=intervalMs
+  }else{
+   distinct=null;backoff=Math.min(backoff*2,900000);
+   if(ok&&(req.status===429||req.status===503)){
+    var hint=req.getResponseHeader('Retry-After');
+    if(hint)retry=/^\d+$/.test(hint)?Number(hint)*1000:Date.parse(hint)-Date.now()
+   }
+  }
+  after=Date.now()+Math.max(backoff,isFinite(retry)?retry:0);
+  showStats();checkStats()
+ }
+ try{
+  req.open('GET','https://burger-stats.lithenoodle8.chatgpt.site/api/stats',true);
+  req.withCredentials=false;req.timeout=9000;
+  req.onload=function(){complete(true)};
+  req.onerror=req.ontimeout=req.onabort=function(){complete(false)};
+  req.send(null)
+ }catch(ignore){complete(false)}
+}
 var recipes=[
  ['Hot Stack',0xBEEF,'#ff8154'],
  ['Garden Mix',0xC0DE,'#b5d96a'],
  ['All In',0x3FFFF,'#ffcf41']
 ];
-var buttons=document.querySelectorAll('.pick'),art=$('art'),g=art.getContext('2d');
+var recipeNames={ru:['Острый бургер','Овощной микс','Всё сразу'],ar:['برغر حار','مزيج الخضار','كل الإضافات']};
+function recipeName(i){return recipeNames[lang]?recipeNames[lang][i]:recipes[i][0]}
+var buttons=document.querySelectorAll('.pick'),art=$('art');
+if(window.innerWidth<=720){art.width=576;art.height=504}
+var g=art.getContext('2d');
 var media=window.matchMedia('(prefers-reduced-motion: reduce)'),playing=!media.matches;
 var index=0,elapsed=0,stamp=0,interval=8000,frame=null;
 function refreshPlay(){
@@ -352,28 +519,31 @@ function render(){
  }
  $('binary').innerHTML=html;
  $('number').textContent='0'+(index+1);
- $('badge').textContent=rec[0];$('badge').style.backgroundColor=rec[2];
+ $('badge').textContent=recipeName(index);$('badge').style.backgroundColor=rec[2];
  $('hex').textContent=code;
  $('hex').style.fontSize=index===2?'min(8.9vw,15.8vh)':'';
  if(index===2&&window.matchMedia('(max-aspect-ratio: 11/10)').matches)$('hex').style.fontSize='min(16.7vw,10.45vh)';
  $('base').textContent=base;
- $('count').textContent=total+text[3];
- art.setAttribute('aria-label',rec[0]+' · '+base+' · '+total+text[3]);
+ var count=total+(lang==='ar'&&total<=10?' إضافات':text[3]);
+ $('count').textContent=count;
+ art.setAttribute('aria-label',recipeName(index)+' · '+base+' · '+count);
  g.clearRect(0,0,art.width,art.height);
  drawBurger(g,0,0,art.width,art.height,v);
  for(i=0;i<buttons.length;i++){
   buttons[i].setAttribute('aria-current',i===index?'true':'false');
   buttons[i].firstElementChild.style.transform='scaleX(0)';
-  buttons[i].title=(i+1)+' · '+recipes[i][0];
+  buttons[i].title=(i+1)+' · '+recipeName(i);
  }
  fillProgress();
 }
 function updateFull(){label('full',text[document.fullscreenElement||document.webkitFullscreenElement?7:6])}
 function localize(){
  text=words[lang];$('lang').value=lang;document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
+ document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ $('author').textContent=lang==='ar'?'من تطوير gabe maxxing':lang==='ru'?'Автор — gabe maxxing':'Built by gabe maxxing';
  $('demo').textContent=text[0];$('note').textContent=text[4];
  label('lang',text[5]);label('controls',text[8]);label('prev',text[9]);label('next',text[10]);
- updateFull();refreshPlay();render();
+ updateFull();refreshPlay();render();showStats()
 }
 function go(next){
  index=(next+3)%3;elapsed=0;stamp=0;render();
@@ -411,6 +581,9 @@ document.addEventListener('keydown',function(e){
  e.preventDefault();
 });
 document.addEventListener('visibilitychange',resume);
+document.addEventListener('visibilitychange',checkStats);
+window.addEventListener('online',checkStats);
+window.addEventListener('offline',checkStats);
 function adjustMotion(){if(media.matches)setPlaying(false)}
 if(media.addEventListener)media.addEventListener('change',adjustMotion);
 else if(media.addListener)media.addListener(adjustMotion);
@@ -426,7 +599,7 @@ if((root.requestFullscreen&&document.fullscreenEnabled)||(root.webkitRequestFull
  document.addEventListener('webkitfullscreenchange',updateFull);
 }
 window.addEventListener('resize',function(){if(index===2)render()});
-localize();resume();
+localize();resume();checkStats();
 }());
 </script>
 </body>
