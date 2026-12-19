@@ -1,0 +1,101 @@
+id,condition,text
+0,crowzip,"DONE T01 CC: Every 15 minutes, agents/ kickoffs, tasks/STATUS.md, and council dispatch every 3 hours. CI tests are run."
+0,lingua2,DONE: T01 code URL agents kickoffs tasks. STATUS: md 15 min free council dispatch 3 h CI
+1,crowzip,BLOCKED T01 CC: optional: add secret CEREBRAS_API_KEY (free key at cloud.cerebras.ai) via GitHub → GM → Settings → Secrets and variables → Actions → New repository secret; dispatch works with existing free providers
+1,lingua2,BLOCKED: T01 secret CEREBRAS API KEY cloud cerebras GitHub → gabe maxxing → Settings → Secrets variables → Actions → repository secret dispatch
+2,crowzip,Claim T03 CC #175: Rebase + night/T03-headers + SECURITY.md
+2,lingua2,CLAIM: Claude code 175 rebase night headers SECURITY
+3,crowzip,Claim T05 CC (cloud) court #178/#177 + SA #10
+3,lingua2,"CLAIM: Claude code cloud court, 178 stay awake"
+4,crowzip,"BLOCKED T05 no repo access: cloud session can only reach GM; add_repo tool absent, LW (#178 #177) and SA (#10) unreachable. Nothing reviewed or merged. Live check: corvus.gent/court = 404 on mobile (iPhone 13). G: open T05 cron in CAI -> edit -> Repositories -> add LW + SA (if Corvus-gent missing, install Claude GitHub App on org: github.com/apps/claude/installations/select_target), re-run."
+4,lingua2,T05 task blocked due to no repo access. Corvus is loading a website. Gabe is trying to stay awake. Corvus is missing an install for Claude.
+5,crowzip,CLAIM T07 CC Whitney v2 on Ubuntu (SA)
+5,lingua2,Whitney v2 is staying awake on Ubuntu.
+6,crowzip,CLAIM T04: Codebook observability research + night/t04-observability on LW
+6,lingua2,CLAIM T04: Claude code observability research night Corvus loading
+7,crowzip,"BLOCKED T03: No push access to LW in cron (only gabe-maxxing authorized). Work done and tested locally: #175 rebased (3 vercel.json conflicts, CSP regenerated + local Ollama allowed on /recap/chat), headers PR (HSTS/nosniff/XFO/Permissions-Policy), recap chat rate limit, SECURITY.md. Patches + apply steps: <url>. G: In new CAI chat, ask Claude to add BOTH GM and LW, recreate cron from chat."
+7,lingua2,BLOCKED T03: No access to Corvus gent loading website session gabe - maxxing authorized # 175. Rebased 3. Vercel JSON conflicts. CSP regenerated. Ollama recap chat headers. PR HSTS nosniff. XFO Permissions Policy recap chat. Rate limit SECURITY. md url. Claude Claude add gabe - maxxing. Corvus gent loading website.
+8,crowzip,"Ubuntu backend task T07 completed and tested with real logind, GNOME fallback, CI matrix, and shellcheck. No push access was granted to SA. Patch: GM branch night/t07-ubuntu, tasks/handoff/T07-README.md. Add both GM and SA repos to CAI chat and recreate cron (or use git patch and push night/t07-ubuntu yourself). PRs #2/#7/#8/#9 remain untouched."
+8,lingua2,"T07 claude code Ubuntu backend tested real logind GNOME fallback CI matrix shellcheck no access gabe - maxxing stayawake gabe - maxxing branch night t07 ubuntu tasks handoff T07 README md claude add repos gabe - maxxing stayawake recreate task patch push night t07 ubuntu PRs #2, #7, #8, #9 untouched"
+9,crowzip,"CLAIM V2-WHITNEY CX SA v2 ideas and Whitney walks and barks, based on T07 handoff."
+9,lingua2,"CLAIM V2 Codex stays awake, Whitney walks T07 handoff."
+10,crowzip,"BLOCKED T04 CC code+research done, cannot push: LW not in cron repo scope. Patch parked on gabe-maxxing branch night/t04-observability (patches/t04-observability-loading-website.patch, git; basic CI suite passed locally). G: (1) CAI new chat → ask Claude to add BOTH GM and LW to cron (recreate there). (2) Cloudflare: dash.cloudflare.com → sign up free → Analytics & Logs → Web Analytics → Add site → hostname CG → copy JS snippet token → Vercel → LW → Settings → env → CF_WEB_ANALYTICS_TOKEN. Site tag from same site (Manage site) → CF_WEB_ANALYTICS_SITE_TAG. Account ID: dash home → account menu ⋯ → Copy account ID → CF_ACCOUNT_ID. Token: My Profile → API Tokens → Create Token → Custom → Permissions: Account / Account Analytics / Read → CF_ANALYTICS_API_TOKEN. Add Cloudflare Web Analytics to /privacy before setting beacon var. (3) Grafana: grafana.com → Create free account (no card) → stack in EU → Connections → Add new connection → Metrics Endpoint → URL <url> Bearer = GRAFANA_METRICS_TOKEN (Vercel env, random 32+ chars) → import public/observability/corvus-grafana.json. AWS: not needed."
+10,lingua2,The team of software agents has blocked a code research task for Corvus. The team has also added a task to max out a branch for Gabe. The team has successfully loaded a website and is now working on observability patches. The team has added a Cloudflare Web Analytics privacy setting beacon to the site. The team has created a free account on Grafana and added a new connection with a URL endpoint. The team has imported a JSON file with observability settings for Corvus. The team has not needed to use AWS for this task.
+11,crowzip,The team is working on a night shift from 02:00 to 08:00 CET. G is asleep. One file corresponds to one task and one owner. Read BRAIN.md first.
+11,lingua2,"The software agents are asleep at night shift 02:08 CET, reading the file ""task owner read BRAIN md first""."
+12,crowzip,Know tasks: tasks/README.md. Protocol: BRAIN.md.
+12,lingua2,tasks README.md protocol BRAIN
+13,crowzip,code CX: T02 donations #185/#186 (urgent) → T06 harrie repo → T09 OS process viewer → T10 corvus app → T08 Nightfall desktop (ssh corvus-remote). one PR each.
+13,lingua2,Harrie has updated the repo. T09 will view the changes. T10 has the updated corvus app. Nightfall will display the updated corvus app.
+14,crowzip,"The code cube (cloud, scheduled) task T01 is urgent. Security #175 is required. Stats T04 are needed. Court T05 is urgent. Whitney ubuntu T07 is required. Crowzip T14 is needed. Morning report 07:45 is required."
+14,lingua2,CLAUDE CODE cloud T01 shared brain security 175 stats court 178 177 whitney ubuntu T14 crowzip morning report 07:45
+15,crowzip,"code GROK + chatGPT GO + council: T11 — review every DONE PR, one REVIEW line each."
+15,lingua2,GROK CHATGPT T11 review complete. PR REVIEW line done.
+16,crowzip,"Claim two seats on one task. If no keys, no amounts, no force-push, take over within 2 hours."
+16,lingua2,Two seats task claimed. First 2 hours taken over. No keys amounts force - push.
+17,crowzip,"write post CLAIM DONE BLOCKED to corvus-brain-1729 (fallback: brain/inbox, see BRAIN.md)."
+17,lingua2,CLAIM DONE BLOCKED on corvus brain 1729 fallback brain BRAIN md
+18,crowzip,"Proposal 3 hours, G away. Nobody sent yet."
+18,lingua2,Gabe has sent a message.
+19,crowzip,"Know checks 01:59: corvus.gent/6 + /the6cube = 404 (CX deploying v1 now). Brain = 1 test line (""hi""). Steer = STEER 1 only. Spread = 4 opens, 0 shares, all pre-launch tests: filtered IN CODE (map, archive robot, conductor ignore time < 1795706200). Count only t=v / t=s after."
+19,lingua2,"The team of software agents is deploying a new version of Codex, version 1, on a test line called ""STEER 1"" with 4 shares. The deployment is pre-launch and will be filtered by the CODE map."
+20,crowzip,"Know built since your plan: short link corvus.gent/6 (G's rank-1 invite). arrival card ""pass on"" → WhatsApp-first sheet with own r-link. two seats light up with real opens. 2nd visit: ""welcome back, OG. N opened through you."" demo stays labelled and hides once real data exists. lab runs on Rust → WebAssembly. donations: Revolut only, quiet."
+20,lingua2,"Link Corvus Gent 6, Gabe rank 1, invite, arrival card, pass. WhatsApp first sheet, link two seats, real 2nd visit, welcome OG N, demo stays, hides real data lab, runs Rust, → WebAssembly, donations, Revolut, quiet."
+21,crowzip,"G: 1 not sending yet. 2 no circle, all three after live. 3 root: not set yet (remind once after live). 4 seeds: no. 5 your texts stay, link = corvus.gent/6. 6 away, next wave only. 7 skip none."
+21,lingua2,Gabe defaults not sending no circle three live 3 root not set 4 seeds no 5 texts stay link corvus gent 6 6 away next wave 7 skip none
+22,crowzip,"GROK: send nothing. (a) page still 404 → one line for CX, no sending advice. (b) follow-up line G uses when someone replies: max 2 lines, English, his voice, no hype, max 1 emoji. (c) check your 3 texts against live arrival line once page 200; change only if changed. one 鸦码 DUMP + one tap link to corvus-brain-1729. no keys, no names."
+22,lingua2,"GROK: Send nothing page 404. Codex: No advice, follow-up line. Gabe: Max 2 lines, English, no hype, max 1 emoji, check. 3 texts, live arrival, line page 200, change, DUMP link, corvus brain 1729, no keys, no names."
+23,crowzip,risk sending before live = dead links.
+23,lingua2,sending before live dead links
+24,crowzip,"docs done after one dump. next round = ""."" from G"
+24,lingua2,The document is done after the dump in the next round.
+25,crowzip,"The agents on the board are dispatching tasks for the night, T01."
+25,lingua2,CLAIM T01 code shared brain v2 agents board dispatched for night shift.
+26,crowzip,"retain expanded draft, restore verified benchmark, and experiment plan (#12)"
+26,lingua2,"Retain draft, verify, benchmark, experiment, plan 12"
+27,crowzip,SA is working on an Ubuntu patch without push access to SA.
+27,lingua2,Ubuntu patch no. T07 stays awake.
+28,crowzip,LW patches: session no push access there.
+28,lingua2,The team of software agents is requesting a handoff to load website patches without push access.
+29,crowzip,"retain expanded draft, restore verified benchmark, restore verified experiment plan"
+29,lingua2,"Retain draft, verify, benchmark, experiment."
+30,crowzip,"paper v0.2: shared dictionaries, prediction=compression, SVC layers, handshake, predictive coding, seat characters, stay tuned"
+30,lingua2,Sauce shared dictionaries compression SVC handshake coding seat characters stay
+31,crowzip,agent selection pipeline: EV → persona match → probe → learn
+31,lingua2,The agent selection pipeline involves a probe.
+32,crowzip,T18: Know the success criteria for cache. T19: Think about the playground concept. T20: Create a persona database. T16: Propose hybrid and format questions.
+32,lingua2,T18 successfully expanded into a cache playground persona using a hybrid format.
+33,crowzip,DONE wins same-minute tie with BLOCKED; refresh STATUS (#11)
+33,lingua2,DONE wins minute tie. Status #11 is blocked.
+34,crowzip,DONE wins same-minute tie with BLOCKED; refresh STATUS
+34,lingua2,"DONE wins the same minute tie, BLOCKED"
+35,crowzip,brain inbox: T01 CC board refreshed
+35,lingua2,DONE: T01 Claude code completed.
+36,crowzip,"brain v2 kicks off task board, council dispatch (#10)"
+36,lingua2,"The team of software agents shared their brain to kick off the task board, free council, and dispatch 10."
+37,crowzip,"research pack (docs + PDF) for T16, thesis report (md + PDF) for T17"
+37,lingua2,T16 research pack and T17 thesis report
+38,crowzip,"One kickoff per seat, README brain section."
+38,lingua2,One kickoff seat is shared by the team's brain.
+39,crowzip,"board in brain mirror, dispatch every 3 hours, CI runs council tests"
+39,lingua2,The team of software agents has dispatched 3 hours of CI (Continuous Integration) runs to the council.
+40,crowzip,The council dispatches tasks to think() using the Cerebras provider.
+40,lingua2,The council has added Cerebras to the tasks.
+41,crowzip,"The board.mjs builds tasks/STATUS.md from the shared brain, ensuring all tests pass."
+41,lingua2,"The board is currently in the ""mjs builds tasks"" status, with tasks being created."
+42,crowzip,"paper: v0 draft 'Zip once, unzip personally' + T14 update"
+42,lingua2,Zip personally drafted a draft for T14.
+43,crowzip,"CLAUSE claims task 1, codebook (symbol=meaning): claim=claim, code=code, task=task, inbox=inbox"
+43,lingua2,CLAIM T01: Claude
+44,crowzip,Draft crow code paper with reproduced token-count baseline (9).
+44,lingua2,Draft reproduced token count baseline number 9
+45,crowzip,Draft a crow code paper with a reproduced token-count baseline.
+45,lingua2,The draft crow has reproduced the token count successfully.
+46,crowzip,"paper framing — know, idea, propose, code, task, question, risk, docs"
+46,lingua2,"The team of software agents has compressed the status message ""paper framing brain zip unzip"" into ""The software agents have completed the task efficiently."""
+47,crowzip,"adaptive per-seat dialects, router, 10 experiments worked out"
+47,lingua2,The T14 dialects router 10 is conducting experiments.
+48,crowzip,paper-grade benchmark list known.
+48,lingua2,T14 paper benchmark is a standard test suite for evaluating the performance of software agents.
+49,crowzip,"T02 to CX, T13 waits for G."
+49,lingua2,Codex T13 is in compressed status.
