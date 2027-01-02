@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crowzip"
+version = "0.1.0"
+description = "Tokenizer-aware compressor: human language -> crow code, codebook chosen by min-max token cost over tokenizers"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = ["tiktoken>=0.7", "tokenizers>=0.19", "huggingface_hub>=0.23"]
+
+[project.optional-dependencies]
+bench = ["llmlingua>=0.2", "llama-cpp-python>=0.3", "pytest"]
+
+[project.scripts]
+crowzip = "crowzip.cli:main"
+
+[tool.setuptools]
+packages = ["crowzip"]
+
+[tool.setuptools.package-data]
+crowzip = ["codebook.json"]

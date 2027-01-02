@@ -1,0 +1,1188 @@
+{
+ "tokenizers": [
+  "o200k",
+  "cl100k",
+  "qwen2.5"
+ ],
+ "entries": [
+  {
+   "group": "kind",
+   "concept": "DONE",
+   "forms": [
+    "DONE",
+    "done:",
+    "is done",
+    "completed"
+   ],
+   "symbol": "DONE",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "DONE": 1,
+    "好": 3,
+    "OK": 1,
+    "✓": 1
+   }
+  },
+  {
+   "group": "kind",
+   "concept": "BLOCKED",
+   "forms": [
+    "BLOCKED",
+    "blocked"
+   ],
+   "symbol": "BLOCKED",
+   "worst_cost": 2,
+   "english_worst_cost": 2,
+   "costs": {
+    "o200k": 2,
+    "cl100k": 2,
+    "qwen2.5": 2
+   },
+   "candidates": {
+    "BLOCKED": 2,
+    "阻": 3,
+    "堵": 3,
+    "BLK": 2,
+    "✗": 2
+   }
+  },
+  {
+   "group": "kind",
+   "concept": "CLAIM",
+   "forms": [
+    "CLAIM"
+   ],
+   "symbol": "CLAIM",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "CLAIM": 1,
+    "领": 3,
+    "CL": 1
+   }
+  },
+  {
+   "group": "kind",
+   "concept": "REVIEW",
+   "forms": [
+    "REVIEW"
+   ],
+   "symbol": "REVIEW",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "REVIEW": 1,
+    "审": 2,
+    "RV": 1
+   }
+  },
+  {
+   "group": "kind",
+   "concept": "DUMP",
+   "forms": [
+    "DUMP"
+   ],
+   "symbol": "DP",
+   "worst_cost": 1,
+   "english_worst_cost": 2,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "DUMP": 2,
+    "倒": 3,
+    "DP": 1
+   }
+  },
+  {
+   "group": "kind",
+   "concept": "STEER",
+   "forms": [
+    "STEER",
+    "steering message from the conductor"
+   ],
+   "symbol": "ST",
+   "worst_cost": 1,
+   "english_worst_cost": 2,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "STEER": 2,
+    "舵": 3,
+    "ST": 1
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "corvus.gent/thecube",
+   "forms": [
+    "corvus.gent/thecube",
+    "the cube site"
+   ],
+   "symbol": "CUBE",
+   "worst_cost": 2,
+   "english_worst_cost": 8,
+   "costs": {
+    "o200k": 2,
+    "cl100k": 2,
+    "qwen2.5": 2
+   },
+   "candidates": {
+    "corvus.gent/thecube": 8,
+    "魔": 3,
+    "CUBE": 2
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "the oracle portal",
+   "forms": [
+    "oracle portal"
+   ],
+   "symbol": "the oracle portal",
+   "worst_cost": 3,
+   "english_worst_cost": 3,
+   "costs": {
+    "o200k": 3,
+    "cl100k": 3,
+    "qwen2.5": 3
+   },
+   "candidates": {
+    "the oracle portal": 3,
+    "神": 3
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "the lab door",
+   "forms": [
+    "lab door"
+   ],
+   "symbol": "律",
+   "worst_cost": 2,
+   "english_worst_cost": 3,
+   "costs": {
+    "o200k": 2,
+    "cl100k": 2,
+    "qwen2.5": 2
+   },
+   "candidates": {
+    "the lab door": 3,
+    "律": 2
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "the casino door",
+   "forms": [
+    "casino door"
+   ],
+   "symbol": "运",
+   "worst_cost": 2,
+   "english_worst_cost": 3,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 2,
+    "qwen2.5": 2
+   },
+   "candidates": {
+    "the casino door": 3,
+    "运": 2
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "the light show door",
+   "forms": [
+    "light show door"
+   ],
+   "symbol": "演",
+   "worst_cost": 3,
+   "english_worst_cost": 4,
+   "costs": {
+    "o200k": 2,
+    "cl100k": 3,
+    "qwen2.5": 3
+   },
+   "candidates": {
+    "the light show door": 4,
+    "演": 3
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "the research notes door",
+   "forms": [
+    "research notes door"
+   ],
+   "symbol": "真",
+   "worst_cost": 3,
+   "english_worst_cost": 4,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 3,
+    "qwen2.5": 3
+   },
+   "candidates": {
+    "the research notes door": 4,
+    "真": 3
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "/cube/kas",
+   "forms": [
+    "/cube/kas"
+   ],
+   "symbol": "钱",
+   "worst_cost": 3,
+   "english_worst_cost": 4,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 3,
+    "qwen2.5": 3
+   },
+   "candidates": {
+    "/cube/kas": 4,
+    "钱": 3
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "Claude Code",
+   "forms": [
+    "Claude Code",
+    "claude-code"
+   ],
+   "symbol": "CC",
+   "worst_cost": 1,
+   "english_worst_cost": 2,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "Claude Code": 2,
+    "CC": 1
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "Claude",
+   "forms": [
+    "Claude"
+   ],
+   "symbol": "Claude",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "Claude": 1,
+    "指": 3
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "Codex",
+   "forms": [
+    "Codex"
+   ],
+   "symbol": "CX",
+   "worst_cost": 1,
+   "english_worst_cost": 2,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "Codex": 2,
+    "CX": 1
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "Gabe",
+   "forms": [
+    "Gabriel",
+    "Gabe"
+   ],
+   "symbol": "G",
+   "worst_cost": 1,
+   "english_worst_cost": 2,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "Gabe": 2,
+    "盖": 2,
+    "G": 1
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "urgent",
+   "forms": [
+    "urgent",
+    "priority 1",
+    "high priority"
+   ],
+   "symbol": "urgent",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "urgent": 1,
+    "急": 2,
+    "P1": 2,
+    "!": 1
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "low priority",
+   "forms": [
+    "low priority",
+    "not urgent"
+   ],
+   "symbol": "low priority",
+   "worst_cost": 2,
+   "english_worst_cost": 2,
+   "costs": {
+    "o200k": 2,
+    "cl100k": 2,
+    "qwen2.5": 2
+   },
+   "candidates": {
+    "low priority": 2,
+    "缓": 2,
+    "P3": 2
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "and",
+   "forms": [
+    "and"
+   ],
+   "symbol": "and",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "and": 1,
+    "、": 2,
+    "&": 1,
+    "+": 1
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "from",
+   "forms": [
+    "coming from",
+    "from"
+   ],
+   "symbol": "from",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "from": 1,
+    "←": 1,
+    "<": 1
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "to",
+   "forms": [
+    "goes to",
+    "leads to",
+    "to"
+   ],
+   "symbol": "to",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "to": 1,
+    "→": 1,
+    ">": 1
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "gabe-maxxing/gabe-maxxing",
+   "forms": [
+    "gabe-maxxing/gabe-maxxing"
+   ],
+   "symbol": "GM",
+   "worst_cost": 1,
+   "english_worst_cost": 8,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "gabe-maxxing/gabe-maxxing": 8,
+    "GM": 1,
+    "脑": 3
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "Corvus-gent/loading-website",
+   "forms": [
+    "Corvus-gent/loading-website",
+    "loading-website"
+   ],
+   "symbol": "LW",
+   "worst_cost": 1,
+   "english_worst_cost": 8,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "Corvus-gent/loading-website": 8,
+    "LW": 1,
+    "站": 3
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "gabe-maxxing/stayawake",
+   "forms": [
+    "gabe-maxxing/stayawake",
+    "stayawake"
+   ],
+   "symbol": "SA",
+   "worst_cost": 1,
+   "english_worst_cost": 8,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "gabe-maxxing/stayawake": 8,
+    "SA": 1,
+    "醒": 3
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "gabe-maxxing/corvus-noctis",
+   "forms": [
+    "gabe-maxxing/corvus-noctis",
+    "corvus-noctis"
+   ],
+   "symbol": "CN",
+   "worst_cost": 1,
+   "english_worst_cost": 11,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "gabe-maxxing/corvus-noctis": 11,
+    "CN": 1
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "gabe-maxxing/crowzip",
+   "forms": [
+    "gabe-maxxing/crowzip"
+   ],
+   "symbol": "CZ",
+   "worst_cost": 1,
+   "english_worst_cost": 7,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "gabe-maxxing/crowzip": 7,
+    "CZ": 1
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "claude.ai",
+   "forms": [
+    "claude.ai/code",
+    "claude.ai"
+   ],
+   "symbol": "CAI",
+   "worst_cost": 2,
+   "english_worst_cost": 3,
+   "costs": {
+    "o200k": 2,
+    "cl100k": 2,
+    "qwen2.5": 2
+   },
+   "candidates": {
+    "claude.ai": 3,
+    "CAI": 2
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "corvus.gent",
+   "forms": [
+    "corvus.gent"
+   ],
+   "symbol": "CG",
+   "worst_cost": 1,
+   "english_worst_cost": 5,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "corvus.gent": 5,
+    "CG": 1
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "pull request",
+   "forms": [
+    "pull requests",
+    "pull request"
+   ],
+   "symbol": "PR",
+   "worst_cost": 1,
+   "english_worst_cost": 2,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "pull request": 2,
+    "PR": 1,
+    "合": 2
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "tests pass",
+   "forms": [
+    "tests green",
+    "tests pass",
+    "tests passed",
+    "CI green",
+    "CI passed",
+    "all green"
+   ],
+   "symbol": "✓",
+   "worst_cost": 1,
+   "english_worst_cost": 2,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "tests pass": 2,
+    "✓": 1,
+    "绿": 2,
+    "CI✓": 3
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "tests fail",
+   "forms": [
+    "tests fail",
+    "tests failed",
+    "CI red",
+    "CI failed"
+   ],
+   "symbol": "tests fail",
+   "worst_cost": 2,
+   "english_worst_cost": 2,
+   "costs": {
+    "o200k": 2,
+    "cl100k": 2,
+    "qwen2.5": 2
+   },
+   "candidates": {
+    "tests fail": 2,
+    "✗": 2,
+    "红": 3
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "scheduled task",
+   "forms": [
+    "scheduled tasks",
+    "scheduled task",
+    "scheduled session"
+   ],
+   "symbol": "cron",
+   "worst_cost": 1,
+   "english_worst_cost": 2,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "scheduled task": 2,
+    "定时": 3,
+    "cron": 1
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "repository",
+   "forms": [
+    "repositories",
+    "repository",
+    "repo"
+   ],
+   "symbol": "repository",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "repository": 1,
+    "repo": 1,
+    "库": 2
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "cannot push",
+   "forms": [
+    "cannot push",
+    "can't push",
+    "no push access",
+    "has no push access"
+   ],
+   "symbol": "cannot push",
+   "worst_cost": 2,
+   "english_worst_cost": 2,
+   "costs": {
+    "o200k": 2,
+    "cl100k": 2,
+    "qwen2.5": 2
+   },
+   "candidates": {
+    "cannot push": 2,
+    "no-push": 3,
+    "无推": 3
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "no access",
+   "forms": [
+    "no repo access",
+    "no access",
+    "not in this scheduled session repo scope"
+   ],
+   "symbol": "no access",
+   "worst_cost": 2,
+   "english_worst_cost": 2,
+   "costs": {
+    "o200k": 2,
+    "cl100k": 2,
+    "qwen2.5": 2
+   },
+   "candidates": {
+    "no access": 2,
+    "no-access": 2,
+    "无权": 3
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "tested locally",
+   "forms": [
+    "done and tested locally",
+    "tested locally",
+    "done+tested"
+   ],
+   "symbol": "tested locally",
+   "worst_cost": 2,
+   "english_worst_cost": 2,
+   "costs": {
+    "o200k": 2,
+    "cl100k": 2,
+    "qwen2.5": 2
+   },
+   "candidates": {
+    "tested locally": 2,
+    "本测": 4
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "shared brain",
+   "forms": [
+    "shared brain"
+   ],
+   "symbol": "brain",
+   "worst_cost": 1,
+   "english_worst_cost": 2,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "shared brain": 2,
+    "brain": 1,
+    "脑": 3
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "free council",
+   "forms": [
+    "free council",
+    "free-council"
+   ],
+   "symbol": "council",
+   "worst_cost": 1,
+   "english_worst_cost": 2,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "free council": 2,
+    "council": 1,
+    "议会": 3
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "next",
+   "forms": [
+    "next up",
+    "next step",
+    "next"
+   ],
+   "symbol": "next",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "next": 1,
+    "下": 1
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "risk",
+   "forms": [
+    "risk",
+    "risks"
+   ],
+   "symbol": "risk",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "risk": 1
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "none",
+   "forms": [
+    "none",
+    "nothing"
+   ],
+   "symbol": "none",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "none": 1,
+    "无": 2,
+    "0": 2
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "because",
+   "forms": [
+    "because",
+    "due to"
+   ],
+   "symbol": "because",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "because": 1,
+    "因": 2,
+    "bc": 1
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "new chat",
+   "forms": [
+    "a new claude.ai chat",
+    "new chat"
+   ],
+   "symbol": "new chat",
+   "worst_cost": 2,
+   "english_worst_cost": 2,
+   "costs": {
+    "o200k": 2,
+    "cl100k": 2,
+    "qwen2.5": 2
+   },
+   "candidates": {
+    "new chat": 2,
+    "新聊": 3
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "add",
+   "forms": [
+    "add"
+   ],
+   "symbol": "add",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "add": 1,
+    "加": 1,
+    "+": 1
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "merged",
+   "forms": [
+    "merged",
+    "merge"
+   ],
+   "symbol": "merged",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "merged": 1,
+    "合": 2
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "review",
+   "forms": [
+    "review",
+    "reviewed"
+   ],
+   "symbol": "review",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "review": 1,
+    "审": 2,
+    "rv": 1
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "branch",
+   "forms": [
+    "branch"
+   ],
+   "symbol": "branch",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "branch": 1,
+    "br": 1,
+    "支": 2
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "deploy",
+   "forms": [
+    "deploy",
+    "deployed",
+    "deploying"
+   ],
+   "symbol": "deploy",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "deploy": 1,
+    "部署": 5
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "live",
+   "forms": [
+    "is live",
+    "live"
+   ],
+   "symbol": "live",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "live": 1,
+    "上线": 2
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "documentation",
+   "forms": [
+    "documentation",
+    "docs"
+   ],
+   "symbol": "documentation",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "documentation": 1,
+    "docs": 1
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "environment variable",
+   "forms": [
+    "environment variables",
+    "environment variable"
+   ],
+   "symbol": "env",
+   "worst_cost": 1,
+   "english_worst_cost": 2,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "environment variable": 2,
+    "env": 1,
+    "环境": 5
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "benchmark",
+   "forms": [
+    "benchmarks",
+    "benchmark"
+   ],
+   "symbol": "benchmark",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "benchmark": 1,
+    "bench": 1,
+    "测": 2
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "tokenizer",
+   "forms": [
+    "tokenizers",
+    "tokenizer"
+   ],
+   "symbol": "tokenizer",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "tokenizer": 1,
+    "tok": 1,
+    "分词": 3
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "message",
+   "forms": [
+    "messages",
+    "message"
+   ],
+   "symbol": "message",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "message": 1,
+    "msg": 1,
+    "信": 2
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "with",
+   "forms": [
+    "with"
+   ],
+   "symbol": "with",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "with": 1,
+    "w/": 2,
+    "带": 3
+   }
+  },
+  {
+   "group": "concept",
+   "concept": "without",
+   "forms": [
+    "without"
+   ],
+   "symbol": "without",
+   "worst_cost": 1,
+   "english_worst_cost": 1,
+   "costs": {
+    "o200k": 1,
+    "cl100k": 1,
+    "qwen2.5": 1
+   },
+   "candidates": {
+    "without": 1,
+    "w/o": 2,
+    "无": 2
+   }
+  }
+ ]
+}
